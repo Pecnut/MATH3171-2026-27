@@ -1,9 +1,9 @@
 \documentclass[a4paper,12pt]{article}
 \input{../common/preamble.tex}
 \usepackage{booktabs}
-\setbool{show_question}{false}
-\setbool{show_solution}{true}
-\setbool{show_commentary}{true}
+\setbool{show_question}{true}
+\setbool{show_solution}{false}
+\setbool{show_commentary}{false}
 \begin{document}
 %
 \heading{Michaelmas}{Problem sheet 3\solutioninheading}
@@ -44,7 +44,11 @@
     { % Solution
       \begin{enumerate}
         \item %(a)
-          For small $u$, the interaction term behaves like $auv$, i.e.\ like standard Lotka--Volterra predator--prey. For large $u$, the interaction term behaves like $av$, i.e.\ like prey consumption rate is only dependent on the predator population, rather than the opportunities for consumption between predator and prey. Just like in the spruce budworm model, this is saying that the \emph{predators get full}.
+          We can consider the interaction term as
+          \[a\left(\frac{u}{1+u}\right)v,\]
+          and note that the middle term behaves like
+          \begin{center}\input{images/saturation.pgf}\end{center}          
+          For small $u$, the interaction term behaves like $auv$, i.e.\ like standard Lotka--Volterra predator--prey. For large $u$, the interaction term behaves like $av$, i.e.\ like prey consumption rate is only dependent on the predator population, rather than the opportunities for consumption between predator and prey. Just like in the spruce budworm model, this is saying that the \emph{predators get full}. 
           %
           \commentary{
             The errors/mark losses made here fell into two classes:
@@ -52,7 +56,7 @@
               \item Not being precise enough about the behaviour mathematically -- the crucial point is that the limiting behaviour is very different from the standard $uv$ term as $u$ gets very large.
               \item Not offering a rough interpretation (saturation).
             \end{itemize}
-            When we ask you to describe terms we are always looking for mathematical descriptions, often what it does for small $u$ and large $u$. When it comes to interpretations, it's normally best to compare to the standard Lotka--Volterra-type $uv$ in which the interaction is linearly dependent on population size: this implies the predators can always eat/out compete a certain percentage of the population no matter how big it is!
+            When we ask you to describe terms we are always looking for mathematical descriptions, often what it does for small $u$ and large $u$. When it comes to interpretations, it's normally best to compare to the standard Lotka--Volterra-type $uv$ in which the interaction is linearly dependent on population size: this implies the predators can always eat/outcompete a certain percentage of the population no matter how big it is! Finally, follow up with a layperson interpretation, if possible.
           }
 
         \item %(b)
@@ -283,25 +287,25 @@
           %At $x=L$, a positive gradient would achieve this; at $x=0$ the outward normal is reversed so you need a negative gradient $-\mu$ for the population to flow in.
           %
           \commentary{
-            A good number of marks were lost here, almost always for the same reason. Basically you have to start with the \emph{general} advection diffusion model, which in 1D is 
-    \begin{equation}
-    \pd{u}{t} = -\pd{}{x}[uv] - \pd{J}{x} + f.
-    \end{equation}
-    We derived this in class from only assuming mass conservation. In the derivation $J$ is the spreading out (or inward flow) of the density from a volume element of the domain (a line element in 1D). That's basically what diffusion is: spreading.
-
-    Many of you started with 
-    \begin{equation}
-    \pd{u}{t} = -\pd{}{x}[uv] +D\pdd{u}{x} + f,
-    \end{equation}
-    which implicitly assumed Fickian diffusion. That is quite common, but as we saw in \S5.5, there are plenty of models that are nonlinear, with diffusion $D(u)$ having a dependence on $u$. The point is you have to make a choice as to what $J$ is.
-
-    Some also assumed 
-    \begin{equation}
-    \pd{u}{t} = -v\pd{}{x}[u] +D\pdd{u}{x} + f,
-    \end{equation}
-    which assumes constant $v$. Again, that is fine but you have to make that assumption first.
+%            A good number of marks were lost here, almost always for the same reason. Basically you have to start with the \emph{general} advection diffusion model, which in 1D is 
+%    \begin{equation}
+%    \pd{u}{t} = -\pd{}{x}[uv] - \pd{J}{x} + f.
+%    \end{equation}
+%    We derived this in class from only assuming mass conservation. In the derivation $J$ is the spreading out (or inward flow) of the density from a volume element of the domain (a line element in 1D). That's basically what diffusion is: spreading.
+%
+%    Many of you started with 
+%    \begin{equation}
+%    \pd{u}{t} = -\pd{}{x}[uv] +D\pdd{u}{x} + f,
+%    \end{equation}
+%    which implicitly assumed Fickian diffusion. That is quite common, but as we saw in \S5.5, there are plenty of models that are nonlinear, with diffusion $D(u)$ having a dependence on $u$. The point is you have to make a choice as to what $J$ is.
+%
+%    Some also assumed 
+%    \begin{equation}
+%    \pd{u}{t} = -v\pd{}{x}[u] +D\pdd{u}{x} + f,
+%    \end{equation}
+%    which assumes constant $v$. Again, that is fine but you have to make that assumption first.
     
-    Some of you also got the boundary condition wrong at $x=L$, saying $-\mu$ instead of $\mu$. I suspect most of you didn't think about it too much and got it right by default, but if the problem were set up reflected, you would need $-\mu$.
+    This was broadly done well. Some of you got the boundary condition wrong at $x=L$, saying $-\mu$ instead of $\mu$. I suspect most of you didn't think about it too much and got it right by default, but if the problem were set up reflected, you would need $-\mu$.
           }
 
 
@@ -388,7 +392,7 @@
           %If you set the boundary conditions the other way round, you will find $C_m \approx \sqrt{D} \ll L$, i.e.\ the distribution is squashed close to the boundary at $x=0$.
           %
           \commentary{
-            A subtle point here is that we don't need $L\rightarrow \infty$: it could be that $D$ is very small and $L$ is order $1$. Then the result of the centre of mass tending to $L$ not $\infty$ matters. For those of you who put $C_m \to L-\sqrt{D}$ not $L$, it's important for the interpretation that the mass of bacteria end up at the source of inflow at $x=L$. The final thing that some people didn't do was to actually interpret the result $C_m\rightarrow L$. Make sure you answer the question!
+            A subtle point here is that we don't need $L\rightarrow \infty$: it could be that $D$ is very small and $L$ is order $1$. Then the result of the centre of mass tending to $L$, not $\infty$, matters. For those of you who put $C_m \to L-\sqrt{D}$ not $L$, it's important for the interpretation that the mass of bacteria end up at the source of inflow at $x=L$. Given that we've taken the approximation $L \gg \sqrt{D}$, we have to also say that to leading order, $C_m \to L$. The final thing that some people didn't do was to actually interpret the result $C_m\rightarrow L$. Make sure you answer the question!
           }
       \end{enumerate}
 
