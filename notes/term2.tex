@@ -41,27 +41,27 @@ and in the diagonal case:
 This last pair of equations is the system we will focus on most this term. At the end of this chapter, we will use this case to show why interacting species are needed for the diffusion-driven instability studied in \cref{turinganalysis}.
 
 
-Suppose $\v{u}_*$ is a spatially homogeneous equilibrium. Since it is constant in space, $\nabla^2\v{u}_*=0$, and therefore its reaction terms must satisfy
+Suppose $\v{u}_0$ is a spatially homogeneous equilibrium. Since it is constant in space, $\nabla^2\v{u}_0=0$, and therefore its reaction terms must satisfy
 \begin{equation}
-\v{F}(\v{u}_*)=\vu{0}.
+\v{F}(\v{u}_0)=\vu{0}.
 \end{equation}
 For fixed-value boundary conditions, the equilibrium must of course also be compatible with the imposed boundary values.
 
-We now ask the usual stability question: if the system is disturbed slightly from $\v{U}_*$, does the disturbance decay or grow? Write
+We now ask the usual stability question: if the system is disturbed slightly from $\v{U}_0$, does the disturbance decay or grow? Write
 \begin{equation}
-\v{u}(\v{x},t)=\v{u}_*+\varepsilon\v{\eta}(\v{x},t),
+\v{u}(\v{x},t)=\v{u}_0+\varepsilon\v{u}_1(\v{x},t),
 \qquad 0<\varepsilon\ll1.
 \end{equation}
 Taylor expansion of the reaction terms gives
 \begin{equation}
-\v{F}(\v{u}_*+\varepsilon\v{\eta})
-=\v{F}(\v{u}_*)+\varepsilon \m{J}\v{\eta}+\order(\varepsilon^2),
+\v{F}(\v{u}_0+\varepsilon\v{u}_1)
+=\v{F}(\v{u}_0)+\varepsilon \m{J}\v{u}_1+\order(\varepsilon^2),
 \qquad
-\m{J}=\left.\pd{\v{F}}{\v{u}}\right|_{\v{u}_*}.
+\m{J}=\left.\pd{\v{F}}{\v{u}}\right|_{\v{u}_0}.
 \end{equation}
-Since $\v{F}(\v{u}_*)=\vu{0}$, substitution into \cref{merged:nonlinearRD}, division by $\varepsilon$, and retention of the leading terms gives the \emph{linearised reaction--diffusion equation}
+Since $\v{F}(\v{u}_0)=\vu{0}$, substitution into \cref{merged:nonlinearRD}, division by $\varepsilon$, and retention of the leading terms gives the \emph{linearised reaction--diffusion equation}
 \begin{equation}\label{merged:linearRD}
-\pd{\v{\eta}}{t}=\m{D}\nabla^2\v{\eta}+\m{J}\v{\eta}.
+\pd{\v{u}_1}{t}=\m{D}\nabla^2\v{u}_1+\m{J}\v{u}_1.
 \end{equation}
 Thus $\m{J}$ is exactly the reaction Jacobian familiar from the ODE stability calculations of last term. The only new ingredient is that the perturbation also varies in space and diffuses.
 
@@ -217,8 +217,14 @@ The word \emph{and} matters: decay of one population does not compensate for gro
 \Cref{extinctionzero} illustrates decay and growth on either side of a domain-size threshold. Here, and later, numerical solutions of the nonlinear model provide a check on what the linear calculation predicts near equilibrium.
 
 \begin{figure}
-\includegraphics[width=5cm]{images2/lotvolSpatialStabDuelDeatht0.pdf}\quad \includegraphics[width=5cm]{images2/lotvolSpatialStabDuelDeatht0p5.pdf}\quad \includegraphics[width=5cm]{images2/lotvolSpatialStabDuelDeatht10.pdf}\quad
-\includegraphics[width=5cm]{images2/lotvolSpatialStabNoDeatht0.pdf}\quad \includegraphics[width=5cm]{images2/lotvolSpatialStabNoDeatht0p5.pdf}\quad \includegraphics[width=5cm]{images2/lotvolSpatialStabNoDeatht10.pdf}.
+\centering
+\includegraphics[width=0.32\linewidth]{images2/lotvolSpatialStabDuelDeatht0.pdf}\hfill
+\includegraphics[width=0.32\linewidth]{images2/lotvolSpatialStabDuelDeatht0p5.pdf}\hfill
+\includegraphics[width=0.32\linewidth]{images2/lotvolSpatialStabDuelDeatht10.pdf}\par
+\smallskip
+\includegraphics[width=0.32\linewidth]{images2/lotvolSpatialStabNoDeatht0.pdf}\hfill
+\includegraphics[width=0.32\linewidth]{images2/lotvolSpatialStabNoDeatht0p5.pdf}\hfill
+\includegraphics[width=0.32\linewidth]{images2/lotvolSpatialStabNoDeatht10.pdf}
 \caption{\label{extinctionzero}Two mode 1 perturbations of the system around $(u_0=0,v_0=0)$, the first (a)--(c) $t=0,0.5,10$ respectively, is asymptotically stable, the second (d)--(f) at the same times is not stable. The domain is doubled in size for the second case.}
 \end{figure}
 
