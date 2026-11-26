@@ -1,0 +1,262 @@
+\documentclass[a4paper,12pt]{article}
+\input{../common/preamble.tex}
+\begin{document}
+%
+\heading{Epiphany}{Problem sheet 8}
+\newcommand{\sol}[1]{}
+%\heading{Epiphany}{Problem sheet 8: Solutions}
+%\newcommand{\sol}[1]{\par\medskip\hrule\medskip\noindent\textcolor{blue}{\textbf{SOLUTION:}} #1\par\medskip\hrule\medskip}
+% To display solutions, comment out the two active lines above and uncomment
+% the corresponding heading and solution definition.
+
+\section{Dynamic Turing analysis: transient patterns}
+Consider the following model for a bacterial density $u(x,t)$ and a chemical density $v(x,t)$:
+\begin{align*}
+    \pd{u}{t} &= \pdd{u}{x}-\frac{\partial}{\partial x}
+    \left[\chi(u,v)\pd{v}{x}\right]+u(1-u),\\
+    \pd{v}{t} &= D\pdd{v}{x}+uv\left(\frac{1}{t}-1\right),
+\end{align*}
+where $t>0$, $x\in[0,L]$, $D>0$, and $\chi(u,v)$ is a smooth nonnegative function. Impose no-flux boundary conditions, which here are equivalent to
+\[
+    u_x(0,t)=u_x(L,t)=v_x(0,t)=v_x(L,t)=0.
+\]
+
+\begin{enumerate}[label=(\alph*)]
+    \item Describe the physical interpretation of each term on the right-hand side of the equations. Explain how the chemical reaction term changes its behaviour at $t=1$.
+    \sol{
+    The terms $u_{xx}$ and $Dv_{xx}$ describe Fickian diffusion of bacteria and chemical, respectively. The coefficient $D$ is the ratio of the chemical and bacterial diffusivities in these nondimensional equations.
+
+    The bacterial flux is
+    \[
+        J_u=-u_x+\chi(u,v)v_x.
+    \]
+    Thus $-\partial_x[\chi(u,v)v_x]$ represents chemotactic transport towards increasing chemical concentration when $\chi>0$. The term $u(1-u)$ represents logistic growth, with carrying capacity $1$.
+
+    For positive $u$ and $v$, the term $uv(1/t-1)$ describes chemical production for $0<t<1$ and chemical removal for $t>1$. Its explicit time dependence represents a changing external influence on the reaction. At $t=1$ this reaction term vanishes. Since the coefficient is singular at $t=0$, initial data are specified at a positive time.
+    }
+
+    \item Assume that $u$ is at its stable spatially homogeneous logistic equilibrium $u_0$, and that $v$ also remains spatially homogeneous, with a positive chemical concentration at some initial time $t_0>0$. Find $u_0$ and show that
+    \[
+        v_0(t)=Ct\mathrm{e}^{-t},\qquad C>0.
+    \]
+    At what time is $v_0$ largest? Explain why $(u_0,v_0(t))$ is a time-dependent background solution rather than an equilibrium of the full system.
+    \sol{
+    For homogeneous fields, $\dot u=u(1-u)$. Its equilibria are $0$ and $1$, with linear growth rates $1$ and $-1$, respectively, so $u_0=1$ is the stable equilibrium. The chemical equation then becomes
+    \[
+        \fd{v_0}{t}=v_0\left(\frac1t-1\right).
+    \]
+    Separating variables gives $\log v_0=\log t-t+\log C$, and hence $v_0(t)=Ct\mathrm{e}^{-t}$. If $v_0(t_0)=V_0>0$ at $t_0>0$, then $C=V_0\mathrm{e}^{t_0}/t_0$.
+
+    Since $v_0'(t)=C\mathrm{e}^{-t}(1-t)$, the maximum occurs at $t=1$ and equals $C/\mathrm{e}$. Although $u_0$ is constant, $v_0$ changes in time, so the pair is not an equilibrium.
+    }
+
+    \item Consider small perturbations of this background of the form
+    \begin{align*}
+        u(x,t)&=1+\varepsilon\sum_{n=0}^{\infty}f_n(t)\cos(k_nx),\\
+        v(x,t)&=v_0(t)+\varepsilon\sum_{n=0}^{\infty}g_n(t)\cos(k_nx),
+        \qquad k_n=\frac{n\pi}{L},\qquad 0<\varepsilon\ll1.
+    \end{align*}
+    Explain why these spatial modes satisfy the boundary conditions. By retaining terms of order $\varepsilon$, show that
+    \begin{align*}
+        \fd{f_n}{t}&=-(k_n^2+1)f_n+k_n^2\chi(1,v_0(t))g_n,\\
+        \fd{g_n}{t}&=-Dk_n^2g_n+
+        \left(g_n+v_0(t)f_n\right)\left(\frac1t-1\right).
+    \end{align*}
+    Explain why derivatives of $\chi$ do not appear at this order, and how linear independence is used to obtain a separate system for each $n$.
+    \sol{
+    Differentiating $\cos(k_nx)$ gives $-k_n\sin(k_nx)$, which vanishes at $x=0,L$. The constant mode $n=0$ is included.
+
+    Write $u=1+\varepsilon u_1$ and $v=v_0+\varepsilon v_1$. The relevant expansions are
+    \begin{align*}
+        u(1-u)&=-\varepsilon u_1+O(\varepsilon^2),\\
+        uv&=v_0+\varepsilon(v_1+v_0u_1)+O(\varepsilon^2),\\
+        \chi(u,v)v_x&=\varepsilon\chi(1,v_0)v_{1x}+O(\varepsilon^2).
+    \end{align*}
+    The derivatives of $\chi$ multiply perturbations of order $\varepsilon$, while $v_x$ is already of order $\varepsilon$ because the background is homogeneous. Their contribution is therefore of order $\varepsilon^2$.
+
+    Subtracting the background equations leaves
+    \begin{align*}
+        u_{1t}&=u_{1xx}-\chi(1,v_0)v_{1xx}-u_1,\\
+        v_{1t}&=Dv_{1xx}+(v_1+v_0u_1)(1/t-1).
+    \end{align*}
+    Substitute the cosine expansions and use $\partial_{xx}\cos(k_nx)=-k_n^2\cos(k_nx)$. Equating the coefficients of the linearly independent spatial modes gives the required equations. The two species remain coupled within each mode.
+    }
+
+    \item Now let $\chi(u,v)=1$. Fix a nonuniform mode $n\geq1$, and choose a positive initial time and mode amplitudes satisfying
+    \[
+        0<t_0<\frac{1}{1+Dk_n^2},\qquad f_n(t_0)=0,\qquad g_n(t_0)=G>0.
+    \]
+    Choose $\varepsilon$ small enough that $\varepsilon G<v_0(t_0)$, so the initial chemical density is positive everywhere. Show that both amplitudes initially increase. Then examine the mode equations for large $t$ and explain why the perturbations eventually decay. What does this demonstrate about transient spatial patterns? Does it establish a persistent nonlinear pattern?
+
+    \emph{Hint:} You do not need to solve the full time-dependent system. Use the fact that $v_0(t)(1/t-1)\to0$ and identify the limiting triangular system. You may use the result that a linear system whose coefficient matrix tends to a constant matrix with eigenvalues of strictly negative real part is asymptotically stable.
+    \sol{
+    Since $n\geq1$, $k_n>0$. At the initial time,
+    \[
+        f_n'(t_0)=k_n^2G>0,\qquad
+        g_n'(t_0)=\left(\frac1{t_0}-1-Dk_n^2\right)G>0.
+    \]
+    Thus an initial chemical variation grows and generates a bacterial variation. For physical initial concentrations, choose $\varepsilon G<v_0(t_0)$.
+
+    Set $\alpha_n=1+k_n^2$ and $\beta_n=1+Dk_n^2$. The exact mode matrix is
+    \[
+        \begin{pmatrix}
+        -\alpha_n & k_n^2\\
+        C(1-t)\mathrm{e}^{-t} & -\beta_n+1/t
+        \end{pmatrix}.
+    \]
+    As $t\to\infty$ it tends to
+    \[
+        M_\infty=\begin{pmatrix}
+        -\alpha_n & k_n^2\\0&-\beta_n
+        \end{pmatrix},
+    \]
+    with both eigenvalues strictly negative. The limiting equations first give decay of $g_n$; the equation for $f_n$ has a decaying forcing and a negative homogeneous growth rate, so it too decays. The stated stability result ensures that the vanishing coefficient corrections in the actual system do not change the conclusion $f_n,g_n\to0$.
+
+    We have exhibited initial growth of a nonuniform disturbance followed by eventual decay. This is transient amplification about a time-dependent homogeneous background, rather than a classical Turing instability of a stationary equilibrium. It does not prove the existence of a persistent nonlinear pattern. The positivity of individual mode amplitudes need not persist for all time, and is not needed for the late-time conclusion.
+    }
+\end{enumerate}
+
+\section{An exact rotating spiral}
+Consider the nondimensional $f$--$g$ system on the whole plane,
+\begin{align*}
+    \pd{u}{t}&=\nabla^2u+f(a)u-g(a)v,\\
+    \pd{v}{t}&=\nabla^2v+g(a)u+f(a)v,
+    \qquad a=\sqrt{u^2+v^2},
+\end{align*}
+where
+\[
+    f(a)=(1-a^2)(4+a^2),\qquad
+    g(a)=1-8(1-a^2)^2.
+\]
+We seek a one-armed rotating solution in polar coordinates $(r,\theta)$,
+\[
+    u+\mathrm{i}v=A(r)\mathrm{e}^{\mathrm{i}[\Omega t+\theta+\psi(r)]},
+\]
+where $A(r)>0$ for $r>0$, $\psi(r)$ is a radial phase, and $\Omega$ is a constant. You may use the radial equations derived in lectures:
+\begin{align*}
+    0&=A''+\frac{A'}r-\frac{A}{r^2}+Af(A)-A(\psi')^2,\\
+    \Omega&=g(A)+\psi''+\left(\frac1r+\frac{2A'}A\right)\psi'.
+\end{align*}
+Primes denote differentiation with respect to $r$.
+
+\begin{enumerate}[label=(\alph*)]
+    \item Without spatial variation, the local amplitude satisfies $\dot a=af(a)$. Show that $a=1$ is a stable positive amplitude and find its angular frequency.
+
+    For the rotating solution, explain why continuity at the origin requires $A(0)=0$. Assuming a regular phase with bounded $\psi'$ near the origin, show that the leading balance admits the regular behaviour $A(r)\sim Cr$.
+
+    We will investigate the trial function
+    \[
+        A(r)=\frac{r}{\sqrt{1+r^2}}.
+    \]
+    Verify that it has the desired core behaviour and tends to $1$ as $r\to\infty$. These properties motivate the trial function, but do not determine it uniquely.
+    \sol{
+    Let $h(a)=af(a)$. Then $h(1)=0$ and
+    \[
+        h'(1)=f(1)+f'(1)=-10<0,
+    \]
+    so the positive amplitude is attracting. Its phase frequency is $g(1)=1$.
+
+    If $A(0)$ were nonzero, the factor $\mathrm{e}^{\mathrm{i}\theta}$ would give different limiting values of $u+\mathrm{i}v$ on approaching the origin from different directions. Thus $A(0)=0$ is necessary.
+
+    Substitute $A\sim Cr^s$ into the most singular terms of the amplitude equation:
+    \[
+        A''+\frac{A'}r-\frac{A}{r^2}
+        \sim C(s^2-1)r^{s-2}.
+    \]
+    Hence $s=\pm1$, and regularity selects $s=1$. The proposed profile has
+    \[
+        A(r)=r+O(r^3)\quad(r\to0),\qquad
+        A(r)\to1\quad(r\to\infty).
+    \]
+    It is one convenient candidate; we must still check whether a compatible phase and frequency exist.
+    }
+
+    \item For this trial amplitude, show that
+    \[
+        \frac{A''}{A}+\frac{A'}{rA}-\frac1{r^2}
+        =-\frac{r^2+4}{(1+r^2)^2}.
+    \]
+    Use the amplitude equation to determine $(\psi')^2$, and hence find the two possible smooth phase profiles, up to an additive constant.
+    \sol{
+    Differentiation gives
+    \[
+        A'=(1+r^2)^{-3/2},\qquad
+        A''=-3r(1+r^2)^{-5/2}.
+    \]
+    Consequently
+    \begin{align*}
+        \frac{A''}{A}+\frac{A'}{rA}-\frac1{r^2}
+        &=-\frac3{(1+r^2)^2}+\frac1{r^2(1+r^2)}-\frac1{r^2}\\
+        &=-\frac{r^2+4}{(1+r^2)^2}.
+    \end{align*}
+    Also $A^2=r^2/(1+r^2)$, so
+    \[
+        f(A)=\frac{4+5r^2}{(1+r^2)^2}.
+    \]
+    Dividing the amplitude equation by $A$ therefore yields
+    \[
+        (\psi')^2=\frac{4r^2}{(1+r^2)^2}.
+    \]
+    Integrating gives
+    \[
+        \psi(r)=s\log(1+r^2)+\psi_0,\qquad s=\pm1.
+    \]
+    Since $|\psi'|>0$ for every $r>0$, a continuous derivative cannot change sign there. Thus the two displayed choices exhaust the smooth possibilities on $r>0$.
+    }
+
+    \item Substitute both phase profiles into the phase equation. Determine which one permits a constant $\Omega$, and find that constant. Explain why satisfying the amplitude equation alone was not sufficient.
+    \sol{
+    For $\psi=s\log(1+r^2)+\psi_0$,
+    \[
+        \psi'=\frac{2sr}{1+r^2},\qquad
+        \psi''=\frac{2s(1-r^2)}{(1+r^2)^2},\qquad
+        \frac{A'}A=\frac1{r(1+r^2)}.
+    \]
+    Therefore
+    \[
+        \psi''+\left(\frac1r+\frac{2A'}A\right)\psi'
+        =\frac{8s}{(1+r^2)^2}.
+    \]
+    Since $g(A)=1-8/(1+r^2)^2$, the phase equation gives
+    \[
+        \Omega=1+\frac{8(s-1)}{(1+r^2)^2}.
+    \]
+    This is independent of $r$ only when $s=1$, in which case $\Omega=1$. The amplitude equation depends on $(\psi')^2$ and cannot distinguish the two signs; the phase equation supplies the additional compatibility condition. This sign selection is for the specified one-armed ansatz and reaction functions.
+    }
+
+    \item Set the arbitrary phase constant to zero and write down the resulting real fields $u$ and $v$. Find the curves on which the phase equals $2\pi j$, $j\in\mathbb Z$. Determine the direction and angular velocity of rotation, and show that the arms are asymptotically logarithmic spirals as $r\to\infty$.
+    \sol{
+    The exact fields are
+    \begin{align*}
+        u(r,\theta,t)&=\frac{r}{\sqrt{1+r^2}}
+        \cos\bigl(t+\theta+\log(1+r^2)\bigr),\\
+        v(r,\theta,t)&=\frac{r}{\sqrt{1+r^2}}
+        \sin\bigl(t+\theta+\log(1+r^2)\bigr).
+    \end{align*}
+    The phase-maxima curves satisfy
+    \[
+        t+\theta+\log(1+r^2)=2\pi j,
+        \qquad r^2=\mathrm{e}^{2\pi j-t-\theta}-1.
+    \]
+    At fixed radius, $\dot\theta=-1$, so the pattern rotates clockwise with unit angular speed (taking increasing $\theta$ anticlockwise). At large $r$,
+    \[
+        \log(1+r^2)\sim2\log r,\qquad
+        r\sim\mathrm{e}^{(2\pi j-t)/2}\mathrm{e}^{-\theta/2}.
+    \]
+    Thus the arms are asymptotically logarithmic, rather than Archimedean. Here $\theta$ is understood as an unwrapped angle when following an arm through successive turns. The amplitude controls signal strength; these curves specify phase maxima, not necessarily maxima along a radial line.
+    }
+
+    \item Show that the apparent singularity at the origin is removable by expressing $u+\mathrm{i}v$ in Cartesian coordinates. Does constructing this exact rotating solution establish its stability to small disturbances? Explain briefly.
+    \sol{
+    Use $r\mathrm{e}^{\mathrm{i}\theta}=x+\mathrm{i}y$ and $r^2=x^2+y^2$ to obtain
+    \[
+        u+\mathrm{i}v=\frac{x+\mathrm{i}y}{\sqrt{1+x^2+y^2}}
+        \mathrm{e}^{\mathrm{i}[t+\log(1+x^2+y^2)]}.
+    \]
+    Every factor is smooth for all real $x,y$, and the expression vanishes at the origin. Thus the polar phase singularity does not make the physical fields singular. The equations, already satisfied for $r>0$, extend to the origin by smoothness.
+
+    We have established an exact solution on the whole plane. We have not established its stability: that requires a separate perturbation analysis about the rotating solution. In particular, stability of the spatially uniform local oscillator in part (a) does not imply stability of the spatial spiral.
+    }
+\end{enumerate}
+
+\end{document}
