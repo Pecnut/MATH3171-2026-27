@@ -1,5 +1,9 @@
 \documentclass[a4paper,12pt]{article}
 \input{../common/preamble.tex}
+\usepackage[export]{adjustbox}
+\newcommand{\xmas}[1]{%
+  \includegraphics[width=1.5em,valign=c]{images/#1}%
+}
 \setbool{show_question}{true}
 \setbool{show_solution}{false}
 \begin{document}
@@ -30,6 +34,7 @@ In this final problems class of term, we will look at two old exam questions whi
     \begin{equation}
         \pd{u}{t}=\pdd{u}{x}-u\log\left(\frac{u+a}{K}\right),
         \label{wound-healing}
+        \tag{\xmas{luci}}
     \end{equation}
     where $u(x,t)$ is the density of healthy tissue at position $x$ and time $t$; and where $a$ and $K$ are positive constants, with $0<a<K$.
     \begin{enumerate}
@@ -169,8 +174,8 @@ In this final problems class of term, we will look at two old exam questions whi
 \end{quote}
 Consider the following extension of the SIR model for an infectious disease, where susceptible individuals are vaccinated at a rate $\nu$,
 \begin{align}
-\fd{S}{t} &=\alpha R - \beta I S - \nu S, \label{s-eq}\\
-\fd{I}{t} &= \beta I S - \gamma I, \label{i-eq}\\
+\fd{S}{t} &=\alpha R - \beta I S - \nu S, \label{s-eq}\tag{\xmas{stocking}}\\
+\fd{I}{t} &= \beta I S - \gamma I, \label{i-eq}\tag{\xmas{jingle-bell}}\\
 \fd{R}{t} &= \gamma I - \alpha R + \nu S,\nonumber
 \end{align}
 where $\alpha,\beta,\gamma,\nu$ are all positive constants, and $S(t),I(t),R(t)\geq 0$ to be permissible.

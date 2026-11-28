@@ -2964,14 +2964,16 @@ Let's go back to \cref{porous-media-eqn},
 \end{equation}
 and, using the observed similarity solution, make the substitution
 \begin{equation}
-	c(r,t) = \frac{1}{t^{\alpha}}v\left(\frac{r}{t^{\beta}}\right).
+	c(r,t) = \frac{1}{t^{\alpha}}v\left(\eta\right), \quad \eta = \frac{r}{t^{\beta}}
 \end{equation}
-Denoting $\eta=r/t^{\beta}$, so that $v=v(\eta)$, we first change the left-hand side:
+Our aim is to write our equation in terms of $v$, $\eta$ and (for now) $t$. We first change the left-hand side:
 \begin{align}
 \pd{c}{t} &= -\alpha\frac{1}{t^{\alpha+1}}v + \frac{1}{t^{\alpha}}\fd{v}{\eta}\pd{\eta}{t} \\
  &=  -\alpha\frac{1}{t^{\alpha+1}}v  - \frac{r \beta}{t^{\alpha}t^{\beta+1}}\fd{v}{\eta}\\
-\label{fincaldcdt}& =   -\alpha\frac{1}{t^{\alpha+1}}v  - \frac{\eta \beta}{t^{\alpha+1}}\fd{v}{\eta}.
+\label{fincaldcdt}& =   -\alpha\frac{1}{t^{\alpha+1}}v  - \frac{\eta \beta}{t^{\alpha+1}}\fd{v}{\eta},
 \end{align}
+using $r = t^\beta \eta$ on the final line to remove all remaining $r$ terms. 
+
 On the right-hand side,
 \begin{equation}
 \pd{}{r} = \frac{1}{t^\beta}\pd{}{\eta} \implies \pd{c}{r}= \frac{1}{t^{\alpha+\beta}}\fd{v}{\eta},
@@ -2981,16 +2983,16 @@ and so we have
  \frac{1}{r}\pd{}{r}\left[r c^m \pd{c}{r}\right]&=\frac{1}{\eta t^{2\beta}}\pd{}{\eta}\left[\frac{t^\beta \eta}{t^{\alpha m}}v^m  \frac{1}{t^{\alpha+\beta}}\fd{v}{\eta}\right]\\
 \label{finalrhs}&= \frac{1}{t^{\alpha(m+1)+2\beta}}\frac{1}{\eta}\fd{}{\eta}\left[\eta v^m \fd{v}{\eta}\right].
 \end{align}
-Comparing \cref{fincaldcdt,finalrhs} we see we want to set the $t$-exponents equal to each other, 
+Comparing \cref{fincaldcdt,finalrhs} we see we can remove explicit $t$-dependence if we set the $t$-exponents equal to each other, 
 \begin{equation}
 \alpha + 1 = \alpha(m+1) + 2\beta  \implies 1 = \alpha m + 2\beta.
 \end{equation}
-We can multiply through by $t^{\alpha+1}$ to obtain
+We can then multiply through by $t^{\alpha+1}$ to obtain
 \begin{equation}
-\alpha v + \beta \fd{v}{\eta}\eta +\frac{1}{\eta}\fd{}{\eta}\left[\eta v^m\fd{v}{\eta}\right] =0.
+\alpha v + \beta \fd{v}{\eta}\eta +\frac{1}{\eta}\fd{}{\eta}\left[\eta v^m\fd{v}{\eta}\right] =0,
 \label{rel-between-alpha-and-beta}
 \end{equation}
-So now we have a relationship between $\alpha$ and $\beta$, but still some freedom in choosing one of them. 
+an ODE for $v(\eta)$! Remember, ODEs are easier to solve than PDEs, so this is looking good. To create this ODE, we've set a relationship between $\alpha$ and $\beta$, but we still have freedom to choose one of them. 
 
 We now manipulate \cref{rel-between-alpha-and-beta} to simplify it with an appropriate choice of $\alpha$. In particular, we want to write our equation in the form $\fd{[\cdots]}{\eta}$ so that we can then integrate and create a first-order equation.
 
@@ -2999,7 +3001,7 @@ Multiply our equation through by $\eta$,
 \label{newode}
 \alpha v \eta + \beta \fd{v}{\eta} \eta^2 + \fd{}{\eta}\left[\eta v^m \fd{v}{\eta}\right]=0.
 \end{equation}
-The idea is to turn the first two terms into a derivative so we can integrate. You might notice that for some $\gamma$,
+The idea is to turn the first two terms into a derivative so we can integrate. Effectively we need to do a `backwards product rule'. You might notice that for some $\gamma$,
 \begin{equation}
 \gamma\fd{}{\eta}[v\eta^2] = \gamma \fd{v}{\eta} \eta^2 + 2\gamma v\eta, 
 \end{equation}
@@ -3049,7 +3051,7 @@ Compact support means that outside of a region, the population really is zero. W
 Well, consider a population of predators spreading out on the far left of a domain, and a population of prey spreading out on the far right of a domain. In the Gaussian model, there are immediately small numbers of predators among the prey, and if coupled with a predator--prey model without a coexistence equilibrium, you would expect the prey to start dying out. But with finite diffusion, both species happily spread out, with no change in population size, until they meet somewhere in the middle of our domain.
 
 \begin{do-it-yourself}
-Additional Problem Sheet 2 contains an example of the use of this method. Also, there is a link in this chapter's extra reading to a bunch of worked problems using this method of symmetry reduction/similarity scaling.
+Problems Class 3 and Additional Problem Sheet 2 contains an example of the use of this method. Also, there is a link in this chapter's extra reading to a bunch of worked problems using this method of symmetry reduction/similarity scaling.
 \end{do-it-yourself}
 
 \begin{extra-reading}

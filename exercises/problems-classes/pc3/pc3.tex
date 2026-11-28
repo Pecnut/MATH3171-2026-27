@@ -8,6 +8,137 @@
 
 \begin{enumerate}[label={\bf \arabic{*}.\;}, ref={\arabic{*}},itemsep=3ex, left=0ex]
 
+    % Q0
+    \question{Epithelial cells? They look similar\dots}
+    {
+      Epithelial cells live in the body and form sheets that cover organs. When a population of these cells is released from confinement, the resulting cell sheet expands. Unlike isolated cells undergoing random motion, cells within a dense sheet interact mechanically with their neighbours. These interactions can lead to density-dependent collective movement.
+      
+      A simple model of the motion of these cells in 1D, $u(x,t)$, says
+      \begin{equation}
+      	\pd{u}{t} = \pd{}{x}\left[ u^2 \pd{u}{x} \right].
+		\label{governing}
+      \end{equation}
+      Suppose that initially the cells are concentrated around the origin, with total population $Q$,
+      \begin{equation} 
+      	u(x,0)=Q\delta(x), \qquad u\to0\quad\text{as }|x|\to\infty.
+	  \end{equation}
+      
+      \begin{enumerate}[label=(\alph*)]
+        \item Quickly, do the cells effectively diffuse quicker or slower where the cells are more concentrated?
+        
+        \item We will now seek a similarity solution of the form
+        \begin{equation}
+        	u(x,t)=\frac{1}{t^{\alpha}}v(\eta),\qquad \eta=\frac{x}{t^\beta},
+        \end{equation}
+        for some $\alpha$, $\beta$. (Open your notes to follow the method, as seen in class.)
+        \begin{enumerate}[label=(\roman*)]
+        \item Show that under this change of variables, \cref{governing} becomes
+        \begin{equation}
+        	\frac{1}{t^{\alpha+1}}\left[-\alpha v - \eta \beta \fd{v}{\eta}\right] = \frac{1}{t^{3\alpha + 2\beta}}\fd{}{\eta}\left[v^2 \fd{v}{\eta}\right].
+        \end{equation}
+        \item Next, show that, as part of the method, the exponents $\alpha$ and $\beta$ should be chosen such that
+        \begin{equation}
+        	\alpha + \beta = \frac12 \quad \text{and} \quad \alpha = \beta.
+        \end{equation}
+        \item Hence show that the resulting ordinary differential equation can be integrated to give
+        \begin{equation}
+        	v^2=A-\frac14\eta^2,
+        \end{equation}
+        where $A$ is a positive constant.
+        \end{enumerate}
+        
+        \item Explain why the physically relevant solution must have compact support, and hence determine the position of the advancing cell front.
+        
+        \item \emph{No further work required!} Convince yourself that $A$ can be found by using $Q$:
+        \begin{equation}
+        	Q = \int_{-\infty}^\infty u(x,t) \, \d x = \int_{-2\sqrt{A}}^{2\sqrt{A}} \sqrt{A-\frac14\eta^2} \, \d \eta = \pi A \implies A = \frac{Q}{\pi}.
+        \end{equation}
+        You should be able to explain every step in the above equation.
+
+        \end{enumerate}
+    
+        }{
+        \begin{enumerate}[label=(\alph*)]
+        
+        \item The effective diffusion coefficient here is $D(u) = u^2$, which is larger for more concentrated regions. Therefore cells spread more readily in regions of higher cell density.
+        
+        \item  We introduce the similarity solution
+        \begin{equation}
+        	u(x,t)=\frac{1}{t^{\alpha}}v(\eta),\qquad \eta=\frac{x}{t^\beta}.
+        \end{equation}
+        \begin{enumerate}[label=(\roman*)]
+        \item Under this transformation, the left-hand side of our equation becomes (chain rule and product rule, then eliminating $x$)
+        \begin{align}
+        	\pd{u}{t} &= \frac{-\alpha}{t^{\alpha+1}}v + \frac{1}{t^\alpha}\fd{v}{\eta}\pd{\eta}{t} \\
+	&= \frac{-\alpha}{t^{\alpha+1}}v + \frac{1}{t^\alpha} \fd{v}{\eta} \frac{(-\beta x)}{t^{\beta+1}} \\
+	&= \frac{-\alpha}{t^{\alpha+1}}v + \frac{1}{t^\alpha} \fd{v}{\eta} \frac{(-\beta t^\beta \eta)}{t^{\beta+1}} \\	
+	&= \frac{-\alpha}{t^{\alpha+1}}v - \frac{\eta \beta}{t^{\alpha+1}}\fd{v}{\eta}\\
+	&= \frac{1}{t^{\alpha+1}}\left[-\alpha v - \eta \beta \fd{v}{\eta}\right],
+        \end{align}
+        whereas on the right-hand side we can use
+        \begin{equation}
+        	\pd{}{x} = \pd{\eta}{x}\pd{}{\eta} = \frac{1}{t^\beta}\pd{}{\eta}
+        \end{equation}
+        to find
+        \begin{align}
+        	\pd{}{x}\left[u^2 \pd{u}{x}\right] &= \frac{1}{t^\beta}\pd{}{\eta} \left[ u^2 \frac{1}{t^\beta}\pd{u}{\eta}\right] \\
+	&= \frac{1}{t^\beta}\pd{}{\eta}\left[v^2 \frac{1}{t^{3\alpha+\beta}}\fd{v}{\eta}\right]\\
+	&= \frac{1}{t^{3\alpha + 2\beta}}\fd{}{\eta}\left[v^2 \fd{v}{\eta}\right].
+        \end{align}
+        On the last line, we've been able to move all the $t$ terms outside the partial derivative because we have moved from our independent variables $(x,t)$ to $(\eta, t)$. Once the $t$ terms are outside the derivative, only functions of $\eta$ are left inside, so we can write it as a full derivative.
+        \item Comparing the $t$-exponent on each side, we see we would like 
+        \begin{equation}
+        	\alpha + 1 = 3\alpha + 2 \beta \implies \alpha + \beta = \frac12.
+        \end{equation}
+        Putting both sides of the equation together, we therefore have
+        \begin{equation}
+        	\alpha v + \eta \beta \fd{v}{\eta} + \fd{}{\eta}\left[v^2 \fd{v}{\eta} \right] = 0.
+        \end{equation}
+        (See that this is slightly easier than the version we saw in class, since there is no $1/\eta$ in front of the third term.)
+        
+        The aim is to turn the first two terms into a derivative so we can integrate the whole equation. Notice that, for some $\gamma$,
+        \begin{equation}
+        	\gamma\fd{}{\eta}\left[v\eta\right] = \gamma v + \gamma \eta\fd{v}{\eta}.
+        \end{equation}
+        This is the form we need if $\alpha=\gamma$ and $\gamma=\beta$, i.e.\ $\alpha=\beta$. 
+        \item We therefore have two simultaneous equations,
+        \begin{equation}
+        \left.\begin{aligned}
+        	\alpha + \beta &= \frac12\\
+			\alpha &= \beta 
+        \end{aligned}\right\} \implies \alpha = \beta = \frac14;
+        \end{equation}
+        meanwhile our differential equation has become
+        \begin{equation}
+        	\fd{}{\eta} \left[ \beta v \eta + v^2 \fd{v}{\eta} \right] = 0.
+        \end{equation}
+        Integrating with respect to $\eta$ gives
+        \begin{equation}
+        	\beta v \eta + v^2 \fd{v}{\eta} = C.
+        \end{equation}
+        Assuming $v \to 0$ sufficiently fast as $|\eta| \to \infty$, we get $C=0$. This leaves us with an ODE we can solve by noting \emph{either $v=0$ or}, using separation of variables,
+        \begin{align}
+        	\int v \, \d v & = - \beta \int \eta \, \d \eta\\
+			\implies \frac 12 v^2 &= -\frac{\beta}{2}\eta^2 + B \\
+			\implies v^2 &= A - \beta \eta^2 \\
+			&= A - \frac14 \eta^2,
+        \end{align}
+        substituting in the value of $\beta$ at the end there; and where $B$ and $A$ are constants.
+        \end{enumerate}
+        %
+        \item Back in the original variables, $u,x,t$, our solution is
+        \begin{equation}
+        	u(x,t) = \frac{1}{t^\alpha}v\left(\frac{x}{t^\beta}\right) = \frac{1}{t^{1/4}}\sqrt{A - \frac{x^2}{4t^{1/2}} } \qquad \text{or} \qquad u(x,t) = 0.
+        \end{equation}
+        Since $u \geq 0$, we require that the radicand is positive, i.e.\
+        \begin{equation}
+        	x^2 < 4At^{1/2} \implies |x| < 2\sqrt{A}t^{1/4};
+        \end{equation}
+        and outside of this region, $u=0$. The solution therefore has compact support and the advancing cell front grows like $t^{1/4}$.  
+        \end{enumerate}
+        }
+
+
     % Q1
     \question{SIR model revisited}
     { % Question
@@ -107,146 +238,146 @@
     }
 
     %Q2
-    \question{SIR with temporary immunity}
-    { % Question
-      So far, we have assumed that immunity is permanent (how has this been encoded into our model?) What if immunity is only temporary? We know that Covid-19 reinfections are possible.
-      \begin{enumerate}[label=(\alph*)]
-        \item Introduce a new term to our equations which represents the `movement' of the population from the immune section, $R$, to the susceptible section, $S$.
-        \item Show that there are two equilibria of this new model, with one of them given by
-          \begin{equation}
-            S = \frac{\gamma}{\beta}, \quad I = \frac{N-\frac{\gamma}{\beta}}{1 + \frac{\gamma}{\delta}}, \quad R = \frac{N-\frac{\gamma}{\beta}}{1 + \frac{\delta}{\gamma}},
-          \end{equation}
-          where $\delta$ is the factor on your $R$ terms in the governing equations. Is this different to our original SIR model, and if so, how?
-        \item By using the equation for $N$ to eliminate $R$ from your expression for $\fd{S}{t}$, write down two equations governing this system.
-        \item By writing down the Jacobian of this reduced system where appropriate, perform a linear stability analysis on the equilibria you have found, and state under what conditions each equilibrium is asymptotically stable/unstable/degenerate. (Hint: you may find the rules about determinants and traces useful.)
-        \item How might you explain this to the general public? (Assuming you are able to crop your slides to the correct aspect ratio.) [This last comment would have been considered humorous and topical in 2020; maybe you remember this...?]
-      \end{enumerate}
-    }
-    { % Solution
-      \begin{enumerate}[label=(\alph*)]
-        \item Our new system is
-          \begin{align}
-            \fd{S}{t} &= - \beta I S + \delta R, \\
-            \fd{I}{t} &= \beta I S - \gamma I, \\
-            \fd{R}{t} &= \gamma I - \delta R, \\
-            N &= S + I + R.
-          \end{align}
+%    \question{SIR with temporary immunity}
+%    { % Question
+%      So far, we have assumed that immunity is permanent (how has this been encoded into our model?) What if immunity is only temporary? We know that Covid-19 reinfections are possible.
+%      \begin{enumerate}[label=(\alph*)]
+%        \item Introduce a new term to our equations which represents the `movement' of the population from the immune section, $R$, to the susceptible section, $S$.
+%        \item Show that there are two equilibria of this new model, with one of them given by
+%          \begin{equation}
+%            S = \frac{\gamma}{\beta}, \quad I = \frac{N-\frac{\gamma}{\beta}}{1 + \frac{\gamma}{\delta}}, \quad R = \frac{N-\frac{\gamma}{\beta}}{1 + \frac{\delta}{\gamma}},
+%          \end{equation}
+%          where $\delta$ is the factor on your $R$ terms in the governing equations. Is this different to our original SIR model, and if so, how?
+%        \item By using the equation for $N$ to eliminate $R$ from your expression for $\fd{S}{t}$, write down two equations governing this system.
+%        \item By writing down the Jacobian of this reduced system where appropriate, perform a linear stability analysis on the equilibria you have found, and state under what conditions each equilibrium is asymptotically stable/unstable/degenerate. (Hint: you may find the rules about determinants and traces useful.)
+%        \item How might you explain this to the general public? (Assuming you are able to crop your slides to the correct aspect ratio.) [This last comment would have been considered humorous and topical in 2020; maybe you remember this...?]
+%      \end{enumerate}
+%    }
+%    { % Solution
+%      \begin{enumerate}[label=(\alph*)]
+%        \item Our new system is
+%          \begin{align}
+%            \fd{S}{t} &= - \beta I S + \delta R, \\
+%            \fd{I}{t} &= \beta I S - \gamma I, \\
+%            \fd{R}{t} &= \gamma I - \delta R, \\
+%            N &= S + I + R.
+%          \end{align}
+%
+%        \item In looking for equilibria, we set $\fd{S}{t} = \fd{I}{t} = \fd{R}{t} = 0$:
+%          \begin{align}
+%            0 &= - \beta I S + \delta R, \label{s-eq} \\
+%            0 &= I (\beta S - \gamma), \label{i-eq}\\
+%            0 &= \gamma I - \delta R, \\
+%            N &= S + I + R.
+%          \end{align}
+%          \Cref{i-eq} tells us that one possibility is $I=0$, in which case it follows that $R=0$ and $S=N$ from the other equations: i.e.\ this is our disease-free equilibrium.
+%
+%          It also gives us the other possibility that $S = \gamma/\beta$. In which case, replacing $R$ with $N - S - I$ = $N -\gamma/\beta - I$ in \cref{s-eq} gives us
+%          \begin{align}
+%            0 &= -\beta I \frac{\gamma}{\beta} + \delta\left(N-\frac{\gamma}{\beta} - I\right)\\
+%            &= -I\gamma + \delta\left(N-\frac{\gamma}{\beta} - I\right) \\
+%            &= -I(\gamma+\delta) + \delta\left(N-\frac{\gamma}{\beta}\right),
+%          \end{align}
+%          i.e.\
+%          \begin{equation}
+%            I = \frac{\delta(N-\gamma/\beta)}{\gamma+\delta} = \frac{N-\frac{\gamma}{\beta}}{1 + \frac{\gamma}{\delta}}.
+%          \end{equation}
+%
+%          Then,
+%          \begin{align}
+%            R &= N - S - I \\
+%            &= N - \frac{\gamma}{\beta} - \frac{\delta(N - \frac{\gamma}{\beta})}{\gamma+\delta} \\
+%            &= \frac{N(\gamma+\delta)-\frac{\gamma}{\beta}(\gamma+\delta)-\delta(N-\frac{\gamma}{\beta})}{\gamma+\delta} \\
+%            &= \frac{N\gamma - \gamma^2/\beta}{\gamma+\delta} = \frac{N-\frac{\gamma}{\beta}}{1 + \frac{\delta}{\gamma}}.
+%          \end{align}
+%
+%          This is different to our original SIR model because although the disease-free equilibrium is the same, we don't have an additional one-parameter family of equilibria.
+%
+%        \item As instructed,
+%          \begin{align}
+%            \fd{S}{t} &= - \beta I S + \delta(N - S - I),\\
+%            \fd{I}{t} &= \beta I S - \gamma I.
+%          \end{align}
+%          The Jacobian, $\m{J}$, is
+%          \begin{equation}
+%            \m{J} =
+%            \begin{pmatrix}
+%              -(\beta I + \delta) & -(\beta S + \delta) \\
+%              \beta I & \beta S - \gamma
+%            \end{pmatrix}.
+%          \end{equation}
+%
+%        \item Linear stability analysis: on our disease-free equilibrium, $(S,I,R) = (N,0,0)$, our Jacobian is
+%          \begin{equation}
+%            \m{J} =
+%            \begin{pmatrix}
+%              -\delta & -(\beta N + \delta) \\
+%              0 & \beta N - \gamma
+%            \end{pmatrix}.
+%          \end{equation}
+%          Since there is a zero on the off-diagonal, the eigenvalues are just the terms on the diagonal, namely
+%          %Doing this the hard way (not looking at the trace/determinant), we see that solving $\det(\m{J} - \lambda\m{I}) = 0$ gives us
+%          \begin{equation}
+%            \lambda_1 = -\delta, \quad \lambda_2 = \beta N - \gamma.
+%          \end{equation}
+%          The second eigenvalue is only positive when $\beta N /\gamma > 1$, i.e.\ $R_0 > 1$, in which case this is \emph{unstable}. If $R_0 < 1$, it is \emph{asymptotically stable}.
+%
+%          [If you did this the trace/determinant way---and you shouldn't, because the eigenvalues can be read off directly---you would get
+%            \begin{equation}
+%              \tr(\m{J}) = \beta N - \gamma -\delta, \qquad \det(\m{J}) = -\delta(\beta N-\gamma).
+%            \end{equation}
+%            The requirement for stability of positive determinant and negative trace means
+%            \begin{align}
+%              \det(\m{J})>0 \implies & \beta N - \gamma < 0,\\
+%              \tr(\m{J})<0 \implies & \beta N - \gamma - \delta < 0,
+%            \end{align}
+%          but since the bottom condition is weaker than the top, we just have $\beta N-\gamma<0$, i.e.\ $R_0 < 1$ for asymptotic stability.]
+%
+%          As for the other equilibrium where $S = \gamma/\beta$, no off-diagonal zeros so we go for the trace/determinant approach directly:
+%          \begin{align}
+%            \tr(\m{J}) &= -(\beta I + \delta) + \beta S - \gamma \\
+%            &= -(\beta I + \delta)
+%          \end{align}
+%          which is negative because $\beta$, $I$ and $\delta$ are all positive terms. As for the determinant,
+%          \begin{align}
+%            \det(\m{J}) &= -(\beta I + \delta)(\beta S - \gamma) + (\beta S + \delta)\beta I \\
+%            &= (\gamma + \delta)\beta I
+%          \end{align}
+%          which is positive because it consists of purely positive terms. Since stability requires positive determinant and negative trace, this equilibrium is \emph{asymptotically stable}.
+%
+%        \item (I leave this up to you)
+%
+%      \end{enumerate}
+%
+%    }
 
-        \item In looking for equilibria, we set $\fd{S}{t} = \fd{I}{t} = \fd{R}{t} = 0$:
-          \begin{align}
-            0 &= - \beta I S + \delta R, \label{s-eq} \\
-            0 &= I (\beta S - \gamma), \label{i-eq}\\
-            0 &= \gamma I - \delta R, \\
-            N &= S + I + R.
-          \end{align}
-          \Cref{i-eq} tells us that one possibility is $I=0$, in which case it follows that $R=0$ and $S=N$ from the other equations: i.e.\ this is our disease-free equilibrium.
-
-          It also gives us the other possibility that $S = \gamma/\beta$. In which case, replacing $R$ with $N - S - I$ = $N -\gamma/\beta - I$ in \cref{s-eq} gives us
-          \begin{align}
-            0 &= -\beta I \frac{\gamma}{\beta} + \delta\left(N-\frac{\gamma}{\beta} - I\right)\\
-            &= -I\gamma + \delta\left(N-\frac{\gamma}{\beta} - I\right) \\
-            &= -I(\gamma+\delta) + \delta\left(N-\frac{\gamma}{\beta}\right),
-          \end{align}
-          i.e.\
-          \begin{equation}
-            I = \frac{\delta(N-\gamma/\beta)}{\gamma+\delta} = \frac{N-\frac{\gamma}{\beta}}{1 + \frac{\gamma}{\delta}}.
-          \end{equation}
-
-          Then,
-          \begin{align}
-            R &= N - S - I \\
-            &= N - \frac{\gamma}{\beta} - \frac{\delta(N - \frac{\gamma}{\beta})}{\gamma+\delta} \\
-            &= \frac{N(\gamma+\delta)-\frac{\gamma}{\beta}(\gamma+\delta)-\delta(N-\frac{\gamma}{\beta})}{\gamma+\delta} \\
-            &= \frac{N\gamma - \gamma^2/\beta}{\gamma+\delta} = \frac{N-\frac{\gamma}{\beta}}{1 + \frac{\delta}{\gamma}}.
-          \end{align}
-
-          This is different to our original SIR model because although the disease-free equilibrium is the same, we don't have an additional one-parameter family of equilibria.
-
-        \item As instructed,
-          \begin{align}
-            \fd{S}{t} &= - \beta I S + \delta(N - S - I),\\
-            \fd{I}{t} &= \beta I S - \gamma I.
-          \end{align}
-          The Jacobian, $\m{J}$, is
-          \begin{equation}
-            \m{J} =
-            \begin{pmatrix}
-              -(\beta I + \delta) & -(\beta S + \delta) \\
-              \beta I & \beta S - \gamma
-            \end{pmatrix}.
-          \end{equation}
-
-        \item Linear stability analysis: on our disease-free equilibrium, $(S,I,R) = (N,0,0)$, our Jacobian is
-          \begin{equation}
-            \m{J} =
-            \begin{pmatrix}
-              -\delta & -(\beta N + \delta) \\
-              0 & \beta N - \gamma
-            \end{pmatrix}.
-          \end{equation}
-          Since there is a zero on the off-diagonal, the eigenvalues are just the terms on the diagonal, namely
-          %Doing this the hard way (not looking at the trace/determinant), we see that solving $\det(\m{J} - \lambda\m{I}) = 0$ gives us
-          \begin{equation}
-            \lambda_1 = -\delta, \quad \lambda_2 = \beta N - \gamma.
-          \end{equation}
-          The second eigenvalue is only positive when $\beta N /\gamma > 1$, i.e.\ $R_0 > 1$, in which case this is \emph{unstable}. If $R_0 < 1$, it is \emph{asymptotically stable}.
-
-          [If you did this the trace/determinant way---and you shouldn't, because the eigenvalues can be read off directly---you would get
-            \begin{equation}
-              \tr(\m{J}) = \beta N - \gamma -\delta, \qquad \det(\m{J}) = -\delta(\beta N-\gamma).
-            \end{equation}
-            The requirement for stability of positive determinant and negative trace means
-            \begin{align}
-              \det(\m{J})>0 \implies & \beta N - \gamma < 0,\\
-              \tr(\m{J})<0 \implies & \beta N - \gamma - \delta < 0,
-            \end{align}
-          but since the bottom condition is weaker than the top, we just have $\beta N-\gamma<0$, i.e.\ $R_0 < 1$ for asymptotic stability.]
-
-          As for the other equilibrium where $S = \gamma/\beta$, no off-diagonal zeros so we go for the trace/determinant approach directly:
-          \begin{align}
-            \tr(\m{J}) &= -(\beta I + \delta) + \beta S - \gamma \\
-            &= -(\beta I + \delta)
-          \end{align}
-          which is negative because $\beta$, $I$ and $\delta$ are all positive terms. As for the determinant,
-          \begin{align}
-            \det(\m{J}) &= -(\beta I + \delta)(\beta S - \gamma) + (\beta S + \delta)\beta I \\
-            &= (\gamma + \delta)\beta I
-          \end{align}
-          which is positive because it consists of purely positive terms. Since stability requires positive determinant and negative trace, this equilibrium is \emph{asymptotically stable}.
-
-        \item (I leave this up to you)
-
-      \end{enumerate}
-
-    }
-
-    % Q3
-    \question{Advection and diffusion}
-    {
-      Last week we introduced the advection--diffusion equation for a concentration or population $c(\v{x},t)$,
-      \begin{equation}
-        \pd{c}{t} = -\vnabla\cdot(c\v{v})+D\Lap c + f.
-      \end{equation}
-      \begin{enumerate}[label=(\alph*)]
-        \item In words, what is diffusion?
-        \item In words, what is advection?
-        \item What does $f$ represent?
-        \item What does this equation look like in one spatial dimension, $\v{x}=x$?
-      \end{enumerate}
-    }
-    { % Solution
-      These questions are here just to solidify your intuition.
-      \begin{enumerate}[label=(\alph*)]
-        \item (for example) Diffusion is the spreading out of the population over space, essentially due to individual random motion (but the centre of mass stays the same).
-        \item (for example) Advection is the movement of the centre of mass of the population, or in other words a bulk motion (think ducks being carried away down a river).
-        \item $f(c)$ is any source or sink term, and this can be any of the population models we have seen so far this term.
-        \item In one spatial dimension, this is
-          \begin{equation}
-            \pd{c}{t} = -\pd{}{x}(cv)+D\pdd{c}{x} + f.
-          \end{equation}
-      \end{enumerate}
-
-    }
+%    % Q3
+%    \question{Advection and diffusion}
+%    {
+%      Last week we introduced the advection--diffusion equation for a concentration or population $c(\v{x},t)$,
+%      \begin{equation}
+%        \pd{c}{t} = -\vnabla\cdot(c\v{v})+D\Lap c + f.
+%      \end{equation}
+%      \begin{enumerate}[label=(\alph*)]
+%        \item In words, what is diffusion?
+%        \item In words, what is advection?
+%        \item What does $f$ represent?
+%        \item What does this equation look like in one spatial dimension, $\v{x}=x$?
+%      \end{enumerate}
+%    }
+%    { % Solution
+%      These questions are here just to solidify your intuition.
+%      \begin{enumerate}[label=(\alph*)]
+%        \item (for example) Diffusion is the spreading out of the population over space, essentially due to individual random motion (but the centre of mass stays the same).
+%        \item (for example) Advection is the movement of the centre of mass of the population, or in other words a bulk motion (think ducks being carried away down a river).
+%        \item $f(c)$ is any source or sink term, and this can be any of the population models we have seen so far this term.
+%        \item In one spatial dimension, this is
+%          \begin{equation}
+%            \pd{c}{t} = -\pd{}{x}(cv)+D\pdd{c}{x} + f.
+%          \end{equation}
+%      \end{enumerate}
+%
+%    }
 
     %\section{SIR with natural birth and death}
     %We now return to our original SIR model, but add in natural birth and death. We haven't added this in so far (why might that be OK?) but don't forget that these terms also represent immigration and emigration: a rush of Londoners travelling to their second homes in Cornwall, for example.
