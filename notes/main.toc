@@ -30,33 +30,33 @@
 \contentsline {subsection}{\numberline {2.1.4}Order notation, $\mathcal {O}$}{24}{subsection.2.1.4}%
 \contentsline {subsection}{\numberline {2.1.5}Four steps of a linear stability analysis}{25}{subsection.2.1.5}%
 \contentsline {subsection}{\numberline {2.1.6}Linear stability analysis of the damped pendulum}{25}{subsection.2.1.6}%
-\contentsline {paragraph}{Stability of $\theta _0=0$:}{27}{equation.2.1.20b}%
-\contentsline {paragraph}{Stability of $\theta _0 =\pi $:}{27}{equation.2.1.22}%
+\contentsline {paragraph}{Stability of $\theta _0=0$:}{27}{equation.2.20b}%
+\contentsline {paragraph}{Stability of $\theta _0 =\pi $:}{27}{equation.2.22}%
 \contentsline {subsection}{\numberline {2.1.7}Linear stability analysis of the frictionless pendulum}{28}{subsection.2.1.7}%
-\contentsline {paragraph}{Stability of $\theta _0=0$:}{28}{equation.2.1.26}%
-\contentsline {paragraph}{Stability of $\theta _0=\pi $:}{28}{equation.2.1.27}%
+\contentsline {paragraph}{Stability of $\theta _0=0$:}{28}{equation.2.26}%
+\contentsline {paragraph}{Stability of $\theta _0=\pi $:}{28}{equation.2.27}%
 \contentsline {subsection}{\numberline {2.1.8}Summary}{28}{subsection.2.1.8}%
 \contentsline {section}{\numberline {2.2}General single autonomous ODEs}{29}{section.2.2}%
 \contentsline {paragraph}{The degenerate case}{32}{figure.caption.33}%
 \contentsline {section}{\numberline {2.3}General systems of first order autonomous ODEs}{33}{section.2.3}%
-\contentsline {paragraph}{Stability of $(0,0)$:}{36}{equation.2.3.63}%
-\contentsline {paragraph}{Stability of $(1,1)$:}{36}{equation.2.3.64}%
+\contentsline {paragraph}{Stability of $(0,0)$:}{36}{equation.2.63}%
+\contentsline {paragraph}{Stability of $(1,1)$:}{36}{equation.2.64}%
 \contentsline {chapter}{\numberline {3}Two-dimensional systems of interacting populations}{38}{chapter.3}%
 \contentsline {section}{\numberline {3.1}General stability criteria for 2D systems}{38}{section.3.1}%
-\contentsline {paragraph}{Remark}{41}{equation.3.1.8}%
+\contentsline {paragraph}{Remark}{41}{equation.3.8}%
 \contentsline {subsection}{\numberline {3.1.1}Phase portraits}{41}{subsection.3.1.1}%
 \contentsline {section}{\numberline {3.2}Lotka--Volterra revisited}{42}{section.3.2}%
 \contentsline {paragraph}{Periodic behaviour is seen in nature.}{43}{figure.caption.37}%
 \contentsline {paragraph}{...but so is extinction.}{43}{figure.caption.38}%
 \contentsline {paragraph}{Odd sensitivity to initial conditions.}{44}{figure.caption.38}%
 \contentsline {section}{\numberline {3.3}Competitive Lotka--Volterra: the exclusion principle}{44}{section.3.3}%
-\contentsline {paragraph}{Stability of $(0,0)$:}{48}{equation.3.3.17}%
+\contentsline {paragraph}{Stability of $(0,0)$:}{48}{equation.3.17}%
 \contentsline {paragraph}{Stability of $(0,1)$:}{48}{figure.caption.42}%
-\contentsline {paragraph}{Stability of $(1,0)$:}{48}{equation.3.3.19}%
-\contentsline {paragraph}{Stability of $\left ( \frac {1-\gamma _1}{1-\gamma _1\gamma _2}, \frac {1-\gamma _2}{1-\gamma _1\gamma _2} \right )$:}{49}{equation.3.3.19}%
+\contentsline {paragraph}{Stability of $(1,0)$:}{48}{equation.3.19}%
+\contentsline {paragraph}{Stability of $\left ( \frac {1-\gamma _1}{1-\gamma _1\gamma _2}, \frac {1-\gamma _2}{1-\gamma _1\gamma _2} \right )$:}{49}{equation.3.19}%
 \contentsline {subsection}{\numberline {3.3.1}Reflections on our new model}{51}{subsection.3.3.1}%
 \contentsline {paragraph}{An analogy with the pendulum}{52}{subsection.3.3.1}%
-\contentsline {paragraph}{How could we fix this?}{52}{equation.3.3.24}%
+\contentsline {paragraph}{How could we fix this?}{52}{equation.3.24}%
 \contentsline {chapter}{\numberline {4}Bifurcations}{54}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Bifurcations of scalar equations}{54}{section.4.1}%
 \contentsline {subsection}{\numberline {4.1.1}Logistic growth with harvesting}{54}{subsection.4.1.1}%
@@ -69,35 +69,35 @@
 \contentsline {paragraph}{Pitchfork bifurcation}{60}{figure.caption.48}%
 \contentsline {paragraph}{Hysteresis (again)}{61}{figure.caption.49}%
 \contentsline {section}{\numberline {4.2}The Schnakenberg enzyme reaction system}{62}{section.4.2}%
-\contentsline {subsubsection}{\Circled {\smaller \sf \hspace {0.1ex}2}\tmspace +\thickmuskip {.2777em}\tmspace +\thickmuskip {.2777em}Linearise the system}{65}{equation.4.2.15}%
+\contentsline {subsubsection}{\Circled {\smaller \sf \hspace {0.1ex}2}\tmspace +\thickmuskip {.2777em}\tmspace +\thickmuskip {.2777em}Linearise the system}{65}{equation.4.15}%
 \contentsline {paragraph}{Spatial behaviour}{67}{figure.caption.53}%
 \contentsline {chapter}{\numberline {5}Diffusion of populations}{68}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Random walks}{69}{section.5.1}%
 \contentsline {subsection}{\numberline {5.1.1}Discrete random walks}{69}{subsection.5.1.1}%
 \contentsline {subsection}{\numberline {5.1.2}Continuum limit of random walks}{71}{subsection.5.1.2}%
 \contentsline {section}{\numberline {5.2}The advection--diffusion equation}{71}{section.5.2}%
-\contentsline {paragraph}{Fick's law of diffusion}{73}{equation.5.2.12}%
+\contentsline {paragraph}{Fick's law of diffusion}{73}{equation.5.12}%
 \contentsline {section}{\numberline {5.3}The 1D diffusion equation on a bounded domain}{73}{section.5.3}%
-\contentsline {paragraph}{Case I, $\lambda > 0$:}{75}{equation.5.3.23}%
-\contentsline {paragraph}{Case II, $\lambda =0$:}{75}{equation.5.3.30}%
-\contentsline {paragraph}{Case III, $\lambda <0$:}{75}{equation.5.3.30}%
+\contentsline {paragraph}{Case I, $\lambda > 0$:}{75}{equation.5.23}%
+\contentsline {paragraph}{Case II, $\lambda =0$:}{75}{equation.5.30}%
+\contentsline {paragraph}{Case III, $\lambda <0$:}{75}{equation.5.30}%
 \contentsline {paragraph}{What about Dirichlet boundary conditions?}{78}{figure.caption.58}%
 \contentsline {section}{\numberline {5.4}The 1D diffusion equation on an unbounded domain}{79}{section.5.4}%
 \contentsline {subsection}{\numberline {5.4.1}The Fourier transform}{80}{subsection.5.4.1}%
 \contentsline {subsection}{\numberline {5.4.2}Solving the diffusion equation}{80}{subsection.5.4.2}%
 \contentsline {subsection}{\numberline {5.4.3}Fundamental solutions (or Green's functions)}{82}{subsection.5.4.3}%
 \contentsline {subsection}{\numberline {5.4.4}Solving the diffusion equation with different initial conditions}{83}{subsection.5.4.4}%
-\contentsline {paragraph}{Warning: This is only for linear systems!}{84}{equation.5.4.67}%
-\contentsline {paragraph}{Reflections}{84}{equation.5.4.69}%
+\contentsline {paragraph}{Warning: This is only for linear systems!}{84}{equation.5.67}%
+\contentsline {paragraph}{Reflections}{84}{equation.5.69}%
 \contentsline {section}{\numberline {5.5}Finite diffusion}{84}{section.5.5}%
 \contentsline {subsection}{\numberline {5.5.1}The porous medium equation}{84}{subsection.5.5.1}%
 \contentsline {subsection}{\numberline {5.5.2}Similarity solutions}{85}{subsection.5.5.2}%
 \contentsline {subsection}{\numberline {5.5.3}Back to the porous media equation}{88}{subsection.5.5.3}%
-\contentsline {paragraph}{Reflections}{90}{equation.5.5.110}%
+\contentsline {paragraph}{Reflections}{90}{equation.5.110}%
 \contentsline {chapter}{\numberline {6}Travelling waves}{92}{chapter.6}%
 \contentsline {section}{\numberline {6.1}The Fisher--Kolmogorov (FK) equation}{92}{section.6.1}%
-\contentsline {paragraph}{Stability of $(0,0)$:}{95}{equation.6.1.13}%
-\contentsline {paragraph}{Stability of $(1,0)$:}{96}{equation.6.1.15}%
+\contentsline {paragraph}{Stability of $(0,0)$:}{95}{equation.6.13}%
+\contentsline {paragraph}{Stability of $(1,0)$:}{96}{equation.6.15}%
 \contentsline {section}{\numberline {6.2}Invasion of the squirrels}{97}{section.6.2}%
 \contentsline {paragraph}{Nondimensionalise}{97}{figure.caption.65}%
 \contentsline {section}{\numberline {6.3}Invasion of the predators}{101}{section.6.3}%
@@ -106,7 +106,7 @@
 \contentsline {section}{\numberline {7.1}PDE stability is harder than ODE stability}{106}{section.7.1}%
 \contentsline {section}{\numberline {7.2}The Euler buckling problem}{107}{section.7.2}%
 \contentsline {section}{\numberline {7.3}Cow buckling}{110}{section.7.3}%
-\contentsline {paragraph}{In the real world:}{112}{equation.7.3.26}%
+\contentsline {paragraph}{In the real world:}{112}{equation.7.26}%
 \contentsline {part}{II\hspace {1em}Epiphany term}{115}{part.2}%
 \contentsline {chapter}{\numberline {8}PDE stability: populations, boundaries and spatial modes}{116}{chapter.8}%
 \contentsline {section}{\numberline {8.1}What problem are we linearising?}{116}{section.8.1}%
@@ -131,10 +131,10 @@
 \contentsline {section}{\numberline {9.5}Geometry and discrete wavenumber selection}{140}{section.9.5}%
 \contentsline {subsection}{\numberline {9.5.1}The peak unstable mode}{141}{subsection.9.5.1}%
 \contentsline {section}{\numberline {9.6}Example: Turing analysis of the Schnakenberg system}{142}{section.9.6}%
-\contentsline {subsubsection}{Condition 1}{143}{equation.9.6.56}%
-\contentsline {subsubsection}{Condition 2}{143}{equation.9.6.57}%
-\contentsline {subsubsection}{Condition 3}{143}{equation.9.6.58}%
-\contentsline {subsubsection}{Condition 4}{144}{equation.9.6.59}%
+\contentsline {subsubsection}{Condition 1}{143}{equation.9.56}%
+\contentsline {subsubsection}{Condition 2}{143}{equation.9.57}%
+\contentsline {subsubsection}{Condition 3}{143}{equation.9.58}%
+\contentsline {subsubsection}{Condition 4}{144}{equation.9.59}%
 \contentsline {subsection}{\numberline {9.6.1}Summary of the conditions}{144}{subsection.9.6.1}%
 \contentsline {subsection}{\numberline {9.6.2}Mode selection via parameter controls (non-examinable)}{146}{subsection.9.6.2}%
 \contentsline {section}{\numberline {9.7}Usefulness \& limitations of Turing-type analysis}{146}{section.9.7}%
