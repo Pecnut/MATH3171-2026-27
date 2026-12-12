@@ -13,7 +13,7 @@ If we assume the food supply of this species is unlimited, it seems reasonable t
 \begin{equation}\label{exp_growth_model}
 \fd{x}{t} = a x \implies x(t) = A\e^{a t}.
 \end{equation}
-Here, $a>0$ is the growth (birth ratio per greenfly) and $A = x(0)$ is the initial population size. It tells us that the population grows without bound over time -- see \cref{fig:exponential-growth}.
+Here, $a>0$ is the growth rate (birth ratio per greenfly) and $A = x(0)$ is the initial population size. It tells us that the population grows without bound over time -- see \cref{fig:exponential-growth}.
 
 \begin{figure}%
 	\centering%
@@ -36,9 +36,9 @@ The simplest example of such a model is the \emph{logistic equation}. Originally
 \label{logistic}
 \fd{x}{t} = a x\left(1-\frac{x}{K}\right),
 \end{equation}
-where $a>0$ is the usual growth term and, as we shall see, $K$ is the limiting population or \emph{carrying capacity}. 
+where $a>0$ is the usual growth rate and, as we shall see, $K$ is the limiting population or \emph{carrying capacity}. 
 
-Can we guess what this model looks like?  See that there is an equilibrium ($\fd{x}{t} = 0$) at $x=K$. The term $(1-x/K)$ is negative if $x>K$ and positive if $x<K$ so we might expect it to either decay towards $K$ from above and up towards $K$ if from below. 
+Can we guess what this model looks like?  See that there is an equilibrium ($\fd{x}{t} = 0$) at $x=K$. The term $(1-x/K)$ is negative if $x>K$ and positive if $x<K$ so we might expect it to either decay towards $K$ from above or up towards $K$ if from below. 
 
 This sort of analysis turns out to be quite common for population models because it is not always possible to solve them analytically. Thankfully this time we can, however.
 
@@ -90,14 +90,14 @@ The equations of equilibrium are
 \begin{equation}
  0 = u^2+v^2,\qquad  0 = uv
 \end{equation}
-(the only solution to which is $u=v=0$). The definition of equilibrium is often (in a dynamical systems context) referred to as a \emph{steady state} or \emph{fixed point}.
+(the only solution to which is $u=v=0$). Equilibria are often (in a dynamical systems context) referred to as \emph{steady states} or \emph{fixed points}.
 
 \item[Permissible/feasible equilibrium:]
-We earlier demanded that the population is $\geq 0$. We thus define a \emph{permissible} or \emph{feasible equilibrium} as one which satisfies this criteria. It will be important throughout the course that our models have permissible equilibria to be valid. Another idea we will come to discuss is that a good model should not allow a positive initial population to become negative.
+We earlier demanded that the population is $\geq 0$. We thus define a \emph{permissible} or \emph{feasible equilibrium} as one which satisfies this criterion. It will be important throughout the course that our models have permissible equilibria to be valid. Another idea we will come to discuss is that a good model should not allow a positive initial population to become negative.
 \end{description}
 
 \subsection{A first look at stability}
-We note that for any positive $A$, \cref{logsol} will tend to $K$. We say that the $x=K$ equilibrium is \emph{stable} because any small change from $x=K$ (say $x= K-\ep$) will tend back to $x=K$ if we go forward in time (convince yourself of this by looking again at \cref{fig:logistic-growth}). However, if we are at $x=0$ and there is a sudden small change to  $x=\ep$, perhaps representing a small population migration, if we go forward in time it will grow inexorably towards $K$. Thus we say that the $x=0$ equilibrium is \emph{unstable}. 
+We note that for any positive $x(0)$, \cref{logsol} will tend to $K$. We say that the $x=K$ equilibrium is \emph{stable} because any small change from $x=K$ (say $x= K-\ep$) will tend back to $x=K$ if we go forward in time (convince yourself of this by looking again at \cref{fig:logistic-growth}). However, if we are at $x=0$ and there is a sudden small change to  $x=\ep$, perhaps representing a small population migration, if we go forward in time it will grow inexorably towards $K$. Thus we say that the $x=0$ equilibrium is \emph{unstable}. 
 
 But did we need to solve the logistic equation, \cref{logistic}, to find this? Actually no! Because our differential equation is of the form $\fd{x}{t} = f(x)$, we can use a common technique where we simply plot $\fd{x}{t}$ against $x$ (known as plotting the \emph{phase space}) and make some observations. 
 
@@ -125,7 +125,7 @@ Let's use this graphical phase space technique on another model. In the 1930s, A
 \begin{figure}%
 	\centering
 	\input{images/allee-phase.pgf}
-	\caption{The Allee effect displayed here. Stable equilibria are marked will filled circles; unstable hollow.}
+	\caption{The Allee effect displayed here. Stable equilibria are marked with filled circles; unstable hollow.}
 	\label{fig:allee-phase}
 \end{figure}%	
 
@@ -138,7 +138,7 @@ where $0 < A < K$. The phase space is shown in \cref{fig:allee-phase}. This mode
 What is the role of $a$ here? Actually very little: it scales the phase space diagram vertically, and therefore controls the timescale of movement towards/away from equilibria, but it has no effect on the qualitative properties (e.g.\ stability) of them.
 
 \begin{info}
-	Many one-dimensional population models are of the form $\fd{x}{t} = xf(x)$. These have the nice property that $x=0$ is automatically an equilibrium. This class of models are sometimes said to be \emph{Kolmogorov}.
+	Many one-dimensional population models are of the form $\fd{x}{t} = xf(x)$. These have the nice property that $x=0$ is automatically an equilibrium. This class of models is sometimes said to be \emph{Kolmogorov}.
 \end{info}
 
 There is another property of one-dimensional models on display in \cref{fig:allee-phase}: the stability of equilibria alternates as you increase $x$. This is a consequence of the continuity of $\fd{x}{t}$, or in other words, if you cross the line $\fd{x}{t}=0$ in one direction and want to cross it again, you have to cross it in the opposite direction. 
@@ -188,7 +188,7 @@ This system represents both the individual growth/decay of the species (self-int
 
 An example solution is shown for the parameters $(a,b,c,d) = (\frac23,\frac43,1,1)$, $x(0)=1$, $y(0)=1$ in \cref{lotkasols}(a). See how the peaks in the greenfly population naturally increase the ladybird food supply: the ladybird population then increases. In turn this leads to the greenfly population dropping as they get eaten, and this decrease in food supply leads to the ladybird population dropping as food becomes competitive. 
 
-This periodic behaviour is made clear using a \emph{phase plot}, as shown in \cref{lotkasols}(b). In this case we have a parametrised plot $(x(t),y(t))$: a geometric plot of the variables of the system (2D here because we have two variables). Closed curves in phase space indicate a periodic relationship between the two parameters.
+This periodic behaviour is made clear using a \emph{phase plot}, as shown in \cref{lotkasols}(b). In this case we have a parametrised plot $(x(t),y(t))$: a geometric plot of the variables of the system (2D here because we have two variables). Closed curves in phase space indicate a periodic relationship between the two variables.
 
 \begin{figure}
 \begin{subfigure}[t]{0.49\textwidth}
@@ -247,14 +247,14 @@ where
 \begin{equation}
 \gamma = c/a.
 \end{equation}
-We see that nondimensionalisation has `tidied up’ our equation -- we went from four parameters to one. Why might this matter? Well, if you fix a set of parameters you get a solution. Select another set of parameters and you get another solution. So (for given initial conditions) there are \emph{as many solutions as there are parameters}. If we have decided that the four parameters are positive real numbers, then there is a four-dimensional space of solutions: quite a lot if we want to map out all the system's behaviour! In fact, we have shown that the parameters relate to each other and that there is, in fact, only a one-dimensional space of solutions, a much simpler search.  
+We see that nondimensionalisation has `tidied up’ our equation -- we went from four parameters to one. Why might this matter? Well, if you fix a set of parameters you get a solution. Select another set of parameters and you get another solution. So (for given initial conditions) there are \emph{as many solutions as there are parameter combinations}. If we have decided that the four parameters are positive real numbers, then there is a four-dimensional space of solutions: quite a lot if we want to map out all the system's behaviour! In fact, we have shown that the parameters relate to each other and that there is, in fact, only a one-dimensional space of solutions, a much simpler search.  
 
 The scalings show that the solutions just relate by constant stretching factors. For example, if I choose $\gamma=1$, I can then set $c=2$, thus $a=2$. In fact, the parameters $b$ and $d$ are even redundant and we can just choose them (but this is rare, Lotka--Volterra is a slightly odd system). The ratio $c/d$ just stretches any $x$ solution (stretches its range/amplitude); $a/b$ stretches $y$; and the scaling along $t$ changes the period of the solutions. That is to say, for a given $\gamma$ we have a \emph{main solution} which can be simply scaled to get other solutions, \emph{without} solving the system again. 
 
 \begin{nem}
 You might have found that the choice of $X$ in \cref{TYX-scaling} was a bit of a surprise. The truth is, nondimensionalisation is more of an art than a science, and there is not normally a unique choice. Instead you will find there are different competing values to maximise when doing it. For example, typically you want your nondimensionalised parameters to have some \emph{meaning} (what is the biological interpretation of $\gamma$ here?), but this might require not actually nondimensionalising to the fewest possible parameters.
 
-Furthermore, one important caveat to the idea that nondimensionalisation is just a scaling of the axis is that this is valid as long as no parameter goes through 0 or changes sign -- if this happens, the solutions are no longer equivalent between the dimensional and nondimensional system.  
+Furthermore, one important caveat to the idea that nondimensionalisation is just a scaling of the axes is that this is valid as long as no parameter goes through 0 or changes sign -- if this happens, the solutions are no longer equivalent between the dimensional and nondimensional system.  
 
 Essentially -- \emph{here be dragons} -- but you shouldn't worry about them at this stage (they are young and tame).
 \end{nem}
@@ -316,7 +316,7 @@ We have our dynamic solutions, \cref{dynsol}, and the fixed point equilibria, \c
 \item Can one or both of the species die out if they are both nonzero at some time $t$? 
 \item Can an oscillating pair of populations relax to nonzero fixed values, i.e., do the populations ever settle? 
 \end{enumerate}
-An immediate observation in regards to (i) is that \cref{dynsol} only allows $x=0$ when $y=0$ and vice versa, so they would have to become extinct simultaneously. The existence of periodic solutions as shown in \cref{lotkacomp} seems to suggest neither (i) or (ii) can occur, because the system repeats itself cyclically. A solution which decays into equilibrium would have to have a phase space diagram which spiralled inwards. In fact, we have a precise means of determining the answer to such questions which we will discuss in \cref{chap:pendulum}.
+An immediate observation in regards to (i) is that \cref{reducedlotvol} only allows $x=0$ when $y=0$ and vice versa, so they would have to become extinct simultaneously. The existence of periodic solutions as shown in \cref{lotkacomp} seems to suggest neither (i) nor (ii) can occur, because the system repeats itself cyclically. A solution which decays into equilibrium would have to have a phase space diagram which spiralled inwards. In fact, we have a precise means of determining the answer to such questions which we will discuss in \cref{chap:pendulum}.
 
 \section*{Summary}
 \begin{enumerate}
@@ -445,13 +445,13 @@ So $\sin\ep$ is also $\order(\ep)$.
 Long story short: if something is $\order(\ep^n)$, it is the same size as, or smaller than, $\ep^n$ when $\ep \to 0$. 
 
 \begin{nem}
-	`Big O' notation is part of a class of notations called \href{https://en.wikipedia.org/wiki/Big_O_notation}{Landau notation}. In asymptotic analysis, we look at the limit as $\ep \to 0$, but in many applications, especially in computer science, we look at the limit going to infinity. For example, how many operations does it take to multiply two $N\times N$ matrices together by hand? As $N \to \infty$, it's $\order(N^2)$. The correct limit is normally clear from context.
+	`Big O' notation is part of a class of notations called \href{https://en.wikipedia.org/wiki/Big_O_notation}{Landau notation}. In asymptotic analysis, we look at the limit as $\ep \to 0$, but in many applications, especially in computer science, we look at the limit going to infinity. For example, how many operations does it take to multiply two $N\times N$ matrices together by hand? As $N \to \infty$, it's $\order(N^3)$. The correct limit is normally clear from context.
 \end{nem}
 
 
 %\section{Linear stability analysis of the damped pendulum}
 \subsection{Four steps of a linear stability analysis}
-The basic steps of a linear stability analysis are as follows
+The basic steps of a linear stability analysis are:
 \begin{enumerate}[label=(\roman*)]
 \item[\StepOneIcon] Find the system's equilibria, $\theta_0$ (we will commonly use the subscript $0$ to indicate the equilibrium solution). 
 \item[\StepTwoIcon] Assume a value which is changed from this equilibrium value by a very small amount, $\theta = \theta_0 +\ep \theta_1$, with $\ep\ll 1$. This is supposed to mimic the small vibration in the system. Substitute this into the equation and 
@@ -563,7 +563,7 @@ The bit under the square root is positive, and so $\lambda_1$ and $\lambda_2$ ar
 \begin{equation}
  \sqrt{\left(\frac{\nu}{m}\right)^2 + 4 \frac{g}{\ell}}>\frac{\nu}{m},
 \end{equation}
-so $\lambda_1$ is positive and $\lambda_2$ is negative. Thus the term $\exp(\lambda_1 t)$ will grow exponentially. Again this matches our physical intuition and small oscillations about $\theta=0$ will grow such that the pendulum moves away from the top of its arc. 
+so $\lambda_1$ is positive and $\lambda_2$ is negative. Thus the term $\exp(\lambda_1 t)$ will grow exponentially. Again this matches our physical intuition and small oscillations about $\theta=\pi$ will grow such that the pendulum moves away from the top of its arc. 
 
 \subsection{Linear stability analysis of the frictionless pendulum}
 If there is no friction, $\nu =0$, steps \StepOneIcon--\StepThreeIcon\ will be the same, except that our linearised solution is 
@@ -586,15 +586,15 @@ where
 \theta_1(t) = C \sin\left(\sqrt{\frac{g}{\ell}} t\right)+ D \cos\left(\sqrt{\frac{g}{\ell}} t \right).
 \end{equation}
 
-This case is interesting because it tells us that any small oscillation will be maintained: \emph{this is neither stable nor unstable!} In fact, in the case $\nu=0$, \cref{peneq} is integrable: that is to say, we can solve it analytically. Its solutions can be written in terms of elliptic integrals and the solutions are oscillatory with constant amplitude. The physical interpretation is that if there is no friction there is no reason for the swings of the pendulum to decay. 
+This case is interesting because it tells us that any small oscillation will be maintained: \emph{this is neither stable nor unstable!} In fact, in the case $\nu=0$, \cref{peneq} is integrable: that is to say, we can solve it analytically. Its solutions can be written in terms of elliptic functions and the solutions are oscillatory with constant amplitude. The physical interpretation is that if there is no friction there is no reason for the swings of the pendulum to decay. 
 
 \paragraph{Stability of $\theta_0=\pi$:} $\lambda_1$ and $\lambda_2$ are real and the first exponential will grow.
 
-The growth instability of this solution and the periodic nature of the system's solutions (it is possible to prove the periodicity) highlights a second issue. The linearised solutions -- which exhibit exponential growth -- often tell us little about the full nonlinear behaviour of the system -- which is periodic. It just so happens in this case that the divergence between the full and linear solutions is rapid. We will not pursue this issue much further here as it is not important in what follows. 
+The growth instability of this solution and the periodic nature of the system's solutions (it is possible to prove the periodicity) highlight a second issue. The linearised solutions -- which exhibit exponential growth -- often tell us little about the full nonlinear behaviour of the system -- which is periodic. It just so happens in this case that the divergence between the full and linear solutions is rapid. We will not pursue this issue much further here as it is not important in what follows. 
 
 \subsection{Summary}
 \begin{enumerate}
-\item To test the feasibility (stability) of equilibrium solutions we linearise the equation about the equilibrium state.
+\item To test the stability of equilibrium solutions we linearise the equation about the equilibrium state.
 \item We analyse the solutions for exponential decay or growth. If there is only decay, then the solution is stable in that it is resistant to small changes. If there is any growth it is unstable as small changes destroy the solution.
 \item Some special systems will have neither growth nor decay. In this case we know, from the nonlinear behaviour of the frictionless $\theta_0=0$ pendulum equation, that this is because neighbouring solutions are periodic.
 \end{enumerate}
@@ -668,14 +668,14 @@ to $\order(\ep^2)$.
  
 Remember for a Taylor expansion we evaluate the partial derivatives at $\ep=0$, i.e., $x=x_0$. Thus the partial derivatives, $\pd{F}{x^{(n)}}$, are constant values. Also we know $F(x_0,0,\dots 0)=0$ by our assumption of expanding around equilibrium. Thus, if we ignore terms of $\order(\ep^2)$, we have
 \begin{equation}
- a_0x_1+ a_1\fd{x_1}{t}  + \dots a_n \fdn{n}{x_1}{t} =0,\qquad a_n = \left.\pd{F}{x^{(n)}}\right\vert_{x=x_0},
+ a_0x_1+ a_1\fd{x_1}{t}  + \dots +  a_n \fdn{n}{x_1}{t} =0,\qquad a_n = \left.\pd{F}{x^{(n)}}\right\vert_{x=x_0},
 \end{equation}  
 which is a \emph{constant coefficient ODE}. 
 
 \subsubsection*{\StepThree Solve the linearised system}
 As we saw with the pendulum, such equations have solutions in the form $x_1 = A\e^{\lambda t}$. Substituting this in to our linearised  equation will give a polynomial in the form
 \begin{equation}
-a_0 + a_1\lambda +\dots a_n\lambda^n,
+a_0 + a_1\lambda +\dots + a_n\lambda^n = 0,
 \end{equation}
 and hence the full solution of the correction $x_1$ takes the general form
 \begin{equation}
@@ -712,13 +712,13 @@ We now give more rigorous definitions of three classes for our equilibria: they 
     	\item When you start close to $x_0$ (within a $\delta$-distance), you remain close to $x_0$ (within an $\ep$-distance). And this must be true for any $\ep$.
 	\end{itemize}
     
-    The solution is \emph{asymptotically stable} if it is Lyaponov stable \emph{and} there exists $\ep$ such that if $\vert x(0)-x_0\vert<\ep$, then  $\lim_{t\to \infty}\vert x(t)-x_0\vert=0$. In other words, it is asymptotically stable if in addition to being Lyapunov stable, when you start arbitrarily close to $x_0$, you end up at $x_0$ at $t=\infty$.
+    The solution is \emph{asymptotically stable} if it is Lyapunov stable \emph{and} there exists $\ep$ such that if $\vert x(0)-x_0\vert<\ep$, then  $\lim_{t\to \infty}\vert x(t)-x_0\vert=0$. In other words, it is asymptotically stable if in addition to being Lyapunov stable, when you start arbitrarily close to $x_0$, you end up at $x_0$ at $t=\infty$.
 \end{description}
 
 It is possible for an equilibrium to be Lyapunov stable and not asymptotically stable: periodic solutions fulfil this criterion, for example, and we will talk about periodic solutions in our discussion of the degenerate case below.
 
 \begin{nem}
-It is also possible to satisfy the second condition for asymptotic stability without satisfying the first condition (i.e.\ Lyapunov stability). For example, consider a system in two functions $x$ and $y$ which can written in polar coordinates as
+It is also possible to satisfy the second condition for asymptotic stability without satisfying the first condition (i.e.\ Lyapunov stability). For example, consider a system in two functions $x$ and $y$ which can be written in polar coordinates as
 \begin{subequations}\label{not-lyap-stab-theta-full}%
 \begin{align}
 	\fd{r}{t} &= r(1-r), \\
@@ -748,7 +748,7 @@ The key observation is this: if for our linear correction $x_1$, \cref{lincorr},
 \end{description}
 
 \begin{nem}
-So far we've only considered cases where none of the $\Re(\lambda_i) = 0$. So long as this is the case, the \href{https://en.wikipedia.org/wiki/Hartman–Grobman_theorem}{\emph{Hartman--Grobman theorem}} makes rigorous this idea that that the behaviour of the linearised problem around an equilibrium is qualitatively the same as the behaviour of the full problem around that point. 
+So far we've only considered cases where none of the $\Re(\lambda_i) = 0$. So long as this is the case, the \href{https://en.wikipedia.org/wiki/Hartman–Grobman_theorem}{\emph{Hartman--Grobman theorem}} makes rigorous this idea that the behaviour of the linearised problem around an equilibrium is qualitatively the same as the behaviour of the full problem around that point. 
 \end{nem}
 
 \paragraph{The degenerate case}
@@ -761,7 +761,7 @@ We have already encountered this for the pendulum equation in the previous secti
 \begin{equation}
 \fd{x}{t} =0.
 \end{equation}
-The solution is any permissible $x_0\in\mathbb{R}$ ($>0$ to be realistic). Thus any equilibrium is local to another equilibrium and cannot be stable (an equilibrium doesn't decay!).
+The solution is any permissible $x_0\in\mathbb{R}$ ($>0$ to be realistic). Thus any equilibrium is local to another equilibrium and cannot be asymptotically stable (an equilibrium doesn't decay!).
 }\item{Equations such as 
 \begin{equation}
 \label{cubiceq}
@@ -779,7 +779,7 @@ Such cases are more complex and suggest that the terms that we ignored in our li
 \end{info}
 
 \begin{do-it-yourself}
-The degenerate case indicated by (iii) occurs when the equilibrium is the solution to a nonlinear equation (i.e.\ $x^3=0$) for which there are multiple repeated solutions. An example such as
+The degenerate case indicated by (iii) occurs when the equilibrium is the solution to a nonlinear equation (i.e.\ $x^3=0$) for which there are  repeated roots. An example such as
 \begin{equation}
 (x-a)(x-b)(x-c)=0,\quad a>b>c,
 \end{equation}
@@ -931,7 +931,7 @@ What does this mean for Lotka--Volterra? Well, this tells us that neither popula
 \begin{equation}
 \lambda^2  + \gamma = 0,
 \end{equation}
-so $\lambda  = \pm \sqrt{\gamma}\i $ and the solutions are purely imaginary. This tells us that system is neither asymptotically stable or unstable. But we knew this already as the solutions to Lotka--Volterra are periodic (recall \cref{lotkacomp}a). 
+so $\lambda  = \pm \sqrt{\gamma}\i $ and the solutions are purely imaginary. This tells us that the system is neither asymptotically stable nor unstable. But we knew this already as the solutions to Lotka--Volterra are periodic (recall \cref{lotkacomp}a). 
 
 \section*{Summary}
 \begin{enumerate}
@@ -1045,7 +1045,7 @@ In fact, we often don't have to explicitly work out $\lambda$ in order to develo
 \end{equation}
 Then our table becomes
 \begin{center}\label{tr-det-table}
-\begin{tabular}{lcccc}
+\begin{tabular}{lccc}
 	\toprule
 	& $\tr(\m{J})^2 - 4 \det(\m{J})$ & $\tr(\m{J})$ & $\det(\m{J})$ \\
 	\midrule
@@ -1085,7 +1085,7 @@ For stability (of any sort) we therefore require
 \begin{equation}
 \det(\m{J})>0 \quad \text{and} \quad \tr(\m{J})<0,
 \end{equation}
-but we can also use this observation to search for complex behaviour. In the case of the centre, the trajectories move around the fixed point never getting closer, or further away. This is an example of a closed orbit, or limit cycle. We will see that in context of fully nonlinear systems closed orbits can exist and they themselves can be stable or unstable.
+but we can also use this observation to search for complex behaviour. In the case of the centre, the trajectories move around the fixed point never getting closer, or further away. This is an example of a closed orbit, or limit cycle. We will see that in the context of fully nonlinear systems closed orbits can exist and they themselves can be stable or unstable.
 
 \begin{do-it-yourself}
 As practice, you should try these determinant--trace criteria on the examples we have covered so far.
@@ -1204,10 +1204,10 @@ So we have the Lotka--Volterra equations and we know about the stability of thei
 \label{fig:gcse-bitesize}%
 \end{figure}
 
-The original Lotka--Volterra model was intended to model periodic behaviour. One well-studied example of periodic predator--prey behaviour is the relationship between snowshoe hares and the Canada lynx. These animals, which coexist throughout Canada and Alaska, have pelts which were collected in the 19th and 20th century. The counts of pelts is shown in \cref{fig:gcse-bitesize}.
+The original Lotka--Volterra model was intended to model periodic behaviour. One well-studied example of periodic predator--prey behaviour is the relationship between snowshoe hares and the Canada lynx. These animals, which coexist throughout Canada and Alaska, have pelts which were collected in the 19th and 20th centuries. The count of pelts is shown in \cref{fig:gcse-bitesize}.
 
 \paragraph{...but so is extinction.}
-We saw in \cref{sec:gen-systems-of-aut-odes}\StepFourIcon\ that extinction is impossible in the classic Lotka--Volterra system. This results from the fact that if population $y$ drops close to zero, then $x$ is subject to unconstrained growth which eventually leads to an increase in $y$, stopping it from dropping to zero. We only have one parameter in the nondimensionalised system ($\gamma$) and that just scales the solution.
+We saw in \cref{sec:gen-systems-of-aut-odes}\StepFourIcon\ that extinction is impossible in the classic Lotka--Volterra system. This results from the fact that if population $y$ drops close to zero, then $x$ is subject to unconstrained growth which eventually leads to an increase in $y$, stopping it from dropping to zero. We only have one parameter in the nondimensionalised system ($\gamma$) and that just sets which periodic orbit you are on.
 
 \paragraph{Odd sensitivity to initial conditions.} If we remember the periodic orbits of Lotka--Volterra in \cref{lotkacomp}(a), changing the initial condition is equivalent to varying which orbit the solution exists on. In terms of the biology, this implies a couple of things. Firstly, there is no natural oscillation in the population levels -- different initial population sizes yield different oscillations. And secondly, this causes strange, unnatural things to occur, such as lowering the initial population of predators resulting in larger peaks in their population size.
 
@@ -1282,7 +1282,7 @@ Let’s do a linear stability analysis as well as drawing a phase portrait.
 
 \subsubsection*{\StepOne Find equilibria}
 \label{chap4equilibria}
-\Cref{lotvolcomp2scaled} allows for the trivial null population solutions, $(x,y)=(0,0)$, but interestingly it also allows for solutions where one or the other populations is extinct,
+\Cref{lotvolcomp2scaled} allows for the trivial null population solutions, $(x,y)=(0,0)$, but interestingly it also allows for solutions where one or the other population is extinct,
 \begin{equation}
 (x,y) = (0,1)\mbox{ and } (x,y) = (1,0).
 \end{equation}
@@ -1300,7 +1300,7 @@ The nullclines are given by the same equations, but considered separately:
 0 &= \beta y(1-y-\gamma_2x) &&\implies y=0, \quad y=1-\gamma_2 x.
 \end{align}
 \end{subequations}
-The important observation is that the slope of the lines, and whether they intersect or not, depend on the values of $\gamma_1$ and $\gamma_2$. As the intersections are the equilibria, we see that varying $\gamma_1$ and $\gamma_2$ result in bifurcations. Four cases can arise, depicted in \cref{comp-lv-phase-options}.
+The important observation is that the slope of the lines, and whether they intersect or not, depend on the values of $\gamma_1$ and $\gamma_2$. As the intersections are the equilibria, we see that varying $\gamma_1$ and $\gamma_2$ results in bifurcations. Four cases can arise, depicted in \cref{comp-lv-phase-options}.
 
 \begin{figure}
 \begin{subfigure}[t]{0.49\textwidth}
@@ -1357,7 +1357,7 @@ so the eigenvalues are $\lambda_1 = 1$ and $\lambda_2 = \beta$. The equilibrium 
 	\centering
 	\input{images/lotka-volterra-competitive-3.pgf}
 \end{subfigure}
-\caption{(a) Solutions to \cref{lotvolcomp2scaled} for which the $y$ population outcompetes the $x$ population ($\gamma_1=1.3$, $\beta=\gamma_2=1$): the stable equilibrium (0,1). (b) Solutions for which the the equilibrium of (a) is unstable because $\gamma_1<1$ ($\gamma_1=0.2$, $\beta=1$, $\gamma_2=1.5$): a small perturbation $(0.01,1)$ leads the solutions away from the equilibrium.}
+\caption{(a) Solutions to \cref{lotvolcomp2scaled} for which the $y$ population outcompetes the $x$ population ($\gamma_1=1.3$, $\beta=\gamma_2=1$): the stable equilibrium (0,1). (b) Solutions for which the equilibrium of (a) is unstable because $\gamma_1<1$ ($\gamma_1=0.2$, $\beta=1$, $\gamma_2=1.5$): a small perturbation $(0.01,1)$ leads the solutions away from the equilibrium.}
 \label{lotvolcompdecay}
 \end{figure}
 
@@ -1438,7 +1438,7 @@ Consider a population of large animals, $x$, and a population of smaller animals
 \end{do-it-yourself}
 
 \begin{nem}
-	The principle of competitive exclusion is an import concept in ecology, but there is a famous counterexample. The \emph{paradox of the plankton} asks why well-mixed lakes or oceans maintain dozens or hundreds of phytoplankton species, despite the fact they all consume the same resource. This is a good example of modelling failing to capture observations. Look it up!
+	The principle of competitive exclusion is an important concept in ecology, but there is a famous counterexample. The \emph{paradox of the plankton} asks why well-mixed lakes or oceans maintain dozens or hundreds of phytoplankton species, despite the fact they all consume the same resource. This is a good example of modelling failing to capture observations. Look it up!
 \end{nem}
 
 \begin{do-it-yourself}
@@ -1578,7 +1578,7 @@ We saw in the original Lotka--Volterra model, \cref{reducedlotvol}, that it was 
 This has reintroduced extinction: we now have a model which allows one species to `win', in addition to cases where both populations settle on fixed values.  But in doing so we have found limitations. The main one is that we appear to have lost the periodic/cyclic nature of the original Lotka--Volterra model. (This is in fact true on account of the so-called \href{https://en.wikipedia.org/wiki/Bendixson\%E2\%80\%93Dulac_theorem}{Dulac criterion}, but we won't prove it in this course.)
 
 \paragraph{An analogy with the pendulum}
-There is an analogy to be made here with our pendulum in \cref{chap:pendulum}. When the pendulum was frictionless, we had eigenvalues with zero part (the degenerate case) and it would swing forever: periodic behaviour. Energy was conserved in time: if you take the kinetic energy, $T$, and the potential energy of the system, $V$, and let $\mathcal{H} = T+V$, then
+There is an analogy to be made here with our pendulum in \cref{chap:pendulum}. When the pendulum was frictionless, we had eigenvalues with zero real part (the degenerate case) and it would swing forever: periodic behaviour. Energy was conserved in time: if you take the kinetic energy, $T$, and the potential energy of the system, $V$, and let $\mathcal{H} = T+V$, then
 \begin{equation}
 	\fd{\mathcal{H}}{t} = 0.
 \end{equation} 
@@ -1586,7 +1586,7 @@ The conserved quantity $\mathcal{H}$ is called the \emph{Hamiltonian} and manipu
 
 When we included the friction term, energy was no longer conserved: such systems are called \emph{dissipative}. Our eigenvalues had nonzero real part and we lost periodicity. 
 
-Compare this with Lotka--Volterra. The coexistence equilibrium of Lotka--Volterra similarly has eigenvalues with zero real part. This is also a Hamiltonian system, and we have actually already seen the quantity which is conserved: it's $C$ in \cref{dynsol}! When we add the logistic term, we once again lose periodic behaviour as we create a dissipative systems. 
+Compare this with Lotka--Volterra. The coexistence equilibrium of Lotka--Volterra similarly has eigenvalues with zero real part. This is also a Hamiltonian system, and we have actually already seen the quantity which is conserved: it's $C$ in \cref{dynsol}! When we add the logistic term, we once again lose periodic behaviour as we create a dissipative system. 
 
 This is a weakness of the Lotka--Volterra model. For a model to be successful, small modifications to the model should produce similar results. But because modifications make the system dissipative, you lose important properties like periodicity.
 
@@ -1611,7 +1611,7 @@ There has been a significant body of work regarding extensions to the predator--
 \chapter{Bifurcations}
 \label{switching}
 
-So far, we have looked two variants of the Lotka--Volterra system. The original, in \cref{chap:growth}, had periodic solutions. The competitive adaptation, in \cref{complotvol}, had no periodic solutions but it allowed for the possibility of either species extinction or relaxation to a fixed value; which of these behaviours we got depended on the model's \emph{parameters}. 
+So far, we have looked at two variants of the Lotka--Volterra system. The original, in \cref{chap:growth}, had periodic solutions. The competitive adaptation, in \cref{complotvol}, had no periodic solutions but it allowed for the possibility of either species extinction or relaxation to a fixed value; which of these behaviours we got depended on the model's \emph{parameters}. 
 
 The values of parameters where the behaviour switches are known as \emph{bifurcation points}. The business of looking for and analysing them is a large area in applied mathematics, and so we will take a brief look at some simpler, one-dimensional biological models which demonstrate the technique. This is all an example-driven prelude to next term where we will more systematically treat bifurcation theory in a slightly more general sense.
 
@@ -1666,11 +1666,11 @@ Can you spot where the bifurcation point is on the diagram? It's where the unsta
 	\centering
 	\includegraphics[height=4cm]{images/spruce-budworm-3}
 \end{subfigure}
-\caption{The spruce budworm is a moth (left), native to eastern Canada and the US, which lays eggs in spruce trees, a type of fir tree. These eggs hatch into larvae (centre) that eat the needles of the spruce tree. Four years of infestation and defoliation of the tree (right) can kill the tree. \emph{[Images: Moth Photograpers Group, \textsc{cc by-nc-sa 2.0}; Jerald E.\ Dewey, \textsc{cc by 3.0}; Thayne Tuason, \textsc{cc by-sa 4.0}]} }%
+\caption{The spruce budworm is a moth (left), native to eastern Canada and the US, which lays eggs in spruce trees, a type of pine tree. These eggs hatch into larvae (centre) that eat the needles of the spruce tree. Four years of infestation and defoliation of the tree (right) can kill the tree. \emph{[Images: Moth Photographers Group, \textsc{cc by-nc-sa 2.0}; Jerald E.\ Dewey, \textsc{cc by 3.0}; Thayne Tuason, \textsc{cc by-sa 4.0}]} }%
 \label{fig:spruce-budworm}%
 \end{figure}
 
-One cannot take a mathematical biology course without encountering the spruce budworm. It shows how a simple, one-dimensional system can yield rich dynamics with relevant predictions of a biological phenomenon. The \href{https://en.wikipedia.org/wiki/Choristoneura_fumiferana}{spruce budworm}, shown in \cref{fig:spruce-budworm}, is a moth that infects spruce trees (a type of fir tree) in eastern Canada and the US. The moths produce larvae which feed on the needles of the conifers: a serious infestation can lead to complete defoliation of a forest in about four years, and so the budworm is considered one of the most destructive pests in North America. 
+One cannot take a mathematical biology course without encountering the spruce budworm. It shows how a simple, one-dimensional system can yield rich dynamics with relevant predictions of a biological phenomenon. The \href{https://en.wikipedia.org/wiki/Choristoneura_fumiferana}{spruce budworm}, shown in \cref{fig:spruce-budworm}, is a moth that infests spruce trees (a type of pine tree) in eastern Canada and the US. The moths produce larvae which feed on the needles of the conifers: a serious infestation can lead to complete defoliation of a forest in about four years, and so the budworm is considered one of the most destructive pests in North America. 
 
 The budworm is preyed upon by birds that feed only upon the budworms once the budworm population has grown to a certain level. Assuming logistic growth for the budworm population in the absence of birds, the budworm population size, $x$, is governed by the variation on the logistic equation,
 \begin{equation}
@@ -1701,7 +1701,7 @@ The equilibria are given by $x=0$ and
 \end{equation}
 where the logistic growth is balanced by the predation. Thus, the equilibria occur when the line given by the left-hand side of \cref{spruce-rk} intersects the curve given by the right-hand side. Naturally, we’d like to explore how these equilibria vary with $R$ and $k$ and, in doing so, we see the benefit of our choice of nondimensionalisation. 
 
-The curve given by $g(x) = x/(1 + x^2)$ does not depend on either parameter, and as for the line $h(x) = R(1-x/k)$, $R$ is the $y$-intercept, while $k$ is the where it crosses the $x$-axis. This is plotted in \cref{fig:spruce-1}, and as you can see, this makes graphical evaluation quite easy!
+The curve given by $g(x) = x/(1 + x^2)$ does not depend on either parameter, and as for the line $h(x) = R(1-x/k)$, $R$ is the $y$-intercept, while $k$ is where it crosses the $x$-axis. This is plotted in \cref{fig:spruce-1}, and as you can see, this makes graphical evaluation quite easy!
 
 \begin{figure}%
 	\centering
@@ -1712,7 +1712,7 @@ The curve given by $g(x) = x/(1 + x^2)$ does not depend on either parameter, and
 
 Just like in the harvesting model (where we changed the parameter $H$), we see that changing $R$ and $k$ can lead to us going from three additional equilibria (we already have $x=0$), to two, to one: more \emph{bifurcations}.
 
-\subsubsection{Jump to... \StepFour Assess stability} 
+\subsubsection*{Jump to... \StepFour Assess stability} 
 We can go further and classify the equilibria in these regions: as we saw in \cref{sec:allee}, for one dimension it is quite easy. Just to the right of $x=0$, let's say $x=\ep$, you can see from \cref{budworm-nondim} that $\fd{x}{t} > 0$. So $x=0$ is unstable. Then, thinking about the phase portrait of $\fd{x}{t}$ against $x$, by the continuity of $\fd{x}{t}$, the stability must alternate. 
 
 Which equilibria $a,b,c$ (in addition to the $x=0$ one) do we have in each region?
@@ -1742,7 +1742,7 @@ In order to do this, we need to solve for $x$ in \cref{spruce-rk}. This is an ug
 	\centering
 	\input{images/spruce-budworm-bifurcation-1.pgf}
 	\input{images/spruce-budworm-bifurcation-2.pgf}
-	\caption{\textbf{(a) Left:} Bifurcation diagram for our spruce budworm model, keeping $k$ fixed as in \cref{fig:spruce-1} and varying $R$. \textbf{(b) Right:} With jumps annotated as $R$ is increased and decreased, indicated hysteresis.}
+	\caption{\textbf{(a) Left:} Bifurcation diagram for our spruce budworm model, keeping $k$ fixed as in \cref{fig:spruce-1} and varying $R$. \textbf{(b) Right:} With jumps annotated as $R$ is increased and decreased, indicating hysteresis.}
 	\label{fig:spruce-budworm-bifurcation}
 \end{figure}%	
 
@@ -1756,10 +1756,10 @@ Go back to \cref{fig:spruce-1}. Suppose that the parameters $R$ and $k$ are such
 
 Even if we reduce $R$ to its original value, we will be above the threshold and continue to move to $c$ rather than $a$. Thus, once the outbreak occurs, reducing $R$ to its original value won’t solve the problem. 
 
-\label{para:discussion-on-jumps}We can see how this plays out on the bifurcation diagram in \cref{fig:spruce-budworm-bifurcation}(b). If we want four equilibria we should set $R$ so that it's in the middle of the `S' shape. If we start at the equilibrium $x_0=a$, we must on the lower branch of the `S'. Increasing $R$, we move to the right until we have to jump! The only stable equilibrium is the top branch, so we jump up to the top. Now reducing $R$ again, we slide down this top branch, but you see that when we return to the original value of $R$ we are at a different equilibrium.
+\label{para:discussion-on-jumps}We can see how this plays out on the bifurcation diagram in \cref{fig:spruce-budworm-bifurcation}(b). If we want four equilibria we should set $R$ so that it's in the middle of the `S' shape. If we start at the equilibrium $x_0=a$, we must be on the lower branch of the `S'. Increasing $R$, we move to the right until we have to jump! The only stable equilibrium is the top branch, so we jump up to the top. Now reducing $R$ again, we slide down this top branch, but you see that when we return to the original value of $R$ we are at a different equilibrium.
 
 \begin{do-it-yourself}
-How might you go about returning the population of the refuge value?
+How might you go about returning the population to the refuge value?
 \end{do-it-yourself}
 
 %\paragraph{Bifurcation curves}
@@ -2130,7 +2130,7 @@ Zero trace requires
 b-a = (a+b)^3.
 \label{zero-trace-enzyme}
 \end{equation}
-The condition $\tr(\m{J}) = 0$ automatically satisfies the first condition in \cref{req-for-cyclic-2} and so, as long as we pick $a$ and $b$ such that $b-a = (a+b)^3$, we can have periodic solutions. This relation was used to get the curve shown in \cref{limc}(c). 
+The condition $\tr(\m{J}) = 0$ automatically satisfies the first condition in \cref{req-for-cyclic-2} and so, as long as we pick $a$ and $b$ such that $b-a = (a+b)^3$, we can have periodic solutions. %This relation was used to get the curve shown in \cref{limc}(c). 
 
 %Thinking back to our $(k,R)$ parameter plane for our one-dimensional bifurcation, \cref{fig:spruce-rk}, what does \cref{zero-trace-enzyme} look like in $(b,a)$ parameter space? Solving this cubic is messy, but the line is drawn in \cref{fig:enzyme-bifurcation}(a), splitting the plane into two regions. But what are these regions?
 
@@ -2249,7 +2249,7 @@ Modelling the behaviour of individual members of a species of a population is a 
 
 Random movement is one of the simplest kinds of motion, and it is very common in nature. Briefly, the history of diffusion (and mathematical models of it) goes as follows. In 1822, Jean-Baptiste Joseph Fourier published the first example of what we know as the \emph{heat equation}, as he was interested in describing how heat flows through different materials with different thermal conductivities (think of metal vs wood). Fourier derived this equation by an argument regarding the conservation of heat. We will see an analogue of this derivation using conservation of mass in \cref{sec:continuum-random} below. He also developed a method to find solutions to this equation given an initial heat distribution using sines and cosines, which we will do in \cref{sec:sep-variables}.
 
-Unrelated to this, in 1827 the botanist Robert Brown was looking through a microscope at pollen, and noticed that the particles of pollen seemed to \href{https://www.youtube.com/watch?v=R5t-oA796to}{jiggle around randomly}. For many years these random movements were interesting, but difficult to study or understand. Finally, in 1905 Albert Einstein published a paper connecting this so-called `Brownian motion' to the heat equation, providing a concrete connection between microscopic random movement and macroscopic diffusion\footnote{This was also the year that Einstein proposed special relativity and a solution to the ultraviolet catastrophe -- he was a busy guy in 1905!}. We will see a version of this connection below in terms of random movement, but the key idea is that the diffusion equation (aka the heat equation) is intimately tied to the small-scale random movement of whatever is being modelled -- either chemical species in water, \href{https://www.youtube.com/watch?v=oYsEid5YES4}{cells} or animals moving around randomly in an ecosystem, or even human migration in a new territory. Of course animals, people, and even molecules have other modes of transportation -- advection in a fluid flow, or directed movement towards where we might want to be for instance -- but diffusion is one of the simplest kinds of motion that can be found in nature, and it plays a crucial role in many kinds of biological systems.
+Unrelated to this, in 1827 the botanist Robert Brown was looking through a microscope at pollen, and noticed that particles released from the pollen seemed to \href{https://www.youtube.com/watch?v=R5t-oA796to}{jiggle around randomly}. For many years these random movements were interesting, but difficult to study or understand. Finally, in 1905 Albert Einstein published a paper connecting this so-called `Brownian motion' to the heat equation, providing a concrete connection between microscopic random movement and macroscopic diffusion\footnote{This was also the year that Einstein proposed special relativity and a solution to the ultraviolet catastrophe -- he was a busy guy in 1905!}. We will see a version of this connection below in terms of random movement, but the key idea is that the diffusion equation (aka the heat equation) is intimately tied to the small-scale random movement of whatever is being modelled -- either chemical species in water, \href{https://www.youtube.com/watch?v=oYsEid5YES4}{cells} or animals moving around randomly in an ecosystem, or even human migration in a new territory. Of course animals, people, and even molecules have other modes of transportation -- advection in a fluid flow, or directed movement towards where we might want to be for instance -- but diffusion is one of the simplest kinds of motion that can be found in nature, and it plays a crucial role in many kinds of biological systems.
 
 \begin{figure}
 \centering
@@ -2327,7 +2327,7 @@ In \cref{bitonorm}, we see bar charts of the final displacement as a function of
 \end{nem}
 
 \subsection{Continuum limit of random walks}\label{sec:continuum-random}
-In our course, we will focus on the continuum limit of such a model. Rather than making the steps of size $1$, we specify them to be $\d x$ which will be vanishingly small, and each step is taken in a time $\d t$. We let $c(x,t)$ be the continuous probability that, at a time $t$, a particle (population member) reaches a displacement $x$ at a time $t$. This implies that at a time $t-\d t$, the particle must have been at either $x-\d x$ or $x+\d x$. If $p$ is the probability that the particle moves right, we therefore have 
+In our course, we will focus on the continuum limit of such a model. Rather than making the steps of size $1$, we specify them to be $\d x$ which will be vanishingly small, and each step is taken in a time $\d t$. We let $c(x,t)$ be the continuous probability that a particle (population member) reaches a displacement $x$ at a time $t$. This implies that at a time $t-\d t$, the particle must have been at either $x-\d x$ or $x+\d x$. If $p$ is the probability that the particle moves right, we therefore have 
 \begin{equation}
 c(x,t)= p c(x-\d x,t-\d t) + (1-p) c(x+\d x,t-\d t).
 \end{equation} 
@@ -2366,7 +2366,7 @@ Let $S$ be a surface, surrounding a volume $V$, containing a density $c(\v{x},t)
 \end{equation}
 where $\v{J}$ is the flow of $c(\v{x},t)$ through a surface element $\d\v{S}$, and $f$ is some source of $c(\v{x},t)$ in the body $V$ (ants coming up through the ground or a chemical reaction!). Differentiating under the integral on the left-hand side (a process also known as Leibniz' integral rule or the \href{https://en.wikipedia.org/wiki/Reynolds_transport_theorem}{Reynolds transport theorem}), we obtain 
 \begin{equation}
-\fd{}{t}\int_{V}c(\v{x},t) \, \d V  = \int_{V}\pd{c}{t}\,\d V  + \int_{S}c(x,t)\v{v}\cdot \d{\v{S}}
+\fd{}{t}\int_{V}c(\v{x},t) \, \d V  = \int_{V}\pd{c}{t}\,\d V  + \int_{S}c(\v{x},t)\v{v}\cdot \d{\v{S}}
 \end{equation}
 where $\v{v}$ is the local velocity field of the changing shape of the surface $S$. Using the divergence theorem on the surface integrals we have, altogether,
 \begin{equation}
@@ -2395,7 +2395,7 @@ where $\nabla^2 c = \vgrad \cdot \vgrad c$ is the Laplacian operator. The one-di
 \paragraph{Fick's law of diffusion} 
 Fick's law, \cref{fick}, assumes that the density, $c$, moves from a region of high concentration to low. For example, if we have a small (continuous) source of heat at the centre of a cold room, this heat will gradually diffuse radially outwards to fill the room until the room is at a constant temperature and the gradient vanishes. The constant, $D$, which has units of area per unit time, is a measure of this expansion rate. 
 
-The law was originally proposed in 1855 by Adolf Fick, whose experiments concerned the diffusion of salt through tubes of water. A more modern application is the diffusion of drugs in the vitreous body of the human eye. In all cases, the diffusive material -- be it a gas, salt chemical or population -- is composed of microscopic bodies which are in randomised motion, often colliding. Thus when confined to a small space the bodies will tend to move apart. 
+The law was originally proposed in 1855 by Adolf Fick, whose experiments concerned the diffusion of salt through tubes of water. A more modern application is the diffusion of drugs in the vitreous body of the human eye. In all cases, the diffusive material -- be it a gas, salt, chemical or population -- is composed of microscopic bodies which are in randomised motion, often colliding. Thus when confined to a small space the bodies will tend to move apart. 
 \end{info}
 
 We must stress that while diffusion does lead to motion, in the spreading of the body, it is different from advection. Advection alone is movement of the concentration while the concentration area is held fixed. When $\v{v}=\vu{0}$, \cref{adv-diff-ndim} becomes the \emph{diffusion equation}, or \emph{heat equation}, with the extra source term $f$,
@@ -2500,7 +2500,7 @@ Writing this as a matrix equation we have
     0 \\0
     \end{pmatrix}.
 \end{equation}
-If you remember your favourite class, linear algebra, you'll recall that this \emph{homogeneous system} only has solutions if $\det(\m{M})=0$. Complete the analysis to show that $\det(\m{M})>0$ and so we can throw away this solution.
+If you remember your favourite class, linear algebra, you'll recall that this \emph{homogeneous system} only has nontrivial solutions if $\det(\m{M})=0$. Complete the analysis to show that $\det(\m{M})>0$ and so we can throw away this solution.
 \end{do-it-yourself}
 
 \paragraph{Case II, $\lambda=0$:} In this case, we can just integrate \cref{X_eq} twice to get $X = Ax + B$. Applying the boundary conditions, we require $A = 0$, so that $X = B$ being an arbitrary constant is a solution.
@@ -2556,7 +2556,7 @@ The shaded area under the curve, representing the integral -- actually an \emph{
 \end{do-it-yourself}
 
 
-How does this property help us? Well, take equation \cref{IC_eqn} and multiply it by $\cos(m \pi x/L)$ for some $m=0,1,2,\dots$, and then integrate the equation from $x=0$ to $x=L$. By this orthogonality property (and cheekily interchanging the sum and the integral, which you can justify in an analysis class), you get that every term in the sum vanishes except one. In equations:
+How does this property help us? Well, take \cref{IC_eqn} and multiply it by $\cos(m \pi x/L)$ for some $m=0,1,2,\dots$, and then integrate the equation from $x=0$ to $x=L$. By this orthogonality property (and cheekily interchanging the sum and the integral, which you can justify in an analysis class), you get that every term in the sum vanishes except one. In equations:
 \begin{align}
     \int_0^L\cos\left(\frac{m \pi x}{L}\right)\sum_{n=0}^\infty C_n \cos\left(\frac{ n \pi x}{L}\right)\d x & \\
      = \sum_{n=0}^\infty C_n \int_0^L\cos\left(\frac{m \pi x}{L}\right)\cos\left(\frac{n \pi x}{L}\right) \d x 
@@ -2609,9 +2609,9 @@ then most of the analysis above goes through, except that $\lambda=0$ is no long
 \end{do-it-yourself}
 
 \begin{nem}
-	The boundary value problem we had to solve, \cref{X_eq}, can be called an eigenvalue problem, with eigenvalues that we found, $\lambda_n = n^2 \pi^2/L^2$, and with associated eigenfunctions $X_n(x) = \cos(n\pi x /L)$. The expansion $\sum_n C_n X_n(x)$ is an example of a \emph{generalised Fourier series}.
+	The boundary value problem we had to solve, \cref{X_eq}, can be called an eigenvalue problem, with eigenvalues that we found, $\lambda_n = -n^2 \pi^2/L^2$, and with associated eigenfunctions $X_n(x) = \cos(n\pi x /L)$. The expansion $\sum_n C_n X_n(x)$ is an example of a \emph{generalised Fourier series}.
 	
-	If we write the \emph{linear operator} $\fdd{}{x}$ as $\Lin$, then \cref{X_eq} becomes $\Lin X = -\lambda X$. Furthermore, we know that the eigenfunctions are orthogonal with respect to the inner product on a Hilbert space, $(f,g) = \int_0^L f(x) g(x) \d x$. 
+	If we write the \emph{linear operator} $\fdd{}{x}$ as $\Lin$, then \cref{X_eq} becomes $\Lin X = \lambda X$. Furthermore, we know that the eigenfunctions are orthogonal with respect to the inner product on a Hilbert space, $(f,g) = \int_0^L f(x) g(x) \d x$. 
 	
 	This is parallel with the matrix eigenvalue problem, $\m{A}\v{x} = \lambda\v{x}$. In an inner product (Hilbert) space, a real symmetric matrix $\m{A}$ has real eigenvalues. Eigenvectors associated with distinct eigenvalues are orthogonal. The equivalent of a real symmetric matrix for differential operators is a \emph{self-adjoint linear operator}, i.e.\ one that satisfies $(f,\Lin g) = (\Lin f, g)$ for all $f,g$. 
 	
@@ -2653,7 +2653,7 @@ Its inverse, $\Four ^{-1}[g(k)](x)$, is
 \end{equation}
 You might have seen a slightly different version of these where only one of the terms has a $1/2\pi$ factor, but either way, crucially it can be shown that
 \begin{equation}
-\Four ^{-1}[\Four [f(x))]] = f(x).
+\Four ^{-1}[\Four [f(x)]] = f(x).
 \end{equation}
 You're not expected to derive this result, merely to be aware of it. The critical property of the Fourier transform which makes it of use in solving PDEs is its effect on derivatives. The following result can be fairly easily demonstrated:
 \begin{equation}
@@ -2663,7 +2663,7 @@ You're not expected to derive this result, merely to be aware of it. The critica
 Again, you don't need to derive this result, you just need to know how to apply it.
 
 \subsection{Solving the diffusion equation}
-Applying \cref{fderiv} to the first term in \cref{diffprob} we obtain 
+Applying \cref{fderiv} to \cref{diffprob} we obtain 
 \begin{equation}
 \pd{\Four [u](k)}{t} = -Dk^2\Four [u](k).
 \end{equation}
@@ -2672,7 +2672,7 @@ Just like that, we have transformed a second order PDE into a first order ODE. I
 \Four[u(x,t)](k) = \Four[u(x,0)](k)\e^{-D k^2 t}. 
 \end{equation}
 
-To get the real space solution, we must apply the inverse operator. This is the price we pay for using the transform to simplify the system. This is not always straightforward, but in this case this is not so problematic. First we must find the initial condition $ \Four[c(x,0)](k)$, which, from \cref{deltafunc}, is the Fourier transform of the Dirac delta function,
+To get the real space solution, we must apply the inverse operator. This is the price we pay for using the transform to simplify the system. This is not always straightforward, but in this case this is not so problematic. First we must find the initial condition $ \Four[u(x,0)](k)$, which, from \cref{deltafunc}, is the Fourier transform of the Dirac delta function,
 \begin{equation}
 \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\delta(x)\e^{-\i kx}\dx = \frac{1}{\sqrt{2\pi}}.
 \end{equation}
@@ -2691,14 +2691,14 @@ We therefore have
 u(x,t) = \frac{1}{2 \sqrt{\pi Dt}} \e^{-x^2/4Dt}.
 \end{equation}
 \begin{do-it-yourself}
-Ask yourself: Why I was able to use a forward transform $\Four$ result for an inverse $\Four^{-1}$ operation? \hfill \rotatebox{180}{\footnotesize Hint: try the relabelling $k \to -x$, $x \to k$}
+Ask yourself: Why was I able to use a forward transform $\Four$ result for an inverse $\Four^{-1}$ operation? \hfill \rotatebox{180}{\footnotesize Hint: try the relabelling $k \to -x$, $x \to k$}
 \end{do-it-yourself}
 \begin{figure}
 \begin{center}
 %\includegraphics[width=10cm]{fundamentalSol.pdf}
 \input{images/fundamental-solution.pgf}
 \end{center}
-\caption{Plots of \cref{fundamentalsol} for $D=Q=1$, $x\in[-2.5,2.5]$ for various values of $t$. We see the fairly rapid spreading of the distribution}
+\caption{Plots of \cref{fundamentalsol} for $D=1$, $x\in[-2.5,2.5]$ for various values of $t$. We see the fairly rapid spreading of the distribution}
 \label{funsol}
 \end{figure}
 
@@ -2743,7 +2743,7 @@ We can relate the two initial conditions by the delta function identity,
 \label{deltaid}
 \int_{V}\delta(\v{x}- \v{s})g(\v{s})\,\d\v{s} = g(\v{x}).
 \end{equation}
-This combination of the two functions $\delta$ and $g$ on the left-hand is known as a \emph{convolution}. We now propose that our solution $u$ can be written as another convolution:
+This combination of the two functions $\delta$ and $g$ on the left-hand side is known as a \emph{convolution}. We now propose that our solution $u$ can be written as another convolution:
 \begin{equation}
 \label{gensol}
 u(\v{x},t) = \int_{V}u_f(\v{x}-\v{s},t) g(\v{s})\,\d\v{s}.
@@ -2786,7 +2786,7 @@ c(x,t) = \frac{1}{ 2\sqrt{\pi Dt}}\int_{-a}^{a} \e^{-(x-s)^2/4Dt}\,\d{s} = \frac
 \end{equation} 
 where 
 \begin{equation}
-\erf(x) = \frac{2}{\sqrt{\pi}}\int_{0}^{x}\e^{-s^2}\d{s}.
+\erf(x) = \frac{2}{\sqrt{\pi}}\int_{0}^{x}\e^{-s^2}\d{s}
 \end{equation}
 is the \emph{error function}, a function with well-known properties. The solution is shown to vary with $t$ in \cref{heatrect}.
 
@@ -2803,7 +2803,7 @@ which is not necessarily zero.
 
 
 \paragraph{Reflections}
-There is one critical problem with the fundamental solution: the Gaussian distribution is always positive, so in theory the prediction is that there is always some small concentration infinitely far away form the source, for all $t$. This cannot be physically realistic (think of this as a population). On the other hand, the density drops away exponentially so the actual density large distances away from the source will be negligible. 
+There is one critical problem with the fundamental solution: the Gaussian distribution is always positive, so in theory the prediction is that there is always some small concentration infinitely far away from the source, for all $t$. This cannot be physically realistic (think of this as a population). On the other hand, the density drops away exponentially so the actual density large distances away from the source will be negligible. 
 
 
 %--------------
@@ -2850,7 +2850,7 @@ and our equation becomes
 	\label{porous-media-eqn}
 	\pd{c}{t} = \frac{1}{r}\pd{}{r}\left[rc^m\pd{c}{r} \right].
 \end{equation}
-This is an example of the \emph{porous media equation}. We will shortly show that the solution is
+This is an example of the \emph{porous medium equation}. We will shortly show that the solution is
 % Expression in Murray p404 (I've checked it and it's right)
 \begin{equation}
 \label{porussol}
@@ -2903,7 +2903,7 @@ U = \lambda^{-\alpha} u, \quad X = \lambda^\beta x, \quad T = \lambda t
 \end{equation}  
 for some suitable constants $\alpha$ and $\beta$ will give the original PDE for $U(X,T)$ (a \emph{dilation}). 
 
-For example, consider the 1D diffusion equation from the previous chapter,
+For example, consider the 1D diffusion equation from the previous section,
 \begin{equation}
 	\pd{u}{t}  = D\pdd{u}{x}.
 \end{equation}
@@ -3051,7 +3051,7 @@ Compact support means that outside of a region, the population really is zero. W
 Well, consider a population of predators spreading out on the far left of a domain, and a population of prey spreading out on the far right of a domain. In the Gaussian model, there are immediately small numbers of predators among the prey, and if coupled with a predator--prey model without a coexistence equilibrium, you would expect the prey to start dying out. But with finite diffusion, both species happily spread out, with no change in population size, until they meet somewhere in the middle of our domain.
 
 \begin{do-it-yourself}
-Problems Class 3 and Additional Problem Sheet 2 contains an example of the use of this method. Also, there is a link in this chapter's extra reading to a bunch of worked problems using this method of symmetry reduction/similarity scaling.
+Problems Class 3 and Additional Problem Sheet 2 contain an example of the use of this method. Also, there is a link in this chapter's extra reading to a bunch of worked problems using this method of symmetry reduction/similarity scaling.
 \end{do-it-yourself}
 
 \begin{extra-reading}
@@ -3082,7 +3082,7 @@ The FK equation provides a natural entry point into our discussion of reaction--
 \begin{equation}
 	f(u) = ku (1-u).
 \end{equation}
-Remember this? Of course you do! It's logistic growth with a limiting population of $u=1$. In the context of Fisher’s model, $u$ is the percentage of the population carrying the advantageous gene. 
+Remember this? Of course you do! It's logistic growth with a limiting population of $u=1$. In the context of Fisher’s model, $u$ is the proportion of the population carrying the advantageous gene. 
 
 We nondimensionalise using $t = \hat{t}/k$, $x = (D/k)^{1/2}\hat{x}$ and dropping hats gives us
 \begin{equation}
@@ -3340,7 +3340,7 @@ where $w = u+v$, subject to $w(-\infty)=1$ and $w(\infty)=1$.
 This is (hurrah!)\ the FK equation again, so we can expect travelling wave solutions between the two conditions at $\pm\infty$. But lo!, actually these conditions are the same, $w(\pm\infty)=1$. So although we have a travelling wave, it goes from $w=1$ to $w=1$. As you can see in \cref{fig:fk-travelling-wave-intuition-2}(b), this actually just suggests that $w(z)=1$ for all $z$... a little underwhelming. 
 
 \begin{nem}
-In the language of dynamical systems, a trajectory that goes from one equilibrium to a different one is known as a \emph{heteroclinic orbit}, or heteroclinic connection. That was the type we saw in the FK equation example. A trajectory that goes from one equilibrium  back to itself is a \emph{homoclinic orbit}, and that is the type we have here. 
+In the language of dynamical systems, a trajectory that goes from one equilibrium to a different one is known as a \emph{heteroclinic orbit}, or heteroclinic connection. That was the type we saw in the FK equation example. A trajectory that goes from one equilibrium back to itself is a \emph{homoclinic orbit}, and that is the type we have here. 
 \end{nem}
 
 \begin{do-it-yourself}
@@ -3569,7 +3569,7 @@ Additional Problem Sheet 3 contains a number of worked examples featuring travel
 \begin{itemize}
 	\item The FK equation is covered in \textsc{Murray}, vol.~I, chap.~13. 
 	\item Invading squirrels and spatial predator--prey are covered in \textsc{Murray}, vol.~II, chap.~1. The questions at the end of the chapter contain a number of example travelling wave type problems which might be helpful.
-	\item Jacka Banasiaka at Łódź University of Technology provides \href{http://im0.p.lodz.pl/~jbanasiak/FB/falebiegnace.pdf}{some worked examples} of travelling wave solutions to various problems. 
+	\item Jacek Banasiak at Łódź University of Technology provides \href{http://im0.p.lodz.pl/~jbanasiak/FB/falebiegnace.pdf}{some worked examples} of travelling wave solutions to various problems. 
 \end{itemize}
 \end{extra-reading}
 
@@ -3939,7 +3939,7 @@ The question of stability for equilibrium solutions to partial differential equa
 
 %\subsection{Homogeneous equilibria}
 We have seen already that functions can be in equilibrium ($\pdn{n}{u}{t} = 0$) and be homogeneous ($\pdn{n}{u}{x_i} = 0$). 
-These two things don't necessarily come together: equilibria can have nontrivial spatial derivatives, as we saw in the last chapter. And we can have homogeneous solutions which grow in time out of equilibrium (if the boundary conditions allow). 
+These two things don't necessarily come together: equilibria can have nontrivial spatial derivatives. And we can have homogeneous solutions which grow in time out of equilibrium (if the boundary conditions allow). 
 
 But there exists a special class of equilibria -- homogeneous equilibria -- where you get both these things, and these represent non-changing uniform densities or populations. Of course, this is only permissible for a specific set of boundary conditions: namely that all derivatives vanish on the boundary of the domain. But there are very good number of scenarios where this is relevant. Physically this really just says populations are required to stay within the given domain. Such boundary conditions are commonly referred to as Neumann or \emph{no-flux}. For these types of equilibria, the stability analysis is relatively straightforward. We start with a (relatively) simple example which has an interesting biological relevance.
 
@@ -3985,10 +3985,10 @@ w(0,t) = 0,\quad w(L,t) = 0,\quad \pdd{w}{s}(0,t)= 0,\quad \pdd{w}{s}(L,t)=0 \qu
 \end{equation}
 These boundary conditions are \emph{pinned conditions}: the first two mean no deflection at either end and the last two mean that the bending moment is zero at either end (there's nothing to bend against). Physically, this means that the beam is free to rotate at the supports, but cannot move vertically.
 
-There is a trivial equilibrium solution $w_0(s,t)=0$ for all $s,t$, which corresponds to the body remaining straight. Note this is true whatever the applied load, $N$. However, our experience tells us the tube should give way under enough force. To ascertain when this happens we perform a linear stability analysis using the same steps as in the ODE case
+There is a trivial equilibrium solution $w_0(s,t)=0$ for all $s,t$, which corresponds to the body remaining straight. Note this is true whatever the applied load, $N$. However, our experience tells us the tube should give way under enough force. To ascertain when this happens we perform a linear stability analysis using the same steps as in the ODE case.
 
 \subsubsection*{\StepOne Find equilibria}
-In this case we are only interested in the homogeneous equilibrium $w_0(s,t) = 0$ for all $s,t$. From experience, there are whole classes of inhomogeneous equilibria\footnote{See \href{http://www.kstr.lth.se/fileadmin/kstr/pdf_files/forsk_kurs/Theory_of_elastic_stability_by_S._Timoshenko_and_J.M._Gere__1963_.pdf}{\textsc{Timoshenko}, S.\ P., \textsc{Gere}, J.\ M.\ 1963. \emph{Theory of Elastic Stability} 2nd edition, pp.\ 54--55.}} but we will not pursue them here.
+In this case we are only interested in the homogeneous equilibrium $w_0(s,t) = 0$ for all $s,t$. From experience, there are whole classes of inhomogeneous equilibria\footnote{See \textsc{Timoshenko}, S.\ P., \textsc{Gere}, J.\ M.\ 1963. \emph{Theory of Elastic Stability} 2nd edition, pp.\ 54--55.} but we will not pursue them here.
 
 \subsubsection*{\StepTwo Linearise the system}
 We expand out the solution as $w(s,t) \approx w_0 + \ep w_1(s,t)$.
@@ -4094,9 +4094,9 @@ N_c=\frac{\pi^2 E I}{L^2}.
 This is a famous result due to (surprise!) Euler, although the way he derived it is a little different. It has actually been shown to have some biological relevance...
 
 \begin{nem}
-What happens if we clamp the ends instead, and not let the ends rotate? The boundary conditions instead become $w = 0$ and $\pd{w}{s}=0$ at $s=0,L$. First note that $S(s) = B\e^{\i ks}$, with $kL=n\pi$, as we had in \cref{complexsol}, can't satisfy both the condition that $S = 0$ and $S' = 0$ at $s=0$ and $s=L$, unless $B=0$. What \emph{could} satisfy both boundary conditions is $S(s) = B(1+\e^{\i k s})$ with $kL=2n\pi$, or more intuitively,
+What happens if we clamp the ends instead, and not let the ends rotate? The boundary conditions instead become $w = 0$ and $\pd{w}{s}=0$ at $s=0,L$. First note that $S(s) = B\e^{\i ks}$, with $kL=n\pi$, as we had in \cref{complexsol}, can't satisfy both the condition that $S = 0$ and $S' = 0$ at $s=0$ and $s=L$, unless $B=0$. What \emph{could} satisfy both boundary conditions is $S(s) = B(1-\e^{\i k s})$ with $kL=2n\pi$, or more intuitively,
 \begin{equation}
-	S(s) = \tilde{C} \left [1 + \cos\left(\frac{2 n \pi s}{L}\right)\right],
+	S(s) = \tilde{C} \left [1 - \cos\left(\frac{2 n \pi s}{L}\right)\right],
 \end{equation} 
 but this only satisfies \cref{linbeam1} if $\lambda=0$, i.e.\ there is no time dependence in $w_1(s,t)$ (if you look at \cref{form-of-w1}). So we would be in the degenerate case with neighbouring equilibrium solutions. But in that case, and following the same method as above, we find that the critical force after which the beam is unstable corresponds to the second, $n=2$, mode.
 \end{nem}
