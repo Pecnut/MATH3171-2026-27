@@ -1,13 +1,18 @@
 \documentclass[a4paper,12pt]{article}
 \input{../common/preamble.tex}
+% Set to \showsolutionsfalse to hide all solutions.
+\newif\ifshowsolutions
+\showsolutionstrue
+
 \begin{document}
 %
+\ifshowsolutions
+\heading{Epiphany}{Problem sheet 8: Solutions}
+\newcommand{\sol}[1]{\par\medskip\hrule\medskip\noindent\textcolor{blue}{\textbf{SOLUTION:}} #1\par\medskip\hrule\medskip}
+\else
 \heading{Epiphany}{Problem sheet 8}
 \newcommand{\sol}[1]{}
-%\heading{Epiphany}{Problem sheet 8: Solutions}
-%\newcommand{\sol}[1]{\par\medskip\hrule\medskip\noindent\textcolor{blue}{\textbf{SOLUTION:}} #1\par\medskip\hrule\medskip}
-% To display solutions, comment out the two active lines above and uncomment
-% the corresponding heading and solution definition.
+\fi
 
 \section{Dynamic Turing analysis: transient patterns}
 Consider the following model for a bacterial density $u(x,t)$ and a chemical density $v(x,t)$:
