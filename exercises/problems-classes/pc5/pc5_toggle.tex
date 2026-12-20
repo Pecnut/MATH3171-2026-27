@@ -1,10 +1,17 @@
 \documentclass[a4paper,12pt]{article}
 \input{../common/preamble.tex}
+% Set to \showsolutionsfalse to hide all solutions.
+\newif\ifshowsolutions
+\showsolutionstrue
+
 \begin{document} 
 %
-\heading{Epiphany}{Problems class 7}
-%\newcommand{\sol}[1]{}
+\heading{Epiphany}{Problems class 5}
+\ifshowsolutions
 \newcommand{\sol}[1]{\\ \hrule\hfill \\ \textcolor{blue}{\textbf{SOLUTION:}} #1 \\ \hrule\hfill}
+\else
+\newcommand{\sol}[1]{}
+\fi
 
 \section*{Turing analysis of the Gierer--Meinhardt model}
     We now explore a classical model first proposed by Alfred Gierer and Hans Meinhardt to describe the branching periodic structure of the tentacles on the `head' of \emph{Hydra}, which is a genus of small freshwater organisms.  \emph{Hydra} is a fascinating organism because if you cut it in half, the `foot' will grow a new `head,' and vice-versa, so that it has the ability to regenerate completely new selves. The number and arrangement of the tentacles on the new head will be similar to the original one, but there can be some variation. See Figure \ref{hydra} for an image.\footnote{Additional fun facts: \emph{Hydra} is a fascinating organism as it does not really experience aging or natural death. They tend to be between 1mm up to 20mm in length, and have 50,000-100,000 or so cells. In comparison, humans have (very approximately) 37,200,000,000,000 cells.}
