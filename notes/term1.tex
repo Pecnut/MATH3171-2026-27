@@ -275,7 +275,7 @@ Integrating both sides of \cref{sepvareq} we obtain
 \label{dynsol}
 \log y-y =- \gamma(\log x -x) + C,
 \end{equation}
-where the constant $C$ can be set by some initial condition, $(x(0),y(0))$. Unfortunately it is not possible to write this relationship in explicit form. This gives us the phase curves determined by the value of the constant $C$. Parametrising this curve then gives the solutions $x(t)$ and $y(t)$, i.e.\ we could choose some behaviour for $x(t)$ and \cref{dynsol} will then determine the behaviour of $y$. We will find that this kind of solution is common to such systems.
+where the constant $C$ can be set by some initial condition, $(x(0),y(0))$. Unfortunately it is not possible to write this relationship in explicit form. This gives us the phase curves determined by the value of the constant $C$. Parametrising this curve then gives the solutions $x(t)$ and $y(t)$, i.e.\ if we know $x(t)$ then \cref{dynsol} will tell us the behaviour of $y$. We will find that this kind of solution is common to such systems.
 
 \begin{do-it-yourself}
 	In Additional Problem Sheet 1 we will use this relationship to show that the phase curves must be closed curves. 
@@ -316,7 +316,7 @@ We have our dynamic solutions, \cref{dynsol}, and the fixed point equilibria, \c
 \item Can one or both of the species die out if they are both nonzero at some time $t$? 
 \item Can an oscillating pair of populations relax to nonzero fixed values, i.e., do the populations ever settle? 
 \end{enumerate}
-An immediate observation in regards to (i) is that \cref{reducedlotvol} only allows $x=0$ when $y=0$ and vice versa, so they would have to become extinct simultaneously. The existence of periodic solutions as shown in \cref{lotkacomp} seems to suggest neither (i) nor (ii) can occur, because the system repeats itself cyclically. A solution which decays into equilibrium would have to have a phase space diagram which spiralled inwards. In fact, we have a precise means of determining the answer to such questions which we will discuss in \cref{chap:pendulum}.
+An immediate observation in regards to (i) is that the only equilibrium with zero population is where both populations are zero, so our species have to become extinct simultaneously. The existence of periodic solutions as shown in \cref{lotkacomp} seems to suggest neither (i) nor (ii) can occur, because the system repeats itself cyclically. A solution which decays into equilibrium would have to have a phase space diagram which spiralled inwards. In fact, we have a precise means of determining the answer to such questions which we will discuss in \cref{chap:pendulum}.
 
 \section*{Summary}
 \begin{enumerate}
@@ -712,7 +712,7 @@ We now give more rigorous definitions of three classes for our equilibria: they 
     	\item When you start close to $x_0$ (within a $\delta$-distance), you remain close to $x_0$ (within an $\ep$-distance). And this must be true for any $\ep$.
 	\end{itemize}
     
-    The solution is \emph{asymptotically stable} if it is Lyapunov stable \emph{and} there exists $\ep$ such that if $\vert x(0)-x_0\vert<\ep$, then  $\lim_{t\to \infty}\vert x(t)-x_0\vert=0$. In other words, it is asymptotically stable if in addition to being Lyapunov stable, when you start arbitrarily close to $x_0$, you end up at $x_0$ at $t=\infty$.
+    The solution is \emph{asymptotically stable} if it is Lyapunov stable \emph{and} there exists $\ep$ such that if $\vert x(0)-x_0\vert<\ep$, then  $\lim_{t\to \infty}\vert x(t)-x_0\vert=0$. In other words, it is asymptotically stable if in addition to being Lyapunov stable, when you start sufficiently close to $x_0$, you end up at $x_0$ at $t=\infty$.
 \end{description}
 
 It is possible for an equilibrium to be Lyapunov stable and not asymptotically stable: periodic solutions fulfil this criterion, for example, and we will talk about periodic solutions in our discussion of the degenerate case below.
@@ -725,7 +725,7 @@ It is also possible to satisfy the second condition for asymptotic stability wit
 	\fd{\theta}{t} &= \sin^2\left(\frac{\theta}{2}\right). \label{not-lyap-stab-theta}
 \end{align}
 \end{subequations}
-You can see fairly easily that the equilibria are at $(r,\theta) = (0,0)$ and $(1,0)$, which conveniently correspond to $(x,y) = (0,0)$ and $(1,0)$. It turns out that although $(1,0)$ satisfies the second condition (if you start arbitrarily close to it, you end up at it), it is not Lyapunov stable because the route the solution takes in getting from the arbitrarily-close starting point to the final equilibrium is very indirect.
+You can see fairly easily that the equilibria are at $(r,\theta) = (0,0)$ and $(1,0)$, which conveniently correspond to $(x,y) = (0,0)$ and $(1,0)$. It turns out that although $(1,0)$ satisfies the second condition (if you start arbitrarily close to it, you end up at it), it is not Lyapunov stable because the route the solution takes in getting from the sufficiently-close starting point to the final equilibrium is very indirect.
 
 The solutions are plotted in \cref{fig:not-liapunov-stable}: if you look back at \cref{not-lyap-stab-theta}, you can see that this indirectness comes from the fact that $\fd{\theta}{t} \geq 0$.
 \end{nem}
@@ -752,11 +752,11 @@ So far we've only considered cases where none of the $\Re(\lambda_i) = 0$. So lo
 \end{nem}
 
 \paragraph{The degenerate case}
-But sometimes we encounter the case where one of the $\Re(\lambda_i)=0$. If all the other $\Re(\lambda_i)$ are $\leq 0$, this fits neither of our previous definitions (if one is positive, it doesn't matter that one of the $\Re(\lambda_i)=0$ as the exponential growth takes over). It is not unstable as there is no exponential growth, but the solution will not decay away, so it is not asymptotically stable. 
+But sometimes we encounter the case where one of the $\Re(\lambda_i)=0$. If all the other $\Re(\lambda_i)$ are $\leq 0$, this fits neither of our previous definitions (if one is positive, it doesn't matter that one of the $\Re(\lambda_i)=0$ as the exponential growth takes over). The linearised solution is not unstable as there is no exponential growth, but neither will it decay away, so it is not asymptotically stable. 
 
-We have already encountered this for the pendulum equation in the previous section. Unfortunately there is no simple answer to the question of what this implies, but in this course it will be one of three possibilities:
+In short, the linear stability analysis is \emph{inconclusive}. We have already encountered this for the pendulum equation in the previous section. Unfortunately there is no simple answer to the question of what this implies, but in this course it will be one of three possibilities:
 \begin{enumerate}[label=(\roman*)]
-\item{The solutions close to equilibrium are periodic limit cycles, as for the frictionless pendulum (stay tuned for more on limit cycles in the next chapter).}
+\item{The solutions close to equilibrium are periodic, as for the frictionless pendulum (stay tuned for more on limit cycles in the next chapter).}
 \item{The equilibrium itself is degenerate, i.e., imagine that
 \begin{equation}
 \fd{x}{t} =0.
@@ -767,15 +767,15 @@ The solution is any permissible $x_0\in\mathbb{R}$ ($>0$ to be realistic). Thus 
 \label{cubiceq}
 \fd{x}{t} + x^3 =0,
 \end{equation}
-whose  equilibrium is $x_0=0$ and the expansion of $(x_0+\ep x_1)^3$ is just $\ep^3 x_1^3$ (all other terms involve $x_0$ which is zero). This means the linear equation is simply
+whose equilibrium is $x_0=0$ and the expansion of $(x_0+\ep x_1)^3$ is just $\ep^3 x_1^3$ (all other terms involve $x_0$ which is zero). This means the linear equation is simply
 \begin{equation}
 \fd{x_1}{t}=0.
 \end{equation}
-Such cases are more complex and suggest that the terms that we ignored in our linearisation have turned out to be more important than we thought! Sometimes one can go back to the full equation: in fact, you should be able to solve \cref{cubiceq} directly. 
+Such cases are more complex and suggest that the terms that we ignored in our linearisation have turned out to be more important than we thought! Sometimes one can go back to the full equation: if you sketch the phase portrait for \cref{cubiceq}, you can see that $x_0=0$ is stable.
 }
 \end{enumerate}
 \begin{info}
-	We will encounter specific examples of (ii) and (iii) in the problems class. In an exam you will generally be asked questions about non-degenerate cases, and if the question concerns a degenerate case it will be of a type you have seen before.
+	We will encounter specific examples of (ii) and (iii) in the problems classes. In an exam you will generally be asked questions about non-degenerate cases, and if the question concerns a degenerate case it will be of a type you have seen before.
 \end{info}
 
 \begin{do-it-yourself}
@@ -905,7 +905,7 @@ The key observation is that the time dependence of $\v{x}_1$ is entirely determi
 I will refer to the values of $\lambda$ as eigenvalues hereafter; the characteristic polynomial is also known as the \emph{eigen-polynomial}.
 
 \begin{info}
-It’s useful to think about this theorem in light of what we already have learned about one-dimensional systems, $\fd{x}{t} = f(x)$. There, the Jacobian is just a real number, namely $f'(x)$. Since this is the only eigenvalue, we only needed to examine whether $f'(x) > 0$ or $f'(x)<0$ to test stability.
+It’s useful to think about this theorem in light of what we already have learned about one-dimensional systems, $\fd{x}{t} = f(x)$. There, the Jacobian is just a real number, namely $f'(x_0)$. Since this is the only eigenvalue, we only needed to examine whether $f'(x_0) > 0$ or $f'(x_0)<0$ to test stability.
 \end{info}
 
 
@@ -1085,7 +1085,7 @@ For stability (of any sort) we therefore require
 \begin{equation}
 \det(\m{J})>0 \quad \text{and} \quad \tr(\m{J})<0,
 \end{equation}
-but we can also use this observation to search for complex behaviour. In the case of the centre, the trajectories move around the fixed point never getting closer, or further away. This is an example of a closed orbit, or limit cycle. We will see that in the context of fully nonlinear systems closed orbits can exist and they themselves can be stable or unstable.
+but we can also use this observation to search for complex behaviour. In the case of the centre, the trajectories move around the equilibrium, never getting closer or further away. This is an example of a family of closed orbits. In the context of fully nonlinear systems, closed orbits can themselves be stable or unstable, with trajectories converging to or diverging from them.
 
 \begin{do-it-yourself}
 As practice, you should try these determinant--trace criteria on the examples we have covered so far.
@@ -1207,7 +1207,7 @@ So we have the Lotka--Volterra equations and we know about the stability of thei
 The original Lotka--Volterra model was intended to model periodic behaviour. One well-studied example of periodic predator--prey behaviour is the relationship between snowshoe hares and the Canada lynx. These animals, which coexist throughout Canada and Alaska, have pelts which were collected in the 19th and 20th centuries. The count of pelts is shown in \cref{fig:gcse-bitesize}.
 
 \paragraph{...but so is extinction.}
-We saw in \cref{sec:gen-systems-of-aut-odes}\StepFourIcon\ that extinction is impossible in the classic Lotka--Volterra system. This results from the fact that if population $y$ drops close to zero, then $x$ is subject to unconstrained growth which eventually leads to an increase in $y$, stopping it from dropping to zero. We only have one parameter in the nondimensionalised system ($\gamma$) and that just sets which periodic orbit you are on.
+We saw in \cref{sec:gen-systems-of-aut-odes}\StepFourIcon\ that extinction is impossible in the classic Lotka--Volterra system. This results from the fact that if population $y$ drops close to zero, then $x$ is subject to unconstrained growth which eventually leads to an increase in $y$, stopping it from dropping to zero. We only have one parameter in the nondimensionalised system ($\gamma$) and while that sets the period and shape of the periodic orbits, it doesn't change the solution's qualitative behaviour.
 
 \paragraph{Odd sensitivity to initial conditions.} If we remember the periodic orbits of Lotka--Volterra in \cref{lotkacomp}(a), changing the initial condition is equivalent to varying which orbit the solution exists on. In terms of the biology, this implies a couple of things. Firstly, there is no natural oscillation in the population levels -- different initial population sizes yield different oscillations. And secondly, this causes strange, unnatural things to occur, such as lowering the initial population of predators resulting in larger peaks in their population size.
 
@@ -1376,33 +1376,26 @@ So the eigenvalues are $\lambda_1 = 1- \gamma_1$ and $\lambda_2 = -\beta$. This 
 	\m{J} = \frac{1}{1-\gamma_1\gamma_2}\begin{pmatrix}
 		\gamma_1 - 1 & \gamma_1(\gamma_1-1) \\
 		\beta\gamma_2(\gamma_2-1) & \beta(\gamma_2-1)
-	\end{pmatrix},
+	\end{pmatrix}.
 \end{equation}
-and the characteristic equation is therefore (after some algebra)
+We could work out the eigenvalues, but the algebra is messy, so this is a good opportunity to use our determinant and trace rules for $2\times2$ systems from \cref{sec:gen-stability-criteria}. These two values are relatively easily calculated as
 \begin{equation}
-	\lambda^2(1-\gamma_1\gamma_2)+\lambda(1-\gamma_1+\beta[1-\gamma_2])+\beta(1-\gamma_1)(1-\gamma_2) = 0.
+	\det\m{J} = \frac{\beta(\gamma_1-1)(\gamma_2-1)}{1-\gamma_1\gamma_2}, \quad \tr\m{J} = \frac{(\gamma_1-1)+\beta(\gamma_2-1)}{1-\gamma_1\gamma_2}.
 \end{equation}
-This is a quadratic of the form
-\begin{equation}
-a\lambda^2 + b\lambda + c = 0,
-\end{equation}
-so let's look at the signs of $a,b,c$ in the only two cases where this equilibrium exists:
+Let's look at their signs in the only two cases where this equilibrium exists:
 
-\emph{Case 1:} $\gamma_1<1$, $\gamma_2<1$. \quad Then $a>0$, $b>0$, $c>0$ and by the quadratic formula (or Descartes' rule of signs), $\Re(\lambda_1),\Re(\lambda_2)<0$. The equilibrium is therefore stable. Some more algebra can tell us that it is in fact a stable \emph{node}, but it is tedious so we won't bother here.
+\emph{Case 1:} $\gamma_1<1$, $\gamma_2<1$. \quad Then $\det \m{J} > 0$ and $\tr\m{J}<0$. The equilibrium is therefore stable. Some more algebra can tell us that it is in fact a stable \emph{node}, but it is tedious so we won't bother here.
+
+\emph{Case 2:} $\gamma_1>1$, $\gamma_2>1$. \quad Then $\det \m{J} < 0$ and $\tr\m{J}<0$. The equilibrium is therefore a saddle point.
 
 \begin{info}
-	\href{https://en.wikipedia.org/wiki/Descartes\%27_rule_of_signs}{\emph{Descartes' rule of signs}} says that the number of positive roots of a polynomial is at most the number of sign changes in the sequence of polynomial's coefficients (omitting the zero coefficients), and that the difference between these two numbers is always even. 
-	
-	This implies something very useful: 
-	\begin{itemize}
-		\item 0 sign changes $\implies$ 0 positive roots,
-		\item 1 sign change $\implies$ 1 positive root.
-	\end{itemize}
-	
-This trick (in context) can be generalised for systems beyond two species using the \href{https://en.wikipedia.org/wiki/Routh\%E2\%80\%93Hurwitz_stability_criterion}{Routh--Hurwitz criterion}... but to do so is beyond the scope of our course. 
+	Remember that these determinant and trace rules are only applicable to $2\times2$ systems. For larger systems, you have to start working out the eigenvalues. But there are still tricks: once you have the characteristic equation,
+	\begin{equation}
+		a_n \lambda^n + a_{n-1} \lambda^{n-1} + \cdots + a_0 = 0,
+	\end{equation} 
+	the signs of $\lambda$ can be found from the coefficients quite easily using the \href{https://en.wikipedia.org/wiki/Routh\%E2\%80\%93Hurwitz_stability_criterion}{Routh--Hurwitz criterion}\dots but doing so is beyond the scope of our course. 
 \end{info}
 
-\emph{Case 2:} $\gamma_1>1$, $\gamma_2>1$. \quad Then $a<0$, $b<0$, $c>0$ and by the quadratic formula (or again Descartes), $\Re(\lambda_1)<0<\Re(\lambda_2)$. The equilibrium is therefore a saddle point.
 
 We can mark the stability on the plots, as shown in \cref{fig:comp-lv-phase-options-traj}. We can work from the nullclines and equilibria to add in some sample trajectories. Witness the power of linear stability analysis! We have analysed this system in considerable detail without having to solve it.
 
@@ -1635,7 +1628,7 @@ Let's look at the phase space in \cref{fig:logistic-growth-harvesting}(a).
 	\label{fig:logistic-growth-harvesting}
 \end{figure}%	
 %
-As $H$ increases, we can see graphically we go from two equilibria, to one, to none! This corresponds to the roots of $\fd{x}{t} = 0$ in \cref{logistic-harvest} becoming equal and then imaginary: the quadratic equation tells us
+As $H$ increases, we can see graphically we go from two equilibria, to one, to none! This corresponds to the roots of $\fd{x}{t} = 0$ in \cref{logistic-harvest} becoming equal and then complex: the quadratic equation tells us
 \begin{equation}
 	\label{bifurcation-equilibrium-harvesting}
 	x_0 = \frac{K \pm \sqrt{K^2 - 4HK/a}}{2}.
@@ -1666,11 +1659,11 @@ Can you spot where the bifurcation point is on the diagram? It's where the unsta
 	\centering
 	\includegraphics[height=4cm]{images/spruce-budworm-3}
 \end{subfigure}
-\caption{The spruce budworm is a moth (left), native to eastern Canada and the US, which lays eggs in spruce trees, a type of pine tree. These eggs hatch into larvae (centre) that eat the needles of the spruce tree. Four years of infestation and defoliation of the tree (right) can kill the tree. \emph{[Images: Moth Photographers Group, \textsc{cc by-nc-sa 2.0}; Jerald E.\ Dewey, \textsc{cc by 3.0}; Thayne Tuason, \textsc{cc by-sa 4.0}]} }%
+\caption{The spruce budworm is a moth (left), native to eastern Canada and the US, which lays eggs in spruce trees, a member of the pine family. These eggs hatch into larvae (centre) that eat the needles of the spruce tree. Four years of infestation and defoliation of the tree (right) can kill the tree. \emph{[Images: Moth Photographers Group, \textsc{cc by-nc-sa 2.0}; Jerald E.\ Dewey, \textsc{cc by 3.0}; Thayne Tuason, \textsc{cc by-sa 4.0}]} }%
 \label{fig:spruce-budworm}%
 \end{figure}
 
-One cannot take a mathematical biology course without encountering the spruce budworm. It shows how a simple, one-dimensional system can yield rich dynamics with relevant predictions of a biological phenomenon. The \href{https://en.wikipedia.org/wiki/Choristoneura_fumiferana}{spruce budworm}, shown in \cref{fig:spruce-budworm}, is a moth that infests spruce trees (a type of pine tree) in eastern Canada and the US. The moths produce larvae which feed on the needles of the conifers: a serious infestation can lead to complete defoliation of a forest in about four years, and so the budworm is considered one of the most destructive pests in North America. 
+One cannot take a mathematical biology course without encountering the spruce budworm. It shows how a simple, one-dimensional system can yield rich dynamics with relevant predictions of a biological phenomenon. The \href{https://en.wikipedia.org/wiki/Choristoneura_fumiferana}{spruce budworm}, shown in \cref{fig:spruce-budworm}, is a moth that infests spruce trees (a member of the pine family) in eastern Canada and the US. The moths produce larvae which feed on the needles of the conifers: a serious infestation can lead to complete defoliation of a forest in about four years, and so the budworm is considered one of the most destructive pests in North America. 
 
 The budworm is preyed upon by birds that feed only upon the budworms once the budworm population has grown to a certain level. Assuming logistic growth for the budworm population in the absence of birds, the budworm population size, $x$, is governed by the variation on the logistic equation,
 \begin{equation}
@@ -1750,7 +1743,7 @@ In order to do this, we need to solve for $x$ in \cref{spruce-rk}. This is an ug
 	Convince yourself that this corresponds to \cref{fig:spruce-1} where $k$ is fixed and $R$ is varied.
 \end{do-it-yourself} 
 
-\paragraph{Hysteresis} One important feature of this system is that it can exhibit \emph{hysteresis}, meaning that varying the parameters in such a way that their return to their initial values does not return the system to its original state.
+\paragraph{Hysteresis} One important feature of this system is that it can exhibit \emph{hysteresis}: this is when changing the parameters and then changing them back does not return the system to its original state.
 
 Go back to \cref{fig:spruce-1}. Suppose that the parameters $R$ and $k$ are such that we have four equilibria (including $x = 0$). Let’s suppose that the population is at the refuge size, $x = a$. Now, imagine that $R$ is increased and the bifurcation occurs making $x=c$ the only stable equilibrium. The system will move to the outbreak size. 
 
@@ -2249,7 +2242,7 @@ Modelling the behaviour of individual members of a species of a population is a 
 
 Random movement is one of the simplest kinds of motion, and it is very common in nature. Briefly, the history of diffusion (and mathematical models of it) goes as follows. In 1822, Jean-Baptiste Joseph Fourier published the first example of what we know as the \emph{heat equation}, as he was interested in describing how heat flows through different materials with different thermal conductivities (think of metal vs wood). Fourier derived this equation by an argument regarding the conservation of heat. We will see an analogue of this derivation using conservation of mass in \cref{sec:continuum-random} below. He also developed a method to find solutions to this equation given an initial heat distribution using sines and cosines, which we will do in \cref{sec:sep-variables}.
 
-Unrelated to this, in 1827 the botanist Robert Brown was looking through a microscope at pollen, and noticed that particles released from the pollen seemed to \href{https://www.youtube.com/watch?v=R5t-oA796to}{jiggle around randomly}. For many years these random movements were interesting, but difficult to study or understand. Finally, in 1905 Albert Einstein published a paper connecting this so-called `Brownian motion' to the heat equation, providing a concrete connection between microscopic random movement and macroscopic diffusion\footnote{This was also the year that Einstein proposed special relativity and a solution to the ultraviolet catastrophe -- he was a busy guy in 1905!}. We will see a version of this connection below in terms of random movement, but the key idea is that the diffusion equation (aka the heat equation) is intimately tied to the small-scale random movement of whatever is being modelled -- either chemical species in water, \href{https://www.youtube.com/watch?v=oYsEid5YES4}{cells} or animals moving around randomly in an ecosystem, or even human migration in a new territory. Of course animals, people, and even molecules have other modes of transportation -- advection in a fluid flow, or directed movement towards where we might want to be for instance -- but diffusion is one of the simplest kinds of motion that can be found in nature, and it plays a crucial role in many kinds of biological systems.
+Unrelated to this, in 1827 the botanist Robert Brown was looking through a microscope at pollen, and noticed that particles released from the pollen seemed to \href{https://www.youtube.com/watch?v=R5t-oA796to}{jiggle around randomly}. For many years these random movements were interesting, but difficult to study or understand. Finally, in 1905 Albert Einstein published a paper connecting this so-called `Brownian motion' to the heat equation, providing a concrete connection between microscopic random movement and macroscopic diffusion\footnote{This was also the year that Einstein proposed special relativity -- he was a busy guy in 1905!}. We will see a version of this connection below in terms of random movement, but the key idea is that the diffusion equation (aka the heat equation) is intimately tied to the small-scale random movement of whatever is being modelled -- either chemical species in water, \href{https://www.youtube.com/watch?v=oYsEid5YES4}{cells} or animals moving around randomly in an ecosystem, or even human migration in a new territory. Of course animals, people, and even molecules have other modes of transportation -- advection in a fluid flow, or directed movement towards where we might want to be for instance -- but diffusion is one of the simplest kinds of motion that can be found in nature, and it plays a crucial role in many kinds of biological systems.
 
 \begin{figure}
 \centering
@@ -2327,7 +2320,7 @@ In \cref{bitonorm}, we see bar charts of the final displacement as a function of
 \end{nem}
 
 \subsection{Continuum limit of random walks}\label{sec:continuum-random}
-In our course, we will focus on the continuum limit of such a model. Rather than making the steps of size $1$, we specify them to be $\d x$ which will be vanishingly small, and each step is taken in a time $\d t$. We let $c(x,t)$ be the continuous probability that a particle (population member) reaches a displacement $x$ at a time $t$. This implies that at a time $t-\d t$, the particle must have been at either $x-\d x$ or $x+\d x$. If $p$ is the probability that the particle moves right, we therefore have 
+In our course, we will focus on the continuum limit of such a model. Rather than making the steps of size $1$, we specify them to be $\d x$ which will be vanishingly small, and each step is taken in a time $\d t$. We let $c(x,t)$ be the probability density that a particle (population member) reaches a displacement $x$ at a time $t$. This implies that at a time $t-\d t$, the particle must have been at either $x-\d x$ or $x+\d x$. If $p$ is the probability that the particle moves right, we therefore have 
 \begin{equation}
 c(x,t)= p c(x-\d x,t-\d t) + (1-p) c(x+\d x,t-\d t).
 \end{equation} 
@@ -2955,7 +2948,7 @@ and the solution will still satisfy the diffusion equation.
 
 As we saw in \cref{funsol}, this confirms that the solution $u(x,t)$ has the same shape as the master shape $v(\eta)$, stretched by a factor $t^{1/2}$ along the $x$-axis and squashed by a factor $t^{1/2}$ along the $y$-axis. 
 
-\subsection{Back to the porous media equation}
+\subsection{Back to the porous medium equation}
 
 Let's go back to \cref{porous-media-eqn},
 \begin{equation}
@@ -3556,7 +3549,7 @@ The analysis of this problem concludes in Problem Sheet 4.
 
 \section{The importance of boundary conditions} Let's have a look at some numerical simulations of the full 2D system for our squirrels, \cref{scaledlotvolpursuit}. In \cref{predpraynumerics} we see snapshots of a simulation whose initial conditions are two Gaussian populations which diffuse and interact. The values of $\gamma_1$ and $\gamma_2$ are chosen so that $v$ represents the grey squirrels (inconveniently in red). The boundary conditions are that both populations are zero on the boundary. Do we get travelling wave solutions forever, like in our 1D model? 
 
-From (a)--(b) the populations diffuse and begin to interact. In (c)--(e) we see the greys gradually outcompeting the reds. This ends with the reds becoming extinct in (f).  This case \emph{does} lead to a finite-time equilibrium. The critical observation here is that boundary conditions play a fundamental role in determining what type of solutions are permitted. The travelling wave solution would eventually violate the zero boundary conditions, so it cannot persist for all $t$.
+From (a)--(b) the populations diffuse and begin to interact. In (c)--(e) we see the greys gradually outcompeting the reds. This ends with the reds becoming extinct in (f).  This case \emph{does} lead to an effectively finite-time equilibrium. The critical observation here is that boundary conditions play a fundamental role in determining what type of solutions are permitted. The travelling wave solution would eventually violate the zero boundary conditions, so it cannot persist for all $t$.
 
 We are going to round off this term by starting to look at PDEs with boundary conditions which don't admit travelling wave solutions. We will do this by looking at a physical problem, and then a fun biological example.
 
@@ -3974,16 +3967,16 @@ But there exists a special class of equilibria -- homogeneous equilibria -- wher
 \label{rodvibrations}
 \end{figure}
 
-Take a look at \cref{rod-schematic}. We consider a thin tubular elastic body which is initially lined up along the $z$-axis. It is subjected to a load, $N$, at one end, and it is pinned at the other end. We assume its ends stay lined up along $z$ as it is (possibly) deformed under the force, and we monitor the deflection, $w(s,t)$, as a function of arclength along the tube, $s$, and time, $t$, from the $z$-axis. The equation of motion of this system can be shown to be 
+Take a look at \cref{rod-schematic}. We consider a thin tubular elastic body which is initially lined up along the $z$-axis. It is pinned at both ends and subjected to a compressive load, $N$, along its axis at one end. We assume its ends stay lined up along $z$ as it is (possibly) deformed under the force, and we monitor the deflection, $w(s,t)$, as a function of arclength along the tube, $s$, and time, $t$, from the $z$-axis. The equation of motion of this system can be shown to be 
 \begin{align}
 \label{beameq}
-\pdn{4}{w}{s} + \frac{N}{EI}\pdd{w}{s} +\rho A \pdd{w}{t}=0,
+EI\pdn{4}{w}{s} + N\pdd{w}{s} + \rho A \pdd{w}{t}=0,
 \end{align}
 with $\rho$ the tube density, $A$ its cross-sectional area, $E$ its Young's modulus (resistance to stretching), and $I$ a moment of inertia. (You're not expected to derive this equation!) The boundary conditions are 
 \begin{equation}
 w(0,t) = 0,\quad w(L,t) = 0,\quad \pdd{w}{s}(0,t)= 0,\quad \pdd{w}{s}(L,t)=0 \quad \forall t.
 \end{equation}
-These boundary conditions are \emph{pinned conditions}: the first two mean no deflection at either end and the last two mean that the bending moment is zero at either end (there's nothing to bend against). Physically, this means that the beam is free to rotate at the supports, but cannot move vertically.
+These boundary conditions are \emph{pinned conditions}: the first two mean no deflection at either end and the last two mean that the bending moment is zero at either end (there's nothing to bend against). Physically, this means that the tube is free to rotate at the supports, but cannot move sideways.
 
 There is a trivial equilibrium solution $w_0(s,t)=0$ for all $s,t$, which corresponds to the body remaining straight. Note this is true whatever the applied load, $N$. However, our experience tells us the tube should give way under enough force. To ascertain when this happens we perform a linear stability analysis using the same steps as in the ODE case.
 
@@ -3995,7 +3988,7 @@ We expand out the solution as $w(s,t) \approx w_0 + \ep w_1(s,t)$.
 \Cref{beameq} is already linear with constant coefficients so the linearised equation is simply 
 \begin{align}
 \label{beameqlin}
-\pdn{4}{w_1}{s} + \frac{N}{EI}\pdd{w_1}{s} +\rho A \pdd{w_1}{t}=0,
+EI\pdn{4}{w_1}{s} + N\pdd{w_1}{s} + \rho A \pdd{w_1}{t}=0,
 \end{align}
 (it will not always be this easy!).
 
@@ -4013,84 +4006,89 @@ Since this is a linear stability analysis, we will choose solutions which either
 \label{form-of-w1}
 w_1(s,t) = S(s)\e^{\lambda t}
 \end{equation}
-with $\lambda$ the critical growth constant. \Cref{beameqlin} reduces to
+with $\lambda$ the growth rate. \Cref{beameqlin} reduces to
 \begin{equation}
 \label{linbeam1}
-S'''' + \frac{N}{EI}S'' +\rho A S\lambda^2=0.
+EI S'''' + N S'' + \rho A S\lambda^2=0.
 \end{equation}
-Since the equation has constant coefficients and homogeneous boundary conditions, we expect sinusoidally varying solutions of the form 
+Since the equation has constant coefficients and homogeneous boundary conditions, we expect a linear combination of sinusoidally varying solutions of the form 
 \begin{equation}
 \label{complexsol}
 S(s) = B\e^{\i k s},
 \end{equation}
 with $k$ to be determined by our boundary conditions. Solutions of this form are known as vibrations.
 
-If we let $B=b+\i c$ be complex, this is a smart (lazy?) way of representing both the cos and sin solution behaviour of the linear constant coefficient ODEs. By Euler's formula,
+If we let $B=b+\i c$ be complex, this is a smart (lazy?) way of representing both the cos and sin solution behaviour of the linear constant coefficient ODE. By Euler's formula,
 \begin{equation}
 	B\e^{\i k s} = (b + \i c)(\cos ks + \i \sin ks),
 \end{equation}
-and we assume we only want to satisfy the real part of the equation obtained by substituting this in. Choosing $B$ selects the required behaviour.
+and we assume we only need the real part of $w_1$ to satisfy the boundary conditions.
 
-The boundary conditions we need to satisfy are $w_1 = 0$ and $\pdd{w_1}{s}=0$ at both $s=0$ and $s=L$. This gives us $S(0) = S(L) = 0$ and $S''(0) = S''(L) = 0$. These boundary conditions can only be satisfied for the $\sin$ part of $S(s)$: recalling that we only need to satisfy the real part of the equation, we set $B =-C\i $, for some real $C$, and hence
+\begin{info}
+	Why does using the complex ansatz work? For a complex function $w$ and a linear operator $\Lin$ with real coefficients, $\Lin[\Re w] = \Re[\Lin w]$. So if $w$ satisfies $\Lin w = 0$, then $\Re w$ satisfies it too. Our boundary conditions are physical (deflection is a real thing), so they only need to apply to $\Re w$.
+	
+	Another bonus of using the complex exponential for $S(s)$ is that it is handy where there are odd derivatives and a growing/decaying exponential is required for the solution ($k$ can have an imaginary part). It is standard practice to use this complex waveform, and since the stability depends on $\lambda$, not $B$, it is often easier to do so. 
+\end{info}
+
+The boundary conditions we need to satisfy are $w_1 = 0$ and $\pdd{w_1}{s}=0$ at both $s=0$ and $s=L$ for any time $t$. This means we want $S(0) = S(L) = 0$ and $S''(0) = S''(L) = 0$. These boundary conditions can only be satisfied for the $\sin$ part of $S(s)$: recalling that we only need the real part of $w_1$ to satisfy the equation, we set $B =-C\i $, for some real $C$, and hence
 \begin{equation}
-	\label{kbcon}
-	C \sin ks = 0 \implies kL = n \pi.
+	S(s) = -C\i \e^{\i k s} = C \sin k s - C \i \cos k s.
 \end{equation}
+The boundary condition at $L$ tells us
+\begin{equation}
+\label{kbcon}
+	C \sin k L = 0 \implies kL = n \pi.
+\end{equation}
+
 %The derivatives are not required to be zero for these small perturbations and the change in value of the derivatives sets the magnitude of $B$, the size of the mode of vibration (solutions of the form \cref{complexsol} are `vibrations' of the system, see \cref{rodvibrations}), but this will not be important to us here.
 %
 %It might seem odd to use the complex wave function rather than $\cos$ or $\sin$ (it has even derivatives), but this is a more general solution and $B$ can just be made imaginary to choose the $\sin$ solution. 
 
-\begin{info}
-Another bonus of using the complex wave function for $S(s)$ is that it is handy where there are odd derivatives and a growth/decaying exponential is required for the solution ($k$ can have an imaginary part). It is standard practice to use this complex waveform, and since we never actually need to fully set the value of $B$ (we are just interested in $\lambda$) it is easier to do so. 
-\end{info}
-
 With this assumption for $S(s)$ we have
 \begin{equation}
-k^4 - \frac{N}{E I}k^2 + \rho A \lambda^2 = 0 \implies \lambda^2 = \frac{1}{\rho A}k^2\left(\frac{N}{E I}-k^2\right).
+EI k^4 - N k^2 + \rho A \lambda^2 = 0 \implies \lambda^2 = \frac{1}{\rho A}k^2\left(N-EI k^2\right).
 \end{equation}
 
 \subsubsection*{\StepFour Assess stability}
-If
+Consider the size of the load, $N$. If
 \begin{equation}
 \label{kvcon}
-k^2 < \frac{N}{EI},
-\end{equation} 
-we have real eigenvalues, one of which is positive, and so the system will be unstable as it grows in time. It would appear that if
-\begin{equation}
-	k^2 > \frac{N}{EI},
+N > EI k^2,
 \end{equation}
-then the solutions are purely imaginary, leaving us in the degenerate case. But actually, satisfying the boundary conditions in this final case requires that the solution is zero. See that the solutions in this case are in the form 
-\begin{equation}
-w_1(s,t) = S(s)\e^{\lambda t} = B\e^{\i(k s  + \nu t)},
-\end{equation}
-where
-\begin{equation}
-	\nu = \pm\frac{k}{\sqrt{\rho A}}\sqrt{k^2-\frac{N}{EI}},
-\end{equation} 
-and remembering we only have to look at the real part of the equation,
-\begin{equation}
-	\Re(w_1(s,t)) = C\sin(k s  + \nu t).
-\end{equation}
-But $C\sin(k s+\nu t)$ needs to satisfy the boundary condition $w_1(L,t)=0$ for all time, i.e.\
-\begin{equation}
-	C\sin(kL + \nu t) = 0 \; \forall t \implies C = 0.
-\end{equation}
-So $C=0$: by having only imaginary $\lambda$ we have killed the nontrivial solution's ability to satisfy our constraints. Physically this is equivalent to saying the vibrations do not exist.
+we have real eigenvalues, one of which is positive, so the perturbation grows in time and the equilibrium is unstable.
 
-And finally, if $k^2=N/EI$, we have zero eigenvalues, leaving us in the degenerate case where there are neighbouring equilibrium solutions: under the very specific load, $N$, the perturbations are also equilibria.
+If
+\begin{equation}
+	N < EI k^2,
+\end{equation}
+then the eigenvalues are purely imaginary, so we're in a degenerate case. We could stop here, but out of curiosity, we can ask which degenerate case we're in. Well, the eigenvalues are $\lambda = \pm\i\nu$ where
+\begin{equation}
+	\nu = \frac{k}{\sqrt{\rho A}}\sqrt{EI k^2-N}.
+\end{equation}
+Our solution for $w_1$ is the linear combination of these two options,
+\begin{align}
+	w_1(s,t) &= -C\i \e^{\i ks} \left(a\e^{\i\nu t} + b\e^{-\i\nu t}\right) \\
+	&= -C\i \left(a\e^{\i(ks +\nu t)} + b\e^{\i(ks-\nu t)}\right),
+\end{align}
+for complex $a$ and $b$. Thinking back to \cref{chap:travelling-waves}, this is the sum of two travelling waves, one moving in each direction (with speed $c=\pm\nu/k$). A single travelling wave cannot satisfy our boundary conditions at $s=0$ and $L$ for all time. But if \emph{two} waves have the same amplitude and suitably matched phases ($b = \bar{a}$), they add to form a \emph{standing wave},
+\begin{equation}
+	\Re[w_1(s,t)] = \tilde{C}\sin(ks)\cos(\nu t + \phi),
+\end{equation}
+that does satisfy the boundary conditions. These are periodic vibrations of the straight tube which neither grow nor decay: we are in degenerate case (i) from \cref{odestab}.
 
-Here we see the first example of the complexity of PDE stability in comparison to ODE stability: the difference between \emph{static} (no time dependence) and \emph{dynamic} equilibrium analysis!
+And finally, if $N = EI k^2$, we have zero eigenvalues, leaving us in degenerate case (ii) where there are neighbouring equilibrium solutions: under this very specific load, $N$, the perturbations are also equilibria.
  
 Using \cref{kvcon,kbcon} we see that if the force $N$ satisfies
 \begin{equation}
 \label{eulerbuck}
 N > \frac{n^2 \pi^2 E I}{L^2},
 \end{equation}
-then the  initial $w=0$ $\forall s$ solution is unstable and the beam will give way under the applied force, $N$. The lowest force, $N$, for which this will be true is the $n=1$ mode. So the minimum critical force $N_c$ after which the beam is unstable is 
+then the initial $w=0$ $\forall s$ solution is unstable and the beam will give way under the applied force, $N$. The lowest force, $N$, for which this will be true is for the $n=1$ mode. So the minimum critical force $N_c$ after which the beam is unstable is 
 \begin{equation}
 \label{criticalforce}
 N_c=\frac{\pi^2 E I}{L^2}.
 \end{equation}
+
 This is a famous result due to (surprise!) Euler, although the way he derived it is a little different. It has actually been shown to have some biological relevance...
 
 \begin{nem}
@@ -4098,7 +4096,7 @@ What happens if we clamp the ends instead, and not let the ends rotate? The boun
 \begin{equation}
 	S(s) = \tilde{C} \left [1 - \cos\left(\frac{2 n \pi s}{L}\right)\right],
 \end{equation} 
-but this only satisfies \cref{linbeam1} if $\lambda=0$, i.e.\ there is no time dependence in $w_1(s,t)$ (if you look at \cref{form-of-w1}). So we would be in the degenerate case with neighbouring equilibrium solutions. But in that case, and following the same method as above, we find that the critical force after which the beam is unstable corresponds to the second, $n=2$, mode.
+but this only satisfies \cref{linbeam1} if $\lambda=0$, i.e.\ there is no time dependence in $w_1(s,t)$ (if you look at \cref{form-of-w1}). So we would be in the degenerate case with neighbouring equilibrium solutions. But in that case, and following the same method as above, we find that the critical force after which the beam is unstable is $N_c = 4\pi^2EI/L^2$: four times the pinned value.
 \end{nem}
 
 \section{Cow buckling}
