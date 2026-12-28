@@ -62,7 +62,7 @@
 %          \end{equation}
 %          to order $\epsilon$, which is asymptotically stable. Given that this is a logistic map, we sort of knew this anyway.
 
-          \item What this means for the disease is that it spreads without bound so long as $\beta > 0$.
+          \item What this means for the disease is that it spreads until it reaches its carrying capacity, $I=N$ (the whole population).
 
 
       \end{enumerate}
@@ -96,7 +96,7 @@
           %To assess their stability, we once again have two methods.
 
           %\paragraph{Method I: Graphical analysis}
-          Once again we can plot the phase plane: $\fd{I}{t}$ v $I$. Let's be careful, because a priori either of these phase planes are possible, depending on whether $N-\gamma/\beta \gtrless 0$:
+          Once again we can plot the phase plane: $\fd{I}{t}$ v $I$. Let's be careful, because a priori either of these phase planes is possible, depending on whether $N-\gamma/\beta \gtrless 0$:
 
           \begin{center}%
             \scalebox{0.9}{\input{images/sis-phase-1.pgf}}\quad
@@ -176,7 +176,7 @@
         \item Given your equation for $N$, confirm that in your model, the total population is constant (i.e.\ that $\fd{N}{t} = 0$).
         \item Find all equilibria of the system. Is it/are they asymptotically stable? (Hint: pay close attention to our three possible cases at the end of section 2.2.)
         \item By combining two of your equations, find $S$ as a function of $R$ and hence demonstrate that this model predicts some individuals will always avoid infection if $S(0)>0$.
-        \item Solutions for the infected population, $I$, either show monotonic decay or rise and have a peak infection value before decaying to the equilibrium $I=0$. Demonstrate that the criteria for the disease reaching a peak, i.e.\ that $I$ ever rises, is that
+        \item Solutions for the infected population, $I$, either show monotonic decay or rise and have a peak infection value before decaying to the equilibrium $I=0$. Demonstrate that the criterion for the disease reaching a peak, i.e.\ that $I$ ever rises, is that
           \begin{equation}
             R_0>\frac{N}{S(0)}.
           \end{equation}
@@ -203,9 +203,9 @@
 
         \item We divide the rate equations for $S$ and $R$ to obtain
           \begin{equation}
-            \fd{S}{R} = \frac{-\beta S}{\gamma}.
+            \fd{S}{R} = \frac{-\beta}{\gamma}S.
           \end{equation}
-          The solution is clearly an exponential,
+          The solution is clearly an exponential; since $R(0)=0$,
           \begin{equation}
             S(t) = S(0)\e ^{-(\beta/\gamma)R} = S(0)\e ^{-R_0 R/N} \geq  S(0)\e ^{-R_0}.
           \end{equation}

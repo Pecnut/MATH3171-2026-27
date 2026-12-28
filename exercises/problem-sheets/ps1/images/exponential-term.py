@@ -14,12 +14,12 @@ a = 13
 K = 0.5
 t_min = 0
 t_max = 1.1*K
-alpha = 0.002
+alpha = 0.002**0.5
 t = np.linspace(t_min, t_max, num=1000)
 #x = A*np.exp(a*t)
 # x = np.exp(-t**2/0.001)
 # x = a*t*(1-t/K)-(1-np.exp(-t**2/0.001))
-x = np.exp(-t**2/alpha)
+x = np.exp(-t**2/alpha**2)
 
 fig = plt.figure(figsize=(2.5,2.2))
 ax = fig.subplots(1, 1)
@@ -28,8 +28,9 @@ ax.spines['right'].set_visible(False)
 ax.spines['top'].set_visible(False)
 ax.tick_params(top=False, right=False)
 
-ax.set_xticks([0,K/2,K,alpha**0.5])
-ax.set_xticklabels([0,"$q/2$","$q$","$\sqrt{\\alpha}$"])
+
+ax.set_xticks([0,K/2,K,alpha])
+ax.set_xticklabels([0,"$q/2$","$q$","$\\alpha$"])
 ax.set_yticks([0,1,-1])#0,A/(1+(A/K)),K])
 ax.set_yticklabels([0,"$1$","$-1$"])#(["0","$\\textstyle\\frac{A}{1+A/K}$","$K$"])
 #ax.axhline(K,color='k',linewidth=0.8,dashes=(5,5),xmin=0.5)

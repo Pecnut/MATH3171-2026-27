@@ -130,9 +130,9 @@
         \begin{equation}
         	u(x,t) = \frac{1}{t^\alpha}v\left(\frac{x}{t^\beta}\right) = \frac{1}{t^{1/4}}\sqrt{A - \frac{x^2}{4t^{1/2}} } \qquad \text{or} \qquad u(x,t) = 0.
         \end{equation}
-        Since $u \geq 0$, we require that the radicand is positive, i.e.\
+        Since $u \geq 0$, we require that the radicand is non-negative, i.e.\
         \begin{equation}
-        	x^2 < 4At^{1/2} \implies |x| < 2\sqrt{A}t^{1/4};
+        	x^2 \leq 4At^{1/2} \implies |x| \leq 2\sqrt{A}t^{1/4};
         \end{equation}
         and outside of this region, $u=0$. The solution therefore has compact support and the advancing cell front grows like $t^{1/4}$.  
         \end{enumerate}
@@ -142,7 +142,7 @@
     % Q1
     \question{SIR model revisited}
     { % Question
-      In problems class 1, you might have got far enough to see the popular SIR disease model:
+      In Problems Class 1, you might have got far enough to see the popular SIR disease model:
       \begin{align}
         \fd{S}{t} &= - \beta I S, \\
         \fd{I}{t} &= \beta I S - \gamma I, \\
@@ -152,7 +152,7 @@
       We're going to draw a phase portrait of $(S,I)$. But first, let's remember what this all means.
       \begin{enumerate}[label=(\alph*)]
         \item What do all these terms represent? Which term is reduced by social distancing? In this model, $R$ is actually composed of two classes of patients: what are they? What is the assumption here about reinfection, and for which diseases is this correct?
-        \item Last time, we introduced the famous reproductive ratio $R_0$. What was the intuition behind $R_0$? And what was the definition of $R_0$ in terms of the parameters we've seen here?
+        \item In Problems Class 1, we introduced the famous reproductive ratio $R_0$. What was the intuition behind $R_0$? And what was the definition of $R_0$ in terms of the parameters we've seen here?
         \item Consider only the equations for $\fd{S}{t}$ and $\fd{I}{t}$ and draw a phase portrait for $(S,I)$.
         \item Mark the total population, $N$, onto the $S$ axis. What can you say about the existence of one of your $\fd{I}{t}$ nullclines to the left of $S=N$ in relation to the reproductive ratio $R_0$?
         \item The main reason given for the lockdowns we experienced in 2020--21 was the potential pressure on the NHS, specifically the number of patients requiring hospitalisation at any given time.
@@ -181,7 +181,7 @@
 
           Social distancing should reduce the value of $\beta$, as this represents interactions. This term could be time-dependent: if measuring over days, then lockdown surely would decrease $\beta$ for a certain period of time.
 
-          $R$ includes individuals that have both recovered from the disease, and those who have died. In both cases, they can not catch the disease again.
+          $R$ includes individuals that have both recovered from the disease, and those who have died. In both cases, they cannot catch the disease again.
 
         \item We had that $R_0 = \beta N/\gamma$.
 
@@ -189,7 +189,7 @@
           \begin{center}
             \includegraphics[width=0.9\textwidth]{images/sir-phase}
           \end{center}
-          Equilibria are all along the like $I=0$: the first time we've seen this. Equilibria to the left of the $\dot{I}$ nullcline are stable; to the right, unstable.
+          Equilibria are all along the line $I=0$: the first time we've seen this. Equilibria to the left of the $\dot{I}$ nullcline are stable; to the right, unstable.
 
         \item First note that $S$ is bounded above by $N$ (you can't have more susceptible people than people). If the $\dot{I}$ nullcline is to the right of $N$, then $I$ is decreasing in the entire permissible space, i.e.\ the disease is dying out. What does it mean for the nullcline to be to the right of $N$? It means
           \begin{equation}

@@ -2,9 +2,9 @@
 \input{../common/preamble.tex}
 \newcommand{\xh}{\hat{x}}
 \renewcommand{\th}{\hat{t}}
-\setbool{show_question}{false}
-\setbool{show_solution}{true}
-\setbool{show_commentary}{true}
+\setbool{show_question}{true}
+\setbool{show_solution}{false}
+\setbool{show_commentary}{false}
 
 \begin{document}
 %
@@ -43,14 +43,14 @@
             \item $x=0$, unstable,
             \item $x=K$, stable.
           \end{itemize}
-          (You might argue that you can't evaluate $\fd{x}{t}$ at $x=0$ because of the $\log(K/x)$ term. But as the graph illustrates, $\lim_{x\to 0}\log(K/x)=0$, and for the purposes of biological population modelling, this is enough.)
+          (You might argue that you can't evaluate $\fd{x}{t}$ at $x=0$ because of the $\log(K/x)$ term. But as the graph illustrates, $\lim_{x\to 0}x\log(K/x)=0$, and for the purposes of biological population modelling, this is enough.)
           \commentary{
           	The main error was not recognising the function tends to zero in the limit $x \rightarrow 0$.
 	
 			I appreciate the model is a little mathematically fiddly, since the growth rate is not really defined at $x=0$. Indeed, as said above, it only tends to zero at this point, so is this really an equilibrium? One could argue you should really have a composite function with the supplementary rule $\fd{x}{t}=0$ at $x=0$. It's not really an issue here as the equilibrium is unstable (more accurately, you will never tend towards it) so it wasn't worth worrying about this time. But if it had been stable, you might have had to think a little more. Nonetheless, you would be unlikely to have a model like that in this course.
           }
 
-        \item This is very similar to the logistic model. It's Kolmogorov, so populations can't grow out of nothing (from $x=0$). We once again have a carrying capacity $x=K$ and the parameter $a$ again really just scales time. The difference is that the phase space is no longer symmetric: the Gompertz model shuts down growth more rapidly as $x$ approaches the carrying capacity.
+        \item This is very similar to the logistic model. It's Kolmogorov, so populations can't grow out of nothing (from $x=0$). We once again have a carrying capacity $x=K$ and the parameter $a$ again really just scales time. The difference is that the phase space is no longer symmetric: the Gompertz model shows faster growth at small $x$ and has an earlier peak (at $K/\e$ rather than $K/2$).
         \commentary{
         A good number of students weren't explicit about what $K$ is: it is the carrying capacity, a stable equilibrium of the system. It is \emph{not} the maximum value: $x$ can take on any value, dependent on the initial condition $x(0)$. This was a case where I knew what you meant, but you needed to be precise. Finally, not enough students made a \emph{direct} comparison between the two models: don't forget to answer the whole question!  
 		}
@@ -126,25 +126,25 @@
             \item $A$ needs units of density.
           \end{itemize}
           \commentary{
-          A number of people said that density had units $\text{kg}/\text{m}^3$, but we're talking about \emph{population} density: the number of individuals per area, possible per volume if we're talking fish in the ocean. Best to just leave `density' as a base unit.
+          A number of people said that density had units $\text{kg}/\text{m}^3$, but we're talking about \emph{population} density: the number of individuals per area, possibly per volume if we're talking fish in the ocean. Best to just leave `density' as a base unit.
           
           A couple of silly common mistakes: (i) saying $A$ was density squared due to the $A^2$ term (you have to root the units), (ii)
-saying $K$ had units was the inverse of density: it's on the denominator which is why not.
+saying $K$ had units of inverse density: it's on the denominator which is why not.
           }
 
         \item Letting $x=X\xh$ and $t=T\th$, substituting this into our model we have
           \begin{equation}
-            \frac{X}{T} \fd{\xh}{\th} = RX \xh \left( 1- \frac{X\xh}{K}\right) - P\left( 1 - \exp\left[-\frac{X^2\xh^2}{\alpha A^2}\right] \right).
+            \frac{X}{T} \fd{\xh}{\th} = RX \xh \left( 1- \frac{X\xh}{K}\right) - P\left( 1 - \exp\left[-\frac{X^2\xh^2}{\alpha^2 A^2}\right] \right).
           \end{equation}
           Fixing the left-hand side first, we multiply through to get
           \begin{equation}
-            \fd{\xh}{\th} = RT \xh \left( 1- \frac{X\xh}{K}\right) - \underbrace{\frac{PT}{X}}_{[2]} \bigg( 1 - \exp\underbrace{\left[-\frac{X^2\xh^2}{\alpha A^2}\right]}_{[1]} \bigg).
+            \fd{\xh}{\th} = RT \xh \left( 1- \frac{X\xh}{K}\right) - \underbrace{\frac{PT}{X}}_{[2]} \bigg( 1 - \exp\underbrace{\left[-\frac{X^2\xh^2}{\alpha^2 A^2}\right]}_{[1]} \bigg).
           \end{equation}
           Keeping our eye on the prize, we tackle term [1] first to set $X=A$.
 
           Then we look at term [2], and set $T=A/P$. This gives us
           \begin{equation}
-            \fd{\xh}{\th} = \frac{RA}{P}\xh\left(1-\frac{A}{K}\xh\right) - \left(1-\exp\left[-\frac{\xh^2}{\alpha}\right]\right),
+            \fd{\xh}{\th} = \frac{RA}{P}\xh\left(1-\frac{A}{K}\xh\right) - \left(1-\exp\left[-\frac{\xh^2}{\alpha^2}\right]\right),
           \end{equation}
           and so we can directly say $r=RA/P$ and $q=K/A$, giving us the nondimensionalised equation.
 
@@ -161,13 +161,13 @@ saying $K$ had units was the inverse of density: it's on the denominator which i
           %
         \item The equation we're trying to sketch is
           \begin{equation}
-            \fd{\hat{x}}{\hat{t}} = \underbrace{r\hat{x}\left(1-\frac{\hat{x}}{q}\right) - \bigg(1}_{\text{(i)}} \underbrace{-\exp\left[-\frac{\hat{x}^2}{\alpha}\right]}_{\text{(ii)}}\bigg),
+            \fd{\hat{x}}{\hat{t}} = \underbrace{r\hat{x}\left(1-\frac{\hat{x}}{q}\right) - \bigg(1}_{\text{(i)}} \underbrace{-\exp\left[-\frac{\hat{x}^2}{\alpha^2}\right]}_{\text{(ii)}}\bigg),
           \end{equation}
 
 		  This is the sum of two bits:
 		  \begin{enumerate}[label=(\roman*)]
 		  \item A logistic `unhappy quadratic', shifted down by 1. This was a problem because $\fd{\xh}{\th}=-1<0$ at $\xh=0$. (See below left.)
-		  \item The exponential term, which you might recognise as a Gaussian with standard deviation $\sqrt{\alpha}$. The standard deviation is proportional to what we might call the `width' of the Gaussian. (see below right.) Notice how, since $\alpha \ll 1$, it acts far away from the peak of the logistic. 
+		  \item The exponential term, which you might recognise as a Gaussian with standard deviation $\alpha$. The standard deviation is proportional to what we might call the `width' of the Gaussian. (See below right.) Notice how, since $\alpha \ll q$, it acts far away from the peak of the logistic. 
 		  \end{enumerate}
 		  Adding the two graphs together, then, we get
           \begin{center}
@@ -195,13 +195,13 @@ saying $K$ had units was the inverse of density: it's on the denominator which i
           %\end{equation}
 		  %
           
-          But you can also see there is another nonzero equilibrium near to $\sqrt{\alpha}$. You might not be able to see this in your own sketch, but mathematically we can see it has to be there because the slope of the phase space plot,
+          But you can also see there is another nonzero equilibrium near to $\alpha$. You might not be able to see this in your own sketch, but mathematically we can see it has to be there because the slope of the phase space plot,
           \begin{equation}
-            \fd{}{\xh}\left[\fd{\xh}{\th}\right] = r\left(1-\frac{2\xh}{q}\right)+\frac{2\xh}{\alpha}\exp\left[-\frac{\xh^2}{\alpha}\right],
+            \fd{}{\xh}\left[\fd{\xh}{\th}\right] = r\left(1-\frac{2\xh}{q}\right)-\frac{2\xh}{\alpha^2}\exp\left[-\frac{\xh^2}{\alpha^2}\right],
           \end{equation}
           evaluated at $\xh=0$, equals $r>0$. So the slope at the origin is positive and since the function is continuous, we expect another equilibrium as the graph goes beneath the $\xh$-axis for increasing $\xh$.
 
-          Getting all three equilibria therefore requires that the top of the unhappy quadratic is positive. Since $\alpha\ll1$, the effect of the exponential is gone by the peak of the quadratic, so we can just say
+          Getting all three equilibria therefore requires that the top of the unhappy quadratic is positive. Since $\alpha\ll q$, the effect of the exponential is gone by the peak of the quadratic, so we can just say
           \begin{equation}
             0 = r\left(1-\frac{2\xh}{q}\right) \implies \hat{x}=q/2.
           \end{equation}

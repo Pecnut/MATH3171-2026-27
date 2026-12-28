@@ -1376,26 +1376,36 @@ So the eigenvalues are $\lambda_1 = 1- \gamma_1$ and $\lambda_2 = -\beta$. This 
 	\m{J} = \frac{1}{1-\gamma_1\gamma_2}\begin{pmatrix}
 		\gamma_1 - 1 & \gamma_1(\gamma_1-1) \\
 		\beta\gamma_2(\gamma_2-1) & \beta(\gamma_2-1)
-	\end{pmatrix}.
+	\end{pmatrix},
 \end{equation}
-We could work out the eigenvalues, but the algebra is messy, so this is a good opportunity to use our determinant and trace rules for $2\times2$ systems from \cref{sec:gen-stability-criteria}. These two values are relatively easily calculated as
+and the characteristic equation is therefore (after some algebra)
 \begin{equation}
-	\det\m{J} = \frac{\beta(\gamma_1-1)(\gamma_2-1)}{1-\gamma_1\gamma_2}, \quad \tr\m{J} = \frac{(\gamma_1-1)+\beta(\gamma_2-1)}{1-\gamma_1\gamma_2}.
+	\lambda^2(1-\gamma_1\gamma_2)+\lambda(1-\gamma_1+\beta[1-\gamma_2])+\beta(1-\gamma_1)(1-\gamma_2) = 0.
 \end{equation}
-Let's look at their signs in the only two cases where this equilibrium exists:
+This is a quadratic of the form
+\begin{equation}
+	a\lambda^2 + b\lambda + c = 0,
+\end{equation}
+so let's look at the signs of $a,b,c$ in the only two cases where this equilibrium exists:
 
-\emph{Case 1:} $\gamma_1<1$, $\gamma_2<1$. \quad Then $\det \m{J} > 0$ and $\tr\m{J}<0$. The equilibrium is therefore stable. Some more algebra can tell us that it is in fact a stable \emph{node}, but it is tedious so we won't bother here.
+\emph{Case 1:} $\gamma_1<1$, $\gamma_2<1$. \quad Then $a>0$, $b>0$, $c>0$ and by the quadratic formula, 
+\begin{equation}
+	\lambda = \frac{-b\pm\sqrt{b^2-4ac}}{2a}.
+\end{equation}
+The radicand (the bit under the square root) is less than $b^2$, so $\Re(\lambda_1),\Re(\lambda_2)<0$. The equilibrium is therefore stable. Some more algebra can tell us that it is in fact a stable \emph{node}, but it is tedious so we won't bother here.
 
-\emph{Case 2:} $\gamma_1>1$, $\gamma_2>1$. \quad Then $\det \m{J} < 0$ and $\tr\m{J}<0$. The equilibrium is therefore a saddle point.
+\emph{Case 2:} $\gamma_1>1$, $\gamma_2>1$. \quad Then $a<0$, $b<0$, $c>0$, so this time the radicand is greater than $b^2$, telling us $\Re(\lambda_1)<0<\Re(\lambda_2)$. The equilibrium is therefore a saddle point.
 
+\begin{do-it-yourself}
+Because of the awkward algebra in deriving the characteristic equation, you might find it easier to use the determinant and trace rules for this $2\times2$ system. Try it and see!
+\end{do-it-yourself}
 \begin{info}
-	Remember that these determinant and trace rules are only applicable to $2\times2$ systems. For larger systems, you have to start working out the eigenvalues. But there are still tricks: once you have the characteristic equation,
+	 For systems larger than $2\times2$, we obviously don't have the quadratic equation or the determinant and trace rules. But there are still tricks: once you have the characteristic equation,
 	\begin{equation}
 		a_n \lambda^n + a_{n-1} \lambda^{n-1} + \cdots + a_0 = 0,
 	\end{equation} 
 	the signs of $\lambda$ can be found from the coefficients quite easily using the \href{https://en.wikipedia.org/wiki/Routh\%E2\%80\%93Hurwitz_stability_criterion}{Routh--Hurwitz criterion}\dots but doing so is beyond the scope of our course. 
 \end{info}
-
 
 We can mark the stability on the plots, as shown in \cref{fig:comp-lv-phase-options-traj}. We can work from the nullclines and equilibria to add in some sample trajectories. Witness the power of linear stability analysis! We have analysed this system in considerable detail without having to solve it.
 

@@ -52,7 +52,7 @@ In this final problems class of term, we will look at two old exam questions whi
     \end{enumerate}
 }{ % Solution
 \begin{enumerate}
-    \item %Q7.1
+    \item %(a)
     The homogeneous equation is
     \begin{equation*}
         \fd{u}{t} = -u\log\left(\frac{u+a}{K}\right).
@@ -65,14 +65,14 @@ In this final problems class of term, we will look at two old exam questions whi
     \end{center}
     or spotting that for $0<u\ll1$, $\fd{u}{t}>0$ because $\log(a/K)<0$ since $a<K$. So $u=0$ is unstable and since the stability of 1D systems alternates, $u=K-a$ must be stable.
     %
-    \item %Q7.2
+    \item %(b)
     Description of the model:
     \begin{itemize}
         \item diffusion with a growth term, which has a carrying capacity $u=K-a$,
         \item similar to FK (see graph above) in shape and having a carrying capacity, but FK is logistic, `$+u(1-u)$'.
     \end{itemize}
     %
-    \item %Q7.3
+    \item %(c)
     Argument of the form:
     \begin{itemize}
         \item Expect the stable equilibrium, $u=K-a$, to expand, so the wave will travel away from this.
@@ -83,7 +83,7 @@ In this final problems class of term, we will look at two old exam questions whi
         \end{equation*}
     \end{itemize}
     %
-    \item 
+    \item %(d)
     Substituting in $z=x-ct$, we have
     \begin{equation*}
         \pd{u}{t} = -c\fd{u}{z} \quad \text{and} \quad \pdd{u}{x} = \fdd{u}{z},
@@ -146,7 +146,7 @@ In this final problems class of term, we will look at two old exam questions whi
         c = 2\sqrt{\log\frac{K}{a}}.
     \end{equation*}
     %
-    \item %Q7.5
+    \item %(e)
     Expect $u(x,t)$ to develop like:
     
     \begin{center}
@@ -194,7 +194,7 @@ where $\alpha,\beta,\gamma,\nu$ are all positive constants, and $S(t),I(t),R(t)\
 }
 {
 \begin{enumerate}
-    \item %Q8.1
+    \item %(a)
     We have that
     \begin{align*}
         \fd{N}{t} &= \fd{S}{t} + \fd{I}{t} + \fd{R}{t}\\
@@ -212,15 +212,16 @@ where $\alpha,\beta,\gamma,\nu$ are all positive constants, and $S(t),I(t),R(t)\
     \end{equation*}
     anyway.
     %
-    \item %Q8.2
+    \item %(b)
     Interpretation:
     \begin{itemize}
         \item $\alpha$: rate at which immunity wears off; any unit that fits the dimension of $\text{time}^{-1}$,
         \item $\beta$: infection rate; $\text{people}^{-1}\text{time}^{-1}$, 
-        \item $\gamma$: recovery rate (possibly death rate, but dubious since it is possible to leave the group $R$); $\text{time}^{-1}$.
+        \item $\gamma$: recovery rate (possibly death rate, but dubious since it is possible to leave the group $R$); $\text{time}^{-1}$,
+        \item $N$: the total population; units of people.
     \end{itemize}
     %
-    \item %Q8.3
+    \item %(c)
     Example arguments [students should provide three]:
     \begin{itemize}
         \item no because there is no incubation period (as in an SEIR model),
@@ -230,9 +231,9 @@ where $\alpha,\beta,\gamma,\nu$ are all positive constants, and $S(t),I(t),R(t)\
         \item yes because it captures the general shape of epidemic `waves'
     \end{itemize}
     %
-    \item %Q8.4
+    \item %(d)
     \begin{enumerate}[label=(\roman*)]
-        \item %Q8.4(i)
+        \item %(d)(i)
         Equilibria are where
         \begin{align}
             0 &= \alpha(N-S-I)-\beta IS - \nu S, \label{s-null} \\
@@ -260,7 +261,7 @@ where $\alpha,\beta,\gamma,\nu$ are all positive constants, and $S(t),I(t),R(t)\
             \left(\frac{\alpha N}{\alpha + \nu}, 0\right) \quad \text{and} \quad \left(\frac{\gamma}{\beta}, \frac{\alpha \beta N - (\alpha+\nu)\gamma}{\beta(\alpha+\gamma)} \right) \eqqcolon (S^*,I^*).
         \end{equation*}
         %
-        \item %Q8.4(ii)
+        \item %(d)(ii)
         The Jacobian is
         \begin{equation*}
             \m{J} = \begin{pmatrix}
@@ -279,11 +280,11 @@ where $\alpha,\beta,\gamma,\nu$ are all positive constants, and $S(t),I(t),R(t)\
         \begin{equation*}
             -\alpha-\nu < 0 \quad \text{and} \quad \frac{\beta\alpha N}{\alpha+\nu} - \gamma.
         \end{equation*}
-        So we can say the eigenvalue at $\displaystyle\left(\frac{\alpha N}{\alpha + \nu},0\right)$ is unstable if $\displaystyle\frac{\beta\alpha N}{\alpha+\nu} > \gamma$.
+        So we can say the equilibrium at $\displaystyle\left(\frac{\alpha N}{\alpha + \nu},0\right)$ is unstable if $\displaystyle\frac{\beta\alpha N}{\alpha+\nu} > \gamma$.
         
         For the endemic equilibrium, $(S^*,I^*)$, use the trace and determinant method.
         \begin{align*}
-            \tr\m{J} &= \alpha - \beta I^* - \nu + \beta S^* - \gamma \\
+            \tr\m{J} &= -\alpha - \beta I^* - \nu + \beta S^* - \gamma \\
             &= - \alpha - \beta I^* - \nu < 0.
         \end{align*}
         And the determinant, noting that the bottom-right entry of the Jacobian is 0, is
@@ -306,7 +307,7 @@ where $\alpha,\beta,\gamma,\nu$ are all positive constants, and $S(t),I(t),R(t)\
         \end{equation}
         %
         %
-        \item %Q8.4(iii)
+        \item %(d)(iii)
         From \cref{r-star}, we define
         \begin{equation*}
             R_0 = \frac{\beta N}{\gamma}, 
@@ -317,7 +318,7 @@ where $\alpha,\beta,\gamma,\nu$ are all positive constants, and $S(t),I(t),R(t)\
         \end{align*}
     \end{enumerate}
     %
-    % Q8.5
+    % (e)
     \item
     Phase portrait:
     \begin{center}

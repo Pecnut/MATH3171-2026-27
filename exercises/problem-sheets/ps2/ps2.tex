@@ -1,9 +1,9 @@
 \documentclass[a4paper,12pt]{article}
 \input{../common/preamble.tex}
 \usepackage{booktabs}
-\setbool{show_question}{false}
-\setbool{show_solution}{true}
-\setbool{show_commentary}{true}
+\setbool{show_question}{true}
+\setbool{show_solution}{false}
+\setbool{show_commentary}{false}
 \begin{document}
 %
 \heading{Michaelmas}{Problem sheet 2\solutioninheading}
@@ -48,7 +48,7 @@ where $a,b,c,d,\eta_1,\eta_2 > 0$.
 		Pretty much everyone got this!
 		}		
 		%
-		\item The predator here can live without the prey, and in fact exhibits logistic growth up the carrying capacity. This suggests the predator has a more varied diet (these are sometimes called `generalist' or `intraguild' predators).
+		\item The predator here can live without the prey, and in fact exhibits logistic growth up to the carrying capacity. This suggests the predator has a more varied diet (these are sometimes called `generalist' or `intraguild' predators).
 		%
 		\commentary{
 		Pretty much all of you got the answer here, although some people forgot to answer the question about diet explicitly---remember to answer the question in full! 
@@ -258,28 +258,33 @@ Setting $x=\hat{x}X$, $y=\hat{y}Y$, $t=\hat{t}T$, the system becomes
     	\end{center}		
 	
 		\item[Equilibrium 3, $\big(\frac{1-\gamma_1}{1+\gamma_1\gamma_2}, \frac{1+\gamma_2}{1+\gamma_1\gamma_2}\big)$:]
-		Time to face the music. The question tells us that the eigenvalue equation is
+		Time to face the music. The question tells us that the characteristic equation is
 	\begin{equation}
-    c_2\lambda^2 + c_1\lambda + c_0 = 0,
+    A\lambda^2 + B\lambda + C = 0,
     \end{equation}
     where 
     \begin{align}
-    &c_2 = 1+\gamma_1\gamma_2,\\
-    &c_1 = 1-\gamma_1+\beta[1+\gamma_2],\\
-    &c_0 = \beta(1-\gamma_1)(1+\gamma_2),
+    &A = 1+\gamma_1\gamma_2,\\
+    &B = 1-\gamma_1+\beta[1+\gamma_2],\\
+    &C = \beta(1-\gamma_1)(1+\gamma_2),
     \end{align}
     First, notice that when $\gamma_1=1$, this equilibrium is equal to $(0,1)$, which we already know is degenerate in this case.
     
     We can also notice that if $\gamma_1>1$, then this equilibrium is not permissible, but we can still do a linear stability analysis on it.
     
-	Let's look at the signs of $c_{2,1,0}$ for the two unsolved cases of $\gamma_1$, remembering that the question tells us that $\gamma_1>0$:
+	Let's look at the signs of $A,B,C$ for the two unsolved cases of $\gamma_1$, remembering that the question tells us that $\gamma_1>0$:
 		\begin{itemize}
 			\item $(0<)\;\gamma_1<1$:
-			\[c_2>0, \quad c_1>0, \quad c_0>0.\]
-			By Descartes' rule of signs, $\Re(\lambda_1),\Re(\lambda_2)<0$, so this equilibrium is stable.
+			\[A>0, \quad B>0, \quad C>0.\]
+			The quadratic equation tells us
+			\begin{equation}
+				\lambda = \frac{-B \pm \sqrt{B^2 - 4AC}}{2A}.
+			\end{equation}
+			
+			The radicand has magnitude less than $B^2$ so $\Re(\lambda_1),\Re(\lambda_2)<0$. This equilibrium is therefore stable.
 			\item $\gamma_1>1$:
-			\[c_2>0, \quad c_1 \dots ?, \quad c_0<0.\]
-			We don't need to know the sign of $c_1$ to see that there can only be one change of sign, so $\Re(\lambda_1)<0<\Re(\lambda_2)$ and so this is a saddle point, and hence unstable.
+			\[A>0, \quad B \dots ?, \quad C<0.\]
+			We don't need to know the sign of $c_1$ to see that the radicand has magnitude more than $B^2$, so the two eigenvalues have different sign,  $\Re(\lambda_1)<0<\Re(\lambda_2)$. This is therefore a saddle point, and hence unstable.
 		\end{itemize} 	
 	In conclusion:
 		
@@ -299,7 +304,7 @@ Setting $x=\hat{x}X$, $y=\hat{y}Y$, $t=\hat{t}T$, the system becomes
     \vspace{5mm}
     %
     \commentary{
-		Almost all the errors were on the coexistence equilibria. The main error was not recognising that $(0,1)$ and the coexistence equilibrium become the same equilibrium at $\gamma_1=1$. This is to be expected where there is some bifurcation -- a switch in stability -- and it should go through degeneracy. The second error relating to this was that a number of people seemed to assume the stability of those equilibria at $\gamma=1$ followed from either the $\gamma<1$ or $\gamma>1$ stability. Without some extra analysis you cannot judge the stability of the degenerate equilibrium. One way to do it (and you weren't asked to do this) is to draw the phase diagram: it would have showed you it is in fact stable as the solutions tend towards it.
+		Almost all the errors were on the coexistence equilibrium. The main error was not recognising that $(0,1)$ and the coexistence equilibrium become the same equilibrium at $\gamma_1=1$. This is to be expected where there is some bifurcation -- a switch in stability -- and it should go through degeneracy. The second error relating to this was that a number of people seemed to assume the stability of those equilibria at $\gamma_1=1$ followed from either the $\gamma_1<1$ or $\gamma_1>1$ stability. Without some extra analysis you cannot judge the stability of the degenerate equilibrium. One way to do it (and you weren't asked to do this) is to draw the phase diagram: it would have shown you it is in fact stable as the solutions tend towards it.
 		
 		One quick algebra tip: if your $2\times2$ matrix has a zero on the off-diagonal, the eigenvalues are just the terms on the diagonal.
 	}
@@ -335,12 +340,12 @@ Setting $x=\hat{x}X$, $y=\hat{y}Y$, $t=\hat{t}T$, the system becomes
     Whether a model is good or not depends on \emph{what system it's trying to model}. No model is perfect and we should always recognise its strengths and flaws. Here, the target system isn't specified, so we can say some broad things about features this model has. A good approach is to address each equilibrium's stability and discuss its relative merits, critically discussing any parameter dependence for this stability. Then you should always round up and conclude.
     }
     
-   As you noted in question 1, this model is not a pure predator--prey one. The fact the the `predator' has logistic growth in the absence of prey indicates it has an alternate food source to $x$ as it will reach a non-zero equilibrium even if $x$ is zero. The interaction terms could instead reflect a competitive system where $y$ carries a fatal disease for $x$, so interactions make the alternative food source more accessible for $y$. So actually, $x$ is less well able to survive rather than being directly eaten!
+   As you noted in question 1, this model is not a pure predator--prey one. The fact the `predator' has logistic growth in the absence of prey indicates it has an alternate food source to $x$ as it will reach a non-zero equilibrium even if $x$ is zero. The interaction terms could instead reflect a competitive system where $y$ carries a fatal disease for $x$, so interactions make the alternative food source more accessible for $y$. So actually, $x$ is less well able to survive rather than being directly eaten!
     
     \begin{itemize}
     	\item Unstable $(1,0)$ equilibrium: this says the weaker species cannot win out or outcompete. I think you are relatively safe to say this is a good thing. I am sure one could find examples in nature where the weaker competitor can win out, but it would be a very extreme system. 
 		\item No stable $(0,0)$ equilibrium: Many students either class this as invalid or valid. In reality I think it's ambiguous. Instability implies a small seeding population(s) will automatically grow to a finite (noticeable) value. In this model this behaviour is dictated by the logistic growth which we know on its own always forces a population to a finite level (the carrying capacity). For a highly infectious disease like Covid-19 this is probably a good property. But there will be some physical situations where some critical mass is required for a population to not die out quickly. Like we saw in the Allee model in 1D, this is known to be true of plankton populations; they survive far better in large populations due to their mutual cooperation and fail if it is lacking.
-	\item The $(0,1)$ and coexistence equilibrium switch stability when $\gamma_1$ goes from $<1$ to $>1$: This is the best aspect of in the model. We see that $\gamma_1$ represents the relative balance between growth of the weaker species $x$ (from the logistic model) and a negative interaction. When $\gamma_1>1$ the stronger competitor/predator is too dominant and wins out (again this is not a problem, logistic growth says it has a separate food source); $\gamma_1<$ implies a balance. 
+	\item The $(0,1)$ and coexistence equilibrium switch stability when $\gamma_1$ goes from $<1$ to $>1$: This is the best aspect of the model. We see that $\gamma_1$ represents the relative balance between growth of the weaker species $x$ (from the logistic model) and a negative interaction. When $\gamma_1>1$ the stronger competitor/predator is too dominant and wins out (again this is not a problem, logistic growth says it has a separate food source); $\gamma_1<1$ implies a balance. 
 	\item One stable equilibrium: this is again a little ambiguous; we saw the notion of multistability in the outbreak/spruce budworm model in class. This implies the end state depends on where you start, i.e.\ for a disease if the initial seeding is not too big it may settle at a low level, but if it gets too big the disease can break out to a larger value. This is seen as a good model property in most of epidemiology, but our model here cannot have that. In the model at hand the end state is independent of the initial conditions. It's not a terrible property in and of itself, but it means the model is limited as to what physical situations it can describe.
     \end{itemize}
   

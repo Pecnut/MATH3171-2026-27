@@ -5,9 +5,9 @@
 \newcommand{\xmas}[1]{%
   \includegraphics[width=1.5em,valign=c]{images/#1}%
 }
-\setbool{show_question}{false}
-\setbool{show_solution}{true}
-\setbool{show_commentary}{true}
+\setbool{show_question}{true}
+\setbool{show_solution}{false}
+\setbool{show_commentary}{false}
 \begin{document}
 %
 \heading{Michaelmas}{Problem sheet 4\solutioninheading}
@@ -83,7 +83,7 @@
               \item{Not observing there are two possibilities. The question gives you a clear steer on this by highlighting the two: that means two diagrams. The local structure of the linear system (node or spiral) has to dictate how you draw the curves near the equilibrium. }
           \end{enumerate}}
           %
-        \item Since $(0,0)$ is a saddle point, there is only one with trajectory leaving it with $u>0$ and we can see that it corresponds to the horizontal nullcline, i.e.\ trajectories leave $(0,0)$ and go to $(1,0)$. Therefore, there is no direct trajectory from $(0,0)$ to $(\beta,1-\beta)$.
+        \item Since $(0,0)$ is a saddle point, there is only one trajectory leaving it with $u>0$ and we can see that it corresponds to the horizontal nullcline, i.e.\ trajectories leave $(0,0)$ and go to $(1,0)$. Therefore, there is no direct trajectory from $(0,0)$ to $(\beta,1-\beta)$.
           %
           \commentary{There were quite a lot of misunderstandings about trajectories. A common error was saying that because you had seen the trajectories spiral in that a path exists. But, there are a couple of issues. First a travelling wave, the way we define it in class, has to go from an equilibrium to an equilibrium. If you are at $(0,0)$ the only way out is along the saddle arc, which is along $v=0$. Since this is a nullcline, $\fd{v}{t}=0$ always, and so the trajectory will end at $(1,0)$. It is fine to observe that in the sector between $(0,0)$ and $(\beta,1-\beta)$ the trajectories have to head downwards, so you can't go towards $(\beta,1-\beta)$ anyway. But then you have to explain why the trajectories can't leave the $u$-axis after the line $u=\beta$.}
       \end{enumerate}
@@ -194,7 +194,7 @@
           %
           \commentary{Quite a few people missed the key point here. A travelling wave is really just a solution in the form $u(x-ct)$, with the linear coupling of the two independent variables. Its name comes from the wave equation,
     \begin{equation}
-    	\pdd{u}{t} = c \pdd{u}{x},
+    	\pdd{u}{t} = c^2 \pdd{u}{x},
     \end{equation}
     where any $f(x-ct)$ solves the system, whatever the shape of $f$. So there are no issues with the oscillatory/spiral shape in principle (mathematically). But on \emph{physical} grounds, spirals imply a negative population of $v$ as the spiral is around $(1,0,0)$ (so you should say that $v$ is the problem). This was the same argument we used in class for the FK equation.}
       \end{enumerate}
@@ -222,7 +222,7 @@
       \end{enumerate}
       We haven't given names to types of stability in three dimensions; suffice to say that if $\alpha \leq \alpha_c$, we expect $(u(z),v(z))$ to vary monotonically with $z$, going from $(\beta, 1-\beta)$ to $(1,0)$ as $z$ increases. And if $\alpha > \alpha_c$, we expect the solution to oscillate as $z$ increases away from the equilibrium at $(\beta,1-\beta)$. The solutions look like \cref{fig:sols}.
 
-      As for the wavespeed, this equilibrium puts no constraints on it. Coupled with the rule that waves travel at their slowest possible value, $c^2$ turns out to be equal to the value you specified in question (\ref{c-constraint}).
+      As for the wavespeed, this equilibrium puts no constraints on it. Coupled with the rule that waves travel at their slowest possible speed, $c^2$ turns out to be equal to the value you specified in question (\ref{c-constraint}).
     }
     { % Solution
       \begin{enumerate}
