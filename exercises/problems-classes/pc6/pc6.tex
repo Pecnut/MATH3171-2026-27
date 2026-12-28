@@ -2,7 +2,7 @@
 \input{../common/preamble.tex}
 \begin{document} 
 %
-\heading{Epiphany}{Problems class 8}
+\heading{Epiphany}{Problems class 6}
 %\heading{Epiphany}{Problems class 8: solutions}
 \newcommand{\sol}[1]{}
 %\newcommand{\sol}[1]{\\ \hrule\hfill \\ \textcolor{blue}{\textbf{SOLUTION:}} #1 \\ \hrule\hfill}
@@ -13,7 +13,7 @@
     \begin{enumerate}
 \item{
 \textbf{Turing analysis of predator--prey systems} \quad 
-Consider the following reaction diffusion system modelling a predator $v$ and a prey $u$:
+Consider the following reaction--diffusion system modelling a predator $v$ and a prey $u$:
 \begin{equation}
 \label{sys1}
 \begin{aligned}
@@ -34,7 +34,7 @@ An inhomogeneous perturbation is one for which $k\geq 1$. Since these will be pe
 
 So the only equilibrium which it would make sense to do a Turing analysis around is the nonzero one given by $(u_0,v_0) = (u_0,au_0(1-u_0)/b)$ where $u_0$ satisfies $g(u_0)=b/a$.
 
-NB (not examinable, just for your interest): This isn't just a biological impasse -- we can mathematically formalize this notion as the set of functions with $u \geq 0$ and $v \geq$ forms an `invariant region' of the dynamics, so we do not need to consider perturbations which violate this invariance. }
+NB (not examinable, just for your interest): This isn't just a biological impasse -- we can mathematically formalise this notion as the set of functions with $u \geq 0$ and $v \geq$ forms an `invariant region' of the dynamics, so we do not need to consider perturbations which violate this invariance. }
 }
 \item{Consider now only the equilibrium which can admit a Turing instability. Compute the Jacobian matrix (you do not need to substitute in values for $(u_0, v_0)$). Using the assumptions on the function $g$, and the properties of the equilibrium you have found,  determine whether this Jacobian can be of the right sign structure as required for a Turing instability.}
 \sol{The Jacobian is given by,
@@ -64,7 +64,7 @@ We model this using a two-dimensional reaction-diffusion equation,
 \begin{equation}
     \pd{u}{t} = D\nabla^2 u + u(1-u),
 \end{equation}
-where $D$ is a scaled diffusion coefficient. We have non-dimensionalized the bacterial density $u$ and timescale $t$ such that the carrying capacity of the culture medium (the bacteria's food source) is $1$, and that the growth rate is also $1$. Our domain is the two-dimensional disc $(r,\theta)$ with $r\in [0, L_r]$ the radial coordinate, and $\theta\in [0, 2\pi)$ the angular coordinate. In this polar coordinate system the Laplacian takes the form
+where $D$ is a scaled diffusion coefficient. We have nondimensionalised the bacterial density $u$ and timescale $t$ such that the carrying capacity of the culture medium (the bacteria's food source) is $1$, and that the growth rate is also $1$. Our domain is the two-dimensional disc $(r,\theta)$ with $r\in [0, L_r]$ the radial coordinate, and $\theta\in [0, 2\pi)$ the angular coordinate. In this polar coordinate system the Laplacian takes the form
 \begin{equation}
 \nabla^2u  = \frac{1}{r}\pd{}{r}\left(r \pd{u}{r}\right) + \frac{1}{r^2}\pdd{u}{\theta}.
 \end{equation}
@@ -72,7 +72,7 @@ We have the boundary conditions
 \begin{equation}
     {u}(t,L_r,\theta) = 0,\qquad {u}(t,r,0) ={u}(t,r,2\pi),\qquad  \pd{u}{\theta}(t,r,0) = \pd{u}{\theta}(t,r,2\pi).
 \end{equation}
-The first of these represents bacterial death at the walls, and the second two are periodic conditions conditions in $\theta$.
+The first of these represents bacterial death at the walls, and the second two are periodic conditions in $\theta$.
 \begin{enumerate}
     \item What are the permissible homogeneous equilibria of this model? Remember -- these must satisfy the boundary conditions!
     \sol{As we have $u(r=L_r)=0$, the only permissible homogeneous equilibrium is $u_0=0$.}

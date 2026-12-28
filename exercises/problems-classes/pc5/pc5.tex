@@ -9,7 +9,7 @@
 \section*{Turing analysis of the Gierer--Meinhardt model}
     We now explore a classical model first proposed by Alfred Gierer and Hans Meinhardt to describe the branching periodic structure of the tentacles on the `head' of \emph{Hydra}, which is a genus of small freshwater organisms.  \emph{Hydra} is a fascinating organism because if you cut it in half, the `foot' will grow a new `head,' and vice-versa, so that it has the ability to regenerate completely new selves. The number and arrangement of the tentacles on the new head will be similar to the original one, but there can be some variation. See Figure \ref{hydra} for an image.\footnote{Additional fun facts: \emph{Hydra} is a fascinating organism as it does not really experience aging or natural death. They tend to be between 1mm up to 20mm in length, and have 50,000-100,000 or so cells. In comparison, humans have (very approximately) 37,200,000,000,000 cells.}
     
-    We can hypothesize that the periodic arrangement of these tentacles comes from the reaction and diffusion of two signalling molecules, whose concentrations are given by $a$ and $h$ respectively. In one spatial dimension, the Gierer--Meinhardt model takes the form,
+    We can hypothesise that the periodic arrangement of these tentacles comes from the reaction and diffusion of two signalling molecules, whose concentrations are given by $a$ and $h$ respectively. In one spatial dimension, the Gierer--Meinhardt model takes the form,
     \begin{equation}\label{a_eq}
     \pd{a}{\tau} = \beta+\rho \frac{a^2}{h} - \mu_a a + D_a \pdd{a}{x}, 
     \end{equation}
@@ -20,7 +20,7 @@
     \begin{equation}
         \pd{a}{x}(0,\tau) = \pd{a}{x}(L,\tau) = \pd{h}{x}(0,\tau) = \pd{h}{x}(L,\tau) = 0.
     \end{equation}
-    Here the terms involving $\rho$ represents production of both morphogens as a function of $a$, and the linear terms $-\mu_a$ and $-\mu_h$ represent degradation rates of these molecules, with $\tau$ a dimensional time, $D_a, D_h$ diffusion coefficients respectively, and $\beta$ a basal production of the chemical $a$ (basal meaning it does not depend on the concentration $a$). All parameters are strictly greater than zero.
+    Here the terms involving $\rho$ represent production of both morphogens as a function of $a$, and the linear terms $-\mu_a$ and $-\mu_h$ represent degradation rates of these molecules, with $\tau$ a dimensional time, $D_a, D_h$ diffusion coefficients respectively, and $\beta$ a basal production of the chemical $a$ (basal meaning it does not depend on the concentration $a$). All parameters are strictly greater than zero.
     
     \begin{figure}
         \centering
@@ -30,7 +30,7 @@
     \end{figure}
     
     \begin{enumerate}
-        \item Rescale $a = Au$, $h = Hv$, and $\tau = Tt$ to reduce the model to the non-dimensional form,
+        \item Rescale $a = Au$, $h = Hv$, and $\tau = Tt$ to reduce the model to the nondimensional form,
         \begin{equation}\label{u_eq}
         \pd{u}{t} = b+ \frac{u^2}{v} - c u +  \pdd{u}{x} = F(u,v)+  \pdd{u}{x}, 
         \end{equation}
@@ -103,7 +103,7 @@ Hence $u$ is an activator, and $v$ is an inhibitor, so we require $D>1$.}
 $$
 G_v + DF_u>0,\quad (G_v+ D F_u)^2 - 4 D (F_uG_v  -G_uF_v) >0.
 $$
-Write these conditions out in terms of $c$ and $D$. Using the first. determine a range that the parameter $D$ must take in order to allow for diffusion-driven instabilities, and note how this compares with the range you found in part 4 above.  Write the second condition in terms of a polynomial in $D$, and argue that for $D\gg 1$, it must be satisfied (you need not compute the exact value beyond which it is satisfied).
+Write these conditions out in terms of $c$ and $D$. Using the first, determine a range that the parameter $D$ must take in order to allow for diffusion-driven instabilities, and note how this compares with the range you found in part 4 above.  Write the second condition in terms of a polynomial in $D$, and argue that for $D\gg 1$, it must be satisfied (you need not compute the exact value beyond which it is satisfied).
     \sol{The first of these can be written as,
     $$
     -1+\frac{2D}{c}-cD>0 \implies D > \frac{c}{(2-c^2)}.
@@ -120,7 +120,7 @@ Write these conditions out in terms of $c$ and $D$. Using the first. determine a
     $$
     There are a few ways to see what happens as $D$ increases. An easy way is to note that the coefficient of $D^2$ is zero if $c=\sqrt{2}$ (which it cannot be by assumption), and is otherwise always positive. Hence for $D \gg 1$, this quadratic term will dominate, and the inequality will always be satisfied.
     }
-    \item Summarize the necessary assumptions on the various parameters for the non-dimensional model \eqref{u_eq}--\eqref{v_eq} to admit diffusion-driven instability, briefly commenting on what they mean biologically.
+    \item Summarise the necessary assumptions on the various parameters for the nondimensional model \eqref{u_eq}--\eqref{v_eq} to admit diffusion-driven instability, briefly commenting on what they mean biologically.
     \sol{Firstly we assumed that $d=1$, indicating that the timescale of inhibitor degradation $\mu_h$ was comparable to activator diffusion $D_a$. Secondly we assumed that the feed or basal production rate $b$ was equal to the square of the degradation rate $c$, that is $b=c^2$. This led to the restriction that $1 < c < \sqrt{2}$ to satisfy a stable equilibrium ($c>1$) and the correct interpretation of $u$ as an activator ($c<\sqrt{2}$). In order to use the Turing conditions, we require $L \gg 1$, and finally we have shown that for $D \gg 1$ (and in particular $D > 1>c/(1-c^2)$), we can satisfy these conditions.
     }
  \end{enumerate}
