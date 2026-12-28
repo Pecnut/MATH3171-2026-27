@@ -1,9 +1,9 @@
 \documentclass[a4paper,12pt]{article}
 \input{../common/preamble.tex}
 \usepackage{booktabs}
-\setbool{show_question}{true}
-\setbool{show_solution}{false}
-\setbool{show_commentary}{false}
+\setbool{show_question}{false}
+\setbool{show_solution}{true}
+\setbool{show_commentary}{true}
 \begin{document}
 %
 \heading{Michaelmas}{Problem sheet 2\solutioninheading}
@@ -281,10 +281,10 @@ Setting $x=\hat{x}X$, $y=\hat{y}Y$, $t=\hat{t}T$, the system becomes
 				\lambda = \frac{-B \pm \sqrt{B^2 - 4AC}}{2A}.
 			\end{equation}
 			
-			The radicand has magnitude less than $B^2$ so $\Re(\lambda_1),\Re(\lambda_2)<0$. This equilibrium is therefore stable.
+			The radicand is less than $B^2$ so $\Re(\lambda_1),\Re(\lambda_2)<0$. This equilibrium is therefore stable.
 			\item $\gamma_1>1$:
 			\[A>0, \quad B \dots ?, \quad C<0.\]
-			We don't need to know the sign of $c_1$ to see that the radicand has magnitude more than $B^2$, so the two eigenvalues have different sign,  $\Re(\lambda_1)<0<\Re(\lambda_2)$. This is therefore a saddle point, and hence unstable.
+			We don't need to know the sign of $B$ to see that the radicand has magnitude more than $B^2$, so the two eigenvalues have opposite signs,  $\Re(\lambda_1)<0<\Re(\lambda_2)$. This is therefore a saddle point, and hence unstable.
 		\end{itemize} 	
 	In conclusion:
 		

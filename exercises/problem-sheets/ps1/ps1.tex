@@ -2,9 +2,9 @@
 \input{../common/preamble.tex}
 \newcommand{\xh}{\hat{x}}
 \renewcommand{\th}{\hat{t}}
-\setbool{show_question}{true}
-\setbool{show_solution}{false}
-\setbool{show_commentary}{false}
+\setbool{show_question}{false}
+\setbool{show_solution}{true}
+\setbool{show_commentary}{true}
 
 \begin{document}
 %
@@ -161,13 +161,13 @@ saying $K$ had units of inverse density: it's on the denominator which is why no
           %
         \item The equation we're trying to sketch is
           \begin{equation}
-            \fd{\hat{x}}{\hat{t}} = \underbrace{r\hat{x}\left(1-\frac{\hat{x}}{q}\right) - \bigg(1}_{\text{(i)}} \underbrace{-\exp\left[-\frac{\hat{x}^2}{\alpha^2}\right]}_{\text{(ii)}}\bigg),
+            \fd{\hat{x}}{\hat{t}} = \underbrace{r\hat{x}\left(1-\frac{\hat{x}}{q}\right) - \bigg(1}_{\text{(i)}} \underbrace{-\exp\left[-\frac{\hat{x}^2}{\alpha^2}\right]}_{\text{(ii)}}\bigg).
           \end{equation}
 
 		  This is the sum of two bits:
 		  \begin{enumerate}[label=(\roman*)]
 		  \item A logistic `unhappy quadratic', shifted down by 1. This was a problem because $\fd{\xh}{\th}=-1<0$ at $\xh=0$. (See below left.)
-		  \item The exponential term, which you might recognise as a Gaussian with standard deviation $\alpha$. The standard deviation is proportional to what we might call the `width' of the Gaussian. (See below right.) Notice how, since $\alpha \ll q$, it acts far away from the peak of the logistic. 
+		  \item The exponential term, which you might recognise as a Gaussian with standard deviation $\alpha/\sqrt{2}$. The standard deviation is proportional to what we might call the `width' of the Gaussian. (See below right.) Notice how, since $\alpha \ll q$, it acts far away from the peak of the logistic. 
 		  \end{enumerate}
 		  Adding the two graphs together, then, we get
           \begin{center}
