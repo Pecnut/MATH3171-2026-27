@@ -47,7 +47,7 @@ Suppose $\v{u}_0$ is a spatially homogeneous equilibrium. Since it is constant i
 \end{equation}
 For fixed-value boundary conditions, the equilibrium must of course also be compatible with the imposed boundary values.
 
-We now ask the usual stability question: if the system is disturbed slightly from $\v{U}_0$, does the disturbance decay or grow? Write
+We now ask the usual stability question: if the system is disturbed slightly from $\v{u}_0$, does the disturbance decay or grow? Write
 \begin{equation}
 \v{u}(\v{x},t)=\v{u}_0+\varepsilon\v{u}_1(\v{x},t),
 \qquad 0<\varepsilon\ll1.
@@ -105,7 +105,7 @@ This is the key step to remember. Orthogonality gives us a particularly convenie
 
 Now return to the linearised biological system \cref{merged:linearRD}. When all components satisfy the same type of homogeneous spatial boundary condition, we expand every component in the same spatial eigenfunctions:
 \begin{equation}\label{merged:vectorexpansionrecap}
-\v{\eta}(\v{x},t)=\sum_n\v{a}_n(t)w_n(\v{x}),
+\v{u}_1(\v{x},t)=\sum_n\v{a}_n(t)w_n(\v{x}),
 \qquad
 \v{a}_n(t)=
 \begin{pmatrix}a_{1n}(t)\\ \vdots\\ a_{mn}(t)\end{pmatrix}.
@@ -161,7 +161,7 @@ u(0,t)=u(L,t)=u_0,\qquad v(0,t)=v(L,t)=v_0.
 Writing $u=u_0+\varepsilon u_1$ and $v=v_0+\varepsilon v_1$, the perturbations therefore satisfy \emph{zero} boundary values. The boundary values of the equilibrium are not the boundary values of the perturbation. This is the same subtraction of boundary data used in Mathematical Methods \S3.2.2 and \S4.2; here the subtracted function is the constant equilibrium.
 
 \section{Linearisation and the mode matrix}
-This is now the concrete two-species version of the general calculation above, with $\v{U}=(u,v)^{\mathsf T}$ and $\m{D}=\diag(1,\kappa)$. Keeping terms of order $\varepsilon$ gives
+This is now the concrete two-species version of the general calculation above, with $\v{u}=(u,v)^{\mathsf T}$ and $\m{D}=\diag(1,\kappa)$. Keeping terms of order $\varepsilon$ gives
 \begin{align}
 \pd{u_1}{t}&=\pdd{u_1}{x}+(1-2u_0-\gamma_1v_0)u_1-\gamma_1u_0v_1,\\
 \pd{v_1}{t}&=\kappa\pdd{v_1}{x}-\beta\gamma_2v_0u_1+
@@ -459,7 +459,7 @@ On the cuboidal domain, use a Neumann eigenfunction $w_{\v{k}}(\v{x})$, a produc
 \label{turinglin}
 \lambda_\v{k}\mvec{u_1}{v_1} =\underbrace{\mat{-\ks+   F_u}{ F_v}{ G_u}{-D\ks + G_v}}_{\m{M}}\mvec{u_1}{v_1}
 \end{equation}
-or $\lambda_\v{k} \v{u}_1 = \m{M}\v{u}_1 = (-\ks\m{D} + \m{J})\v{u}_1$.  For notational brevity in what follows we write $\rho_k = |\v{k}|^2 = \v{k}\cdot\v{k} = k_1^2 + k_2^2 + \dots k_n^2$. We call $\ks$ the \emph{spatial eigenvalue} (the squared wavenumber on a rectangular domain). The numerical value of $\ks$ determines an average frequency of oscillations of perturbations. Functions with small $\ks$ have long wavelength oscillations, whereas those with very large $\ks$ will have very fast, short wavelength oscillations.
+or $\lambda_\v{k} \v{u}_1 = \m{M}\v{u}_1 = (-\ks\m{D} + \m{J})\v{u}_1$.  For notational brevity in what follows we write $\rho_k = |\v{k}|^2 = \v{k}\cdot\v{k} = k_1^2 + k_2^2 + \dots + k_d^2$. We call $\ks$ the \emph{spatial eigenvalue} (the squared wavenumber on a rectangular domain). The numerical value of $\ks$ determines an average frequency of oscillations of perturbations. Functions with small $\ks$ have long wavelength oscillations, whereas those with very large $\ks$ will have very fast, short wavelength oscillations.
 
  Solving the eigenequation $\det(\m{M}-\lambda_\v{k} \m{I}) = 0$ we have a quadratic equation for $\lambda_\v{k}$ given by:
  \begin{equation}
@@ -498,7 +498,7 @@ These are precisely the stability conditions for
 For fixed boundary values compatible with the equilibrium, the perturbations instead have zero Dirichlet values. Products of sines are required, all $n_i$ are positive, and the constant mode is absent. Our definition of a Turing instability nevertheless compares the spatial system with the well-mixed reaction kinetics; boundary-induced instabilities should be distinguished from that mechanism.
 
 \subsection{Growing inhomogeneous modes}
-Next we seek for inhomogeneous unstable modes $\v{k} = \left(n_1\pi/L_1,n_2\pi/L_2,\dots n_n\pi/L_n\right)$ which are unstable, so they don't vanish and instead grow (at least one $\lambda_\v{k}$ has positive real part). Since $(F_u+G_v)<0$ the trace  $(F_u +G_v)-\rho_k(D+1)$  is less than zero. Thus we can only have positive $\lambda_\v{k}$ if $\det(\m{M})<0$ so that one of the roots must be positive, that is to say 
+Next we seek inhomogeneous unstable modes $\v{k} = \left(n_1\pi/L_1,n_2\pi/L_2,\dots n_d\pi/L_d\right)$ which are unstable, so they don't vanish and instead grow (at least one $\lambda_\v{k}$ has positive real part). Since $(F_u+G_v)<0$ the trace  $(F_u +G_v)-\rho_k(D+1)$  is less than zero. Thus we can only have positive $\lambda_\v{k}$ if $\det(\m{M})<0$ so that one of the roots must be positive, that is to say 
 \begin{equation}\label{h_eq}
  h(\rho_k) = D\rho_k^2  -  \rho_k(G_v+ D F_u)+ (F_uG_v  -G_uF_v) < 0.
 \end{equation}
@@ -511,7 +511,7 @@ This condition is necessary but not sufficient to guarantee that $\det(\m{M})<0$
 
 With this approximation in mind, and since we know that $h$ has a single global minimum, we compute the wave number at this minimum as:
 $$
-h'(\rho_k^*) = 2D\rho_k^*  -  (G_v+ D F_u)=0 \implies \rho_k^ = \frac{G_v+ D F_u}{2D},
+h'(\rho_k^*) = 2D\rho_k^*  -  (G_v+ D F_u)=0 \implies \rho_k^* = \frac{G_v+ D F_u}{2D},
 $$
 and so we have that the minimum value of $h$ is:
 \begin{equation}
@@ -563,7 +563,7 @@ What does this requirement say about the permissible values of $D$? Let's fix $F
 \end{equation}
 and 
 \begin{equation}
-DF_u+G_v > 0 \implies D\vert F_u\vert +\vert G_v\vert >0 \implies D>\frac{\vert G_v\vert }{\vert F_u \vert} >1.
+DF_u+G_v > 0 \implies D\vert F_u\vert - \vert G_v\vert >0 \implies D>\frac{\vert G_v\vert }{\vert F_u \vert} >1.
 \end{equation} 
   A similar argument shows that if $G_v>0$, we must have $F_u<0$ and $D<1$. Note that these inequalities are strict, i.e.\ $D$ cannot equal $1$. This is why the Turing instability is often referred to as a diffusion-driven instability, as it requires that the diffusion rates of the two species are different. We can also see that the inhibitor in either case must always diffuse more quickly than the activator. This is referred to as short-range activation, long-range inhibition, or sometimes as LALI: local activation, lateral inhibition. 
  
@@ -643,7 +643,7 @@ F_u +G_v <0, \quad F_uG_v  -G_uF_v> 0,\\
 \end{align}
 then the homogeneous steady state is unstable, allowing inhomogeneous patterns to form, as long as the domain is sufficiently large. The inhomogeneities of the morphogen, $u_1(\v{x},t)$, which are solutions to the  linearised version of \cref{tsys}, will take the form (in 1-D):\footnote{The summation index is not important, but I have changed it to $n$ in this subsection from $k$ to be consistent with the 2-D results.}
 \begin{equation}
-u_1(x,t) =\sum_{k=0}^{\infty}A_{n}\e^{\lambda_n t}\cos\left(\frac{n\pi x}{L}\right),
+u_1(x,t) =\sum_{n=0}^{\infty}A_{n}\e^{\lambda_n t}\cos\left(\frac{n\pi x}{L}\right),
 \end{equation} 
 or (in 2-D):
 \begin{equation}
@@ -863,8 +863,8 @@ Of course Turing's idea was that his analysis captures the system's behaviour ju
 The fundamental components of a Turing analysis are 
 \begin{enumerate}
 \item{The loss of stability of a homogeneously mixed system of biochemicals/populations/cells leading to the formation of inhomogeneous patterns.}
-\item{From the point of view of the stability analysis, the crucial assumptions were the stability of  the zero mode (stability of the homogeneous equilibrium in the absence of diffusion) and the instability of some  inhomogeneous $\ks\neq 0$ modes which formed the pattern.}
-\item{The critical result of these assumptions was that a finite range of $\ks$ values (specific patterns). 
+\item{From the point of view of the stability analysis, the crucial assumptions were the stability of  the zero mode (stability of the homogeneous equilibrium in the absence of diffusion) and the instability of some inhomogeneous $\ks\neq 0$ modes which formed the pattern.}
+\item{The critical result of these assumptions was that only a finite range of $\ks$ values (specific patterns) is unstable. 
 This is a plausible explanation of why we often see spots and stripes, patterns which would be the consequence of only a subset of modes being promoted.  }
 \end{enumerate}
 A number of the aspects of the analysis are not fundamental and can be relaxed:
@@ -939,7 +939,7 @@ Consider the growth of a colony of \emph{Escherichia coli} (often called \emph{E
 \begin{figure}
     \centering
     \includegraphics[width=0.45\textwidth]{images2/Fig1aCells_Agar}\includegraphics[clip, trim = 1cm 0 1cm 0.5cm, width=0.47\textwidth]{images2/Petri}
-    \caption{A diagram of \emph{E. coli} in a petri dish. Typically they grow in a single large colony called a biofilm which is well-approximated as a two-dimensional structure. If food is scarce, these colonies can break apart as in the right panel.}
+    \caption{A diagram of \emph{E. coli} in a Petri dish. Typically they grow in a single large colony called a biofilm which is well-approximated as a two-dimensional structure. If food is scarce, these colonies can break apart as in the right panel.}
     \label{Petri}
 \end{figure}
 
@@ -1108,7 +1108,7 @@ This prediction requires fixed kinetic parameters, a thin annulus, and dominance
 
 \subsection{Comparison with regeneration rates}
 
-Experimental data shown in \cref{Acetabularia_Comparison_Plot}(a) indicate that  there is a finite range of Calcium concentrations (modelled by the parameter $b$ in our model) for which full hair growth (regeneration) can occur. We also see that, within this range the hair spacing decreases as the calcium concentration increases, quickly at first, then more gradually. Further still the amplitude of the pattern decreases as the concentration approaches both ends of this range.
+Experimental data shown in \cref{Acetabularia_Comparison_Plot}(a) indicate that  there is a finite range of calcium concentrations (modelled by the parameter $b$ in our model) for which full hair growth (regeneration) can occur. We also see that, within this range the hair spacing decreases as the calcium concentration increases, quickly at first, then more gradually. Further still the amplitude of the pattern decreases as the concentration approaches both ends of this range.
 
 In order for patterns to form we must enforce all the Turing conditions. We have already established for this system that, for fixed $D$, there is a range of values of $b$ which satisfy the Turing conditions. We can, with some effort, parametrise the boundaries given in  \cref{SchnakTuringSpace}, which correspond to values of $(a,b)$ precisely where some growth rate $\lambda_k=0$, and hence on one side we observe Turing instability, and on the other we observe stability of the spatially homogeneous state (or homogeneous instability, for the white region). We show an example of how this prediction compares for fixed $a$ and $D$ values in  \cref{Acetabularia_Comparison_Plot}.
 
@@ -1149,14 +1149,14 @@ Most domain shapes do not allow simple separation of variables. Their eigenvalue
 \chapter{Generalised pattern formation in reaction--transport systems}
 
 
-In the last chapter we discussed how in principle the Turing analysis in one spatial dimension captures more complex geometries in higher dimensions, subject to solving the Helmholtz equation for the spatial eigenvalues $\rho_k$. In this chapter we will generalise the analysis to systems of equations which have terms that correspond to spatial transport beyond purely Fickian diffusion. We will separate this into two sub-topics: cross-diffusion (including models of chemotaxis and other direction motion), and nonlocal spatial transport. The first will involve essentially the Laplacian and its eigenfunctions, but we will no longer consider the diffusion matrix $\m{D}$ to be diagonal. In the second we will discuss spatial operators more general than the Laplacian, particularly those of order higher than two.
+In the last chapter we discussed how in principle the Turing analysis in one spatial dimension captures more complex geometries in higher dimensions, subject to solving the Helmholtz equation for the spatial eigenvalues $\rho_k$. In this chapter we will generalise the analysis to systems of equations which have terms that correspond to spatial transport beyond purely Fickian diffusion. We will separate this into two sub-topics: cross-diffusion (including models of chemotaxis and other directed motion), and nonlocal spatial transport. The first will involve essentially the Laplacian and its eigenfunctions, but we will no longer consider the diffusion matrix $\m{D}$ to be diagonal. In the second we will discuss spatial operators more general than the Laplacian, particularly those of order higher than two.
 
 As in the previous chapter, the mathematical ideas here build on all of the linear instability analysis we have done. So while things will get more technical, I hope it is at least helpful to see the same ideas once again in a slightly different context. The process is always the same since the first chapter of this term: find equilibria, linearise the model, and then solve the linear model to understand how perturbations of the equilibria grow or decay, depending on the parameters. The rest are details, which are important, but just remember the big picture of the forest if you get lost in the trees.
 
 \section{Models of directed motion}
 Fickian diffusion is based around the idea of small random movements. For chemicals, this represents random molecular movement essentially due to collisions of individual molecules\footnote{At the macroscopic scale, we can think of `heat' as essentially the number of collisions per unit of time, and hence a diffusion constant will increase with the temperature of a medium.}. For larger things we have modelled, such as predators and prey, this kind of Fickian diffusion also models a kind of random walking movement. But, despite how you might describe fellow commuters on a busy street, most organisms do not move primarily via random movements in arbitrary directions. Instead, they move according to signals internal or external to themselves, directing them in particular directions. 
 
-The word \emph{taxis} describes the movement of an organism in response to a stimulus. One of the most important and well-studied examples is \emph{chemotaxis} where an organism follows a chemical trail by going in the direction of increasing gradients of this chemical. But many other kinds of directed motion exist, such as plants moving for optimal light absorption via \emph{phototaxis}, or bacteria moving along magnetic fields via \emph{magnetotaxis}. Other examples of directed motion include predators chasing prey (and the prey fleeing), birds flying annually to more suitable climates. 
+The word \emph{taxis} describes the movement of an organism in response to a stimulus. One of the most important and well-studied examples is \emph{chemotaxis} where an organism follows a chemical trail by going in the direction of increasing concentration of this chemical. But many other kinds of directed motion exist, such as plants moving for optimal light absorption via \emph{phototropism}, or bacteria moving along magnetic fields via \emph{magnetotaxis}. Other examples of directed motion include predators chasing prey (and the prey fleeing), birds flying annually to more suitable climates. 
 
 We will first explore a model of snake skin pattern formation where cell movement has been theorised to play a role (and where some experimental evidence indicates that chemotactic movement of cells forms the skin patterns). From this analysis we will show how the same kind of approach applies to general transport systems.
 
@@ -1178,7 +1178,7 @@ Murray talks at some length about the biology of alligator stripe patterns in ch
 \begin{enumerate} 
 \item{The pattern is fixed in the dermis, below the outer epidermis which is what we see. This is important as epidermal cells do not move much, whereas those in the dermis are much more motile.}
 \item{Pigment-producing cells in this region exhibit phenotypes leading to different coloured regions, and this pigment production is dependent on some chemical (the `morphogen') reaching a  critical concentration.}
-\item{The motion and concentrations of these cells proceeds by a chemotactic mechanism. }
+\item{The motion and concentrations of these cells proceed by a chemotactic mechanism. }
 \end{enumerate}
 Given these assumptions, we now write down and analyse a model of chemotaxis-driven pattern formation.
 
@@ -1293,7 +1293,7 @@ We give example simulations of \cref{scaledsnake} in \cref{Snake_Sims}, showing 
 \begin{figure}
     \centering
     \includegraphics[width=0.45\textwidth]{images2/SnakeL2a5.png}\includegraphics[width=0.45\textwidth]{images2/SnakeL6a5.png}
-    \caption{Simulations of \cref{scaledsnake} on the surface of a coiled cylindrical domain. In both cases we take $D_c=D_n=G=1$, and $a=5$ to satisfy the two necessary conditions for pattern formation. The domain on the right is three times larger than the domain on the left (not shown to scale).}
+    \caption{Simulations of \cref{scaledsnake} on the surface of a coiled cylindrical domain. In both cases we take $D_c=D_n=G=1$, and $\alpha=5$ to satisfy the two necessary conditions for pattern formation. The domain on the right is three times larger than the domain on the left (not shown to scale).}
     \label{Snake_Sims}
 \end{figure}
 
@@ -1314,11 +1314,11 @@ Briefly, we note that the above analysis generalises substantially to other kind
     \pd{v}{t} &= \vnabla \cdot \left (d_3(u,v)\vnabla u + d_4(u,v) \vnabla v \right ) + G(u,v),
     \end{aligned}
 \end{equation}
-where the $d_i$ and $F$, $G$ are given sufficiently smooth functions.\footnote{For systems like these, PDE-theory questions of existence and regularity of solutions become quite a bit harder, and blow-up phenomena are much more common. Here we will assume the functions are such that we can neglect these issues, but it is worth noting that one has to choose these nonlinear functions with some care.}  We note that \cref{scaledsnake} is a special case of this model with $d_1=D_u$, $d_3=0$, $d_4=D_v$ and $d_2 = -\alpha u$, and $u$ replaced by $n$, $v$ replaced by $c$.  
+where the $d_i$ and $F$, $G$ are given sufficiently smooth functions.\footnote{For systems like these, PDE-theory questions of existence and regularity of solutions become quite a bit harder, and blow-up phenomena are much more common. Here we will assume the functions are such that we can neglect these issues, but it is worth noting that one has to choose these nonlinear functions with some care.}  We note that \cref{scaledsnake} is a special case of this model with $d_1=D_n$, $d_3=0$, $d_4=D_c$ and $d_2 = -\alpha u$, and $u$ replaced by $n$, $v$ replaced by $c$.  
 
 
 
-As in the case of chemotaxis, if we impose Neumann conditions on $u$ and $v$, then this automatically gives no-flux conditions. This can be seen because the flux of $u$, for example, is $\v{J}_u =d_1(u,v)\vnabla u + d_2(u,v) \vnabla v$. The converse, that no-flux implies Neumann conditions, is not in general true. However, it turns out that for all permissible values of $u$ and $v$, we need the matrix,
+As in the case of chemotaxis, if we impose Neumann conditions on $u$ and $v$, then this automatically gives no-flux conditions. This can be seen because the flux of $u$, for example, is $\v{J}_u =-[d_1(u,v)\vnabla u + d_2(u,v) \vnabla v]$. The converse, that no-flux implies Neumann conditions, is not in general true. However, it turns out that for all permissible values of $u$ and $v$, we need the matrix,
 \begin{equation}
     \m{D} = \begin{pmatrix}
     d_1(u,v) & d_2(u,v) \\ d_3(u,v) & d_4(u,v)
@@ -1471,9 +1471,9 @@ We will study this equation assuming that it is posed on a finite spatial domain
 
 We can impose any boundary conditions that make biological sense, but as the equation is now higher-order in space, we must have two boundary conditions at each endpoint. We will discuss different choices of these boundary conditions in the next subsection.
 
-You have in fact seen an equation with higher-order spatial derivatives before, namely, the beam equation from Michaelmas. This equation had the form,
+You have in fact seen an equation with higher-order spatial derivatives before, namely, the beam equation from Michaelmas. This equation had the form
 \begin{equation}
-\pdn{4}{w}{s}+\frac{N}{EI}\pdd{w}{s}+\rho A\pdd{w}{t} = 0,
+EI\pdn{4}{w}{s}+N\pdd{w}{s}+\rho A\pdd{w}{t} = 0,
 \end{equation}
 (where $w$ was the unknown displacement and $s$ was the spatial variable). This is not quite the same form as \cref{biharmonic_PDE}, as the beam equation has a second order derivative in time, but you can in fact study it using the methods of this section by reducing it to a first-order system.
 
@@ -1920,7 +1920,7 @@ Measure the distance from onset with a small number $\varepsilon$.  A standard s
 \mu=\varepsilon^2\nu,\qquad \v{X}=\varepsilon\v{x},\qquad T=\varepsilon^2t.
 \]
 The original time $t$ describes the rapid oscillation, while $T$ and $\v{X}$ describe slow changes of its envelope.  If
-$J_0\v{q}=\i\omega_0\v{q}$, the leading disturbance has the form
+$\m{J}_0\v{q}=\i\omega_0\v{q}$, the leading disturbance has the form
 \begin{equation}\label{spiral:shortleading}
 \v{U}=
 \varepsilon\left[Z(\v{X},T)\v{q}\e^{\i\omega_0t}
