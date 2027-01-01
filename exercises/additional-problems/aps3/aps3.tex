@@ -11,7 +11,7 @@
 
     \question{Travelling waves (Exam section A type)}
     {
-      Consider the viscous Berger equation for a scalar density $u$:
+      Consider the viscous Burgers' equation for a scalar density $u$:
       \begin{equation}
         \label{viscberg}
         \pd{u}{t} + u\pd{u}{x} - \nu \pdd{u}{x}=0,
@@ -37,9 +37,9 @@
           \begin{equation}
             \frac{1}{2\nu}(v-v_1)(v-v_2), \quad \text{where } v_1 =c-\sqrt{c^2+2B},\quad v_2 = c +\sqrt{c^2 + 2B}
           \end{equation}
-          (assuming $c^2>2B$). Integrate \cref{foode} to show
+          (assuming $c^2+2B>0$). Integrate \cref{foode} to show
           \begin{equation}
-            v(x) = \frac{v_2 - v_1\e ^{K(z)}}{1-\e ^{K(z)}},\quad K(z) = (v_2-v_1)\left( \frac{z}{2v}+C\right).
+            v(z) = \frac{v_2 - v_1\e ^{K(z)}}{1-\e ^{K(z)}},\quad K(z) = (v_2-v_1)\left( \frac{z}{2\nu}+C\right),
           \end{equation}
           with $C$ a constant of integration.
 
@@ -80,7 +80,7 @@
             \end{align}
             Substituting this in and cross multiplying gives us
             \begin{equation}
-              \log\left(\frac{v-v_2}{v-v_1}\right) = (v_2-v_1)\left( \frac{z}{2v}+C\right) = K(z).
+              \log\left(\frac{v-v_2}{v-v_1}\right) = (v_2-v_1)\left( \frac{z}{2\nu}+C\right) = K(z).
             \end{equation}
             Rearranging gives the required form.
           }
@@ -150,7 +150,11 @@
             \begin{equation}
               \frac{(v')^2}{2} = -v^3 + \frac{c}{2}v^2 + Av + B
             \end{equation}
-            at $z=z^*$ leaves us with just $B=0$, and evaluating the derivative of this equation at $z^*$ tells us that $A=0$ (note that you don't actually have to do the differentiation to spot this). We are therefore left with
+            at $z=z^*$ leaves us with just $B=0$. To find $A$, we evaluate the once-integrated equation from part (b),
+            \begin{equation}
+              -cv + 3v^2 + v''= A,
+            \end{equation}
+            at $z=z^*$, which gives $A=0$ (this is where we need $v''(z^*)=0$). We are therefore left with
             \begin{equation}
               -\frac{cv^2}{2} +v^3 + \frac{(v')^2}{2}= 0.
             \end{equation}
@@ -159,18 +163,21 @@
               \label{kdint}
               \pm\int\frac{1}{v\sqrt{c-2v}}\,\d v = z+D.
             \end{equation}
-            Using the suggested substitution, we have
-            \begin{align}
-              \fd{v}{\theta} = -
-              v\sqrt{c-2v} = \frac{c^{3/2}}{2}\mathrm{sech}^2(\theta)\mathrm{tanh}(\theta).
-            \end{align}
-            Substituting this into the LHS \cref{kdint} gives
+            Using the suggested substitution $v = \frac{1}{2}c\,\mathrm{sech}^2(\theta)$, we have
+            \begin{equation}
+              \fd{v}{\theta} = -c\,\mathrm{sech}^2(\theta)\tanh(\theta) = -\frac{2}{\sqrt{c}}\,v\sqrt{c-2v},
+            \end{equation}
+            using the second suggested identity, $v\sqrt{c-2v} =\frac{1}{2}c^{3/2}\mathrm{sech}^2(\theta)\tanh(\theta)$. So
+            \begin{equation}
+              \int\frac{1}{v\sqrt{c-2v}}\,\d v = -\frac{2}{\sqrt{c}}\int\d\theta = -\frac{2}{\sqrt{c}}\theta.
+            \end{equation}
+            Substituting this into the LHS of \cref{kdint}, and absorbing the minus sign into the $\pm$, gives
             \begin{equation}
               \pm \frac{2}{\sqrt{c}}\theta = z +D,
             \end{equation}
             hence
             \begin{equation}
-              v(s) = \frac{c}{2}\mathrm{sech}^2\left[\pm \frac{\sqrt{c}}{2}(z + D)\right],
+              v(z) = \frac{c}{2}\mathrm{sech}^2\left[\pm \frac{\sqrt{c}}{2}(z + D)\right],
             \end{equation}
             and substituting in $z=x-ct$ gives the required result.
           }
@@ -189,7 +196,7 @@
         \pd{u}{t} &= D\pdd{u}{x} - \pd{}{x}\left(u\pd{v}{x}\right),\\
         \pd{v}{t} &= -k u.
       \end{align}
-      The bacteria $u(x,t)$ increase their population due to the presence of a (chemical) food source $v(x,t)$. The bacteria move via diffusion, the first term of the first equation, and chemotaxis, represented by the second term.  The parameters $D$ and $k$ are assumed constant.
+      The bacteria $u(x,t)$ consume a (chemical) food source $v(x,t)$, and are attracted up its concentration gradient. The bacteria do not reproduce in this model: they move via diffusion, the first term of the first equation, and chemotaxis, represented by the second term.  The parameters $D$ and $k$ are assumed constant.
 
       We seek travelling wave solutions with the variables $x,t$ related via $z=x-ct$, depending on the spatial gradient of $v$.
       \begin{enumerate}[label=(\alph*)]
@@ -249,9 +256,9 @@
             and substituting $z= x-ct$ gives the required result.
           }
 
-        \item{The denominator will become zero if $k>c^2$ so the solution cannot be valid in this case.  If $k=c^2$, the solution will be constant. If  $k<c^2$, the denominator will not vanish.  In the limit $x\to -\infty$ the exponential term vanishes and the function approaches $c^2/k$ asymptotically. In the opposite limit, the exponential term in the denominator will tend to infinity and the solution approaches zero asymptotically. It is bound between these two values. The exponential function means the transition between $c^2/k$ and $0$ will occur over a small range of $x$-values (in an exam a drawing would be acceptable).
+        \item{The denominator will become zero if $k>c^2$ so the solution cannot be valid in this case.  If $k=c^2$, the solution will be constant. If  $k<c^2$, the denominator will not vanish.  In the limit $x\to -\infty$ the exponential term vanishes and the function approaches $c^2/k$ asymptotically. In the opposite limit, the exponential term in the denominator will tend to infinity and the solution approaches zero asymptotically. It is bounded between these two values. The transition between $c^2/k$ and $0$ occurs over a range of $x$-values of width roughly $D/c$, the length scale in the exponential (in an exam a drawing would be acceptable).
           }
-        \item{Let's say there is some point $x$ where $u<\epsilon$ for some small $\epsilon$. We might think of this as the front for the moving population $u$. As $t$ increases, the position $x$ of this point increases, so eventually as $t$ goes to $\infty$ so does this front. As $v$ decreases (is eaten) at a rate proportional to $u$, it exponentially decreases where $u>0$ and stays (almost) fixed in the region where $u<\epsilon$. Thus we see the bacteria $u$ is steadily consuming the food $v$ and will eventually remove all the food.
+        \item{Let's say there is some point $x$ where $u<\epsilon$ for some small $\epsilon$. We might think of this as the front for the moving population $u$. As $t$ increases, the position $x$ of this point increases, so eventually as $t$ goes to $\infty$ so does this front. As $v$ decreases (is eaten) at a rate proportional to $u$, it decreases steadily where $u>0$ (linearly in time, at rate $k u\approx c^2$ behind the front) and stays (almost) fixed in the region where $u<\epsilon$. Thus we see the bacteria $u$ is steadily consuming the food $v$ and will eventually remove all the food.
           }
 
         \item{In the scenario $D\to 0$, the argument in the exponential function is large except in the neighbourhood of $x = ct$, and the solution drops from $c^2/k$ to $0$ over a vanishingly small x-domain. In other words, it starts to look like a step function (it drops from $c^2/k$ to $0$ almost instantly). This is the limit in which diffusion becomes negligible so $u$ is moving almost solely due to the chemotactic effect. In this case, the bacteria is instantaneously consuming the food and reaching its peak value which depends on the rate $k$ at which the food is consumed.
@@ -266,7 +273,7 @@
     %
     \question{PDE stability (Exam section A type)}
     {
-      \emph{PDE stability will return in Epiphany term, so if this seems alien to you before you see it again, feel free to hold off.}
+      \emph{PDE stability is introduced in Chapter 7 and developed much further in Epiphany term, so if this seems alien to you now, feel free to come back to it then.}
 
       Consider the following partial differential equation:
       \begin{equation}
@@ -347,17 +354,17 @@
             \begin{equation}
               C>-\frac{\pi^2}{L^2} - \frac14.
             \end{equation}
-            The linearised solutions take on the form
+            The linearised solutions are found by combining the two modes $k = \pm n\pi/L + \i/2$, which have the same $\lambda$, so that the boundary condition at $x=0$ is satisfied:
             \begin{equation}
-              y_1 = A\e^{\i (n \pi /L + \i/2)x+\lambda t} = B\e ^{-x/2+\lambda t}\sin\left(\frac{n\pi x}{L}\right),
+              y_1 = \frac{B}{2\i}\left(\e^{\i (n \pi /L + \i/2)x} - \e^{\i (-n \pi /L + \i/2)x}\right)\e^{\lambda t} = B\e ^{-x/2+\lambda t}\sin\left(\frac{n\pi x}{L}\right),
             \end{equation}
-            where $A = -\i B$.
+            with $\lambda = -n^2\pi^2/L^2 - \frac14 - C$.
           }
         \item{Under these different boundary conditions, the equilibrium $y=1$ is still the same, as is the requirement of real $\lambda$. In this case however, $a=0$ would also have been an admissible solution since, differentiating $y_1 = A\e^{\i kx +\lambda t}$ where $k=a+\i b$,
             \begin{equation}
               \pd{y_1}{x} = A\i(a + \i b)\e ^{\i (a + \i b)x + \lambda t}
             \end{equation}
-            and this can satisfy the boundary conditions if $a = b =0$. This corresponds to homogenous perturbations that are just a function of time, $y_1 = f(t)$. \Cref{eq-omega} becomes $-C=\lambda$ and thus in this case for $\Re(\lambda) < 0$ we require
+            and this can satisfy the boundary conditions if $a = b =0$. This corresponds to homogeneous perturbations that are just a function of time, $y_1 = f(t)$. \Cref{eq-omega} becomes $-C=\lambda$ and thus in this case for $\Re(\lambda) < 0$ we require
             \begin{equation}
               C >0,
             \end{equation}
@@ -375,10 +382,9 @@
     {
       Consider the following diffusion-type model for a scalar density $u$:
       \begin{equation}
-        \pd{u}{t} = D_1 \pdd{u}{x} + D_2\pdn{4}{u}{x},\quad  u(0) = 0,\quad u(L)=0,
+        \pd{u}{t} = D_1 \pdd{u}{x} + D_2\pdn{4}{u}{x},\quad  u(0) = u(L)=0,\quad \pdd{u}{x}(0) = \pdd{u}{x}(L)=0,
       \end{equation}
-      where $D_1,D_2\geq 0$ are constants and $x\in[0,L]$.
-      \begin{enumerate}[label=(\alph*)]
+      where $D_1,D_2\geq 0$ are constants and $x\in[0,L]$.      \begin{enumerate}[label=(\alph*)]
         \item Find the homogeneous equilibrium of this system.
 
         \item Consider the case $D_1>0$ and $D_2=0$. Show that this homogeneous equilibrium is asymptotically stable, whatever the value of the domain length, $L$.
@@ -389,9 +395,9 @@
 
           Consider a similar model,
           \begin{equation}
-            \pd{u}{t} = D_1 \pdd{u}{x} + D_2\pd{u}{x},\quad u(0) = 0,\quad u(L)=0.
+            \pd{u}{t} = D_1 \pdd{u}{x} + D_2\pd{u}{x},\quad u(0) = 0,\quad u(L)=0,
           \end{equation}
-          Assess the stability of the homogeneous equilibrium $u=0$.
+          where now $D_1>0$. Assess the stability of the homogeneous equilibrium $u=0$.
 
       \end{enumerate}
     }
@@ -405,7 +411,7 @@
             \begin{equation}
               \lambda = -D_1k^2.
             \end{equation}
-            The boundary conditions require $k=n\pi/L$ where $n =1,2,\dots$. So $k^2$ is $>0$ and all $\lambda$ are negative as required.
+            The boundary conditions require $k=n\pi/L$ where $n =1,2,\dots$ (combining $\pm k$ to give $\sin(n\pi x/L)$, which also satisfies the conditions on $\pdd{u}{x}$). So $k^2$ is $>0$ and all $\lambda$ are negative as required.
           }
         \item{
             As in the last answer, we linearise and assume exponential solutions. Thus
@@ -420,7 +426,7 @@
             \begin{equation}
               \frac{n\pi}{L} >\sqrt{\frac{D_1}{D_2}}\implies n>\frac{L}{\pi}\sqrt{\frac{D_1}{D_2}}.
             \end{equation}
-            We therefore take $n$ to be the smallest integer above this value.
+            We therefore take $n$ to be the smallest integer above this value. Notice that every mode above this one is also unstable, and the growth rate $\lambda\sim D_2k^4$ becomes arbitrarily large for fine-scale modes: the fourth-derivative term with this sign is strongly destabilising, so this model is not physically sensible as it stands.
           }
         \item{
             Again we linearise and assume exponential solutions,
@@ -485,7 +491,23 @@
             \begin{equation}
               \omega = \pm \sqrt{-\frac{k^4 - N k^2 +\mu}{\rho}}.
             \end{equation}
-            If $k^4 -N k^2 + \mu\leq 0$, then the positive root perturbations will grow (or at least not die). If $k^4 -N k^2 +\mu>0$ then the form \cref{d1} cannot satisfy the boundary conditions $k=n\pi$ ($w_1$ is zero at both ends: this was assumed for the case $\mu =0$ in class and you should know why the boundary conditions cannot be satisfied if $\omega$ is imaginary).
+            As in class (the case $\mu=0$), the beam is pinned at both ends, so $w_1$ is zero at $s=0$ and $s=1$. Combining the modes with wavenumbers $\pm k$ gives $\sin(ks)$, which satisfies these conditions if $k=n\pi$, $n=1,2,\dots$.
+
+            If $k^4 -N k^2 + \mu< 0$ for some allowed $k$, then $\omega$ is real and the positive root gives a perturbation which grows exponentially, so the equilibrium is unstable. (If $k^4 -N k^2 + \mu= 0$, then $\omega=0$ and the perturbation neither grows nor decays: this is the borderline case.)
+
+            If $k^4 -N k^2 +\mu>0$ for every allowed $k$, then $\omega = \pm\i\nu$ is purely imaginary, with $\nu = \sqrt{(k^4 - N k^2 +\mu)/\rho}$. Combining the two roots, each mode is
+            \begin{equation}
+              w_1 = \sin(n\pi s)\left[a\e^{\i\nu t} + b\e^{-\i\nu t}\right],
+            \end{equation}
+            and for $w_1$ to be real we need $b=\bar{a}$, giving
+            \begin{equation}
+              w_1 = R\sin(n\pi s)\cos(\nu t + \phi)
+            \end{equation}
+            for real constants $R$ and $\phi$. This is a standing wave: it satisfies the boundary conditions for all time, and it oscillates without growing. So the perturbations stay small and the equilibrium is stable (though not asymptotically stable, as nothing damps the oscillations). Hence the condition for stability is
+            \begin{equation}
+              k^4 -N k^2 +\mu>0
+            \end{equation}
+            for every allowed wavenumber $k=n\pi$.
           }
         \item{
             We need to solve the quartic

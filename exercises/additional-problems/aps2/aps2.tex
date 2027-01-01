@@ -32,7 +32,6 @@
 
           This is one technique for simplifying such systems. We have reduced the equations from dependence on six parameters to just three.
         \item Determine all the equilibria of this system and analyse their stability.
-        \item Part (b) should have told you that there are only stable equilibria for a subset of all the admissible parameters $r_1,r_2,k_1,k_2,a_1,a_2>0$. What choice of parameters can we make such that there is always a stable equilibrium? Does this change lead to a physically reasonable model? (Consider the permissible equilibria and what they mean in this analysis).
 
       \end{enumerate}
     }
@@ -56,7 +55,7 @@
           This suggests $\gamma = r_2/r_1$.  Doing the same trick with the fraction in this equation, we have
           \begin{equation}
             \frac{\frac{k_1}{a_1}\hat{y}}{k_2 + a_2 k_1\hat{x}} =
-            \frac{\hat{y}}{\frac{k_2a_1}{k_1} + \frac{a_2}{a_1}\hat{x}},
+            \frac{\hat{y}}{\frac{k_2a_1}{k_1} + a_1a_2\hat{x}},
           \end{equation}
           and so we set $\alpha = k_2a_1/k_1$ and $\beta = a_1 a_2$.
 
@@ -77,6 +76,7 @@
           \begin{equation}
             (x,y) = \left(\frac{1+\alpha}{1-\beta}, \frac{\alpha+\beta}{1-\beta}\right).
           \end{equation}
+          This equilibrium is only permissible (positive) if $\beta<1$.
 
           The Jacobian $\m{J}$ (at a general equilibrium $(x_0,y_0)$) is
           \begin{equation}
@@ -136,8 +136,6 @@
               Stability requires $\det(\m{J})>0$ and $\tr(\m{J}) <0$ so $\beta<1$. The trace is clearly always negative so this will ensure that if $\beta<1$ the equilibrium is stable.
           \end{enumerate}
 
-        \item The equilibria $(0,0)$ and $(0,\alpha)$ will always be unstable. However, the $(1,0)$ equilibrium could be stable if $\gamma<0$. If we assume $\gamma<0$, then it will be stable for all parameters. As $\gamma =r_2/r_1$ this means one of the growth rates must be positive and one negative. This is fine: the negative growth rate could be the predator as in the original predator--prey model. As the permissible equilibria in this scenario would be $(1,0)$ and $\left(\frac{1+\alpha}{1-\beta},\frac{\alpha+\beta}{1-\beta}\right)$, we should make $r_1$ negative so that it is the predator. The equilibria then correspond to either mutual existence or the predator killing off the prey.
-
       \end{enumerate}
     }
     %
@@ -167,7 +165,7 @@
               -\gamma v_0 & 1-2v_0 -\gamma u_0
             \end{pmatrix},
           \end{equation}
-          where $u_0$ and $v_0$ are equilibrium solutions to (\ref{thesys}).
+          where $u_0$ and $v_0$ are equilibrium solutions to \cref{thesys}.
         \item State the conditions on the parameter $\gamma$ for the stability of the equilibria:
           \begin{enumerate}[label=(\roman*)]
             \item $(u_0,v_0) = (1,0)$,
@@ -178,7 +176,6 @@
     {
       Recall the system is
       \begin{subequations}
-        \label{thesys}
         \begin{align}
           \fd{u}{t} &= -(u-1)(u-a) + \gamma u v,\\
           \fd{v}{t} &= v(1-v) - \gamma u v.
@@ -195,21 +192,15 @@
                 \label{veq}v(1-v) -\gamma uv &=0.
               \end{align}
             \end{subequations}
-            Adding the two equations we find
-            \begin{equation}
-              -(u-1)(u-a)+ v(1-v) = 0
-            \end{equation}
-            which requires $v=0,1$ and $u=1,a$
-
-            If $v=0,u=1$ then the first equation will vanish, similarly for $v=0,u=a$. If $v=1$ then neither $u=1$ or $u=a$ will give an equilibrium.
-
-            Also, \cref{veq} can be written as
+            \Cref{veq} can be written as
             \begin{align}
-              v((1-v) - \gamma u)=0,\\
-              \label{vsol}\implies v=1- \gamma u.
+              v[(1-v) - \gamma u]=0,\\
+              \label{vsol}\implies v=0,\; 1- \gamma u.
             \end{align}
 
-            Substituting this into \cref{ueq} we obtain
+            If $v=0$, then $u=1$ or $u=a$ from the first equation. 
+
+            If $v=1-\gamma u$, we can substitute this into \cref{ueq} to obtain
             \begin{align}
               -(u-1)(u-a) + \gamma u(1-\gamma u) &= 0,\\
               \implies -u^2(1+ \gamma^2) + u(\gamma +1+a) -a &=0,
@@ -219,7 +210,7 @@
               \label{usol}
               u = \frac{(\gamma +1+a) \pm \sqrt{(\gamma +1+a)^2  - 4 a(1+ \gamma^2)}}{2(1+\gamma^2)}.
             \end{equation}
-            Thus, \cref{usol} in conjunction with \cref{vsol} give the remaining two solutions.
+            Thus, \cref{usol} in conjunction with $(1,0)$ and $(a,0)$ give  us all four equilibria.
           }
         \item{
             Differentiating the right-hand side of each equation with respect to $u$ and then $v$ we get
@@ -261,11 +252,11 @@
                 \begin{equation}
                   (1-a -\lambda)(1-\gamma a -\lambda)=0,
                 \end{equation}
-                and $\lambda = 1-a$ or $\lambda = 1-\gamma a$. So the condition for stability is either
+                and $\lambda = 1-a$ or $\lambda = 1-\gamma a$. So the condition for stability is
                 \begin{equation}
-                  a>1 \quad \text{or} \quad a>1/\gamma,
+                  a>1 \quad \text{and} \quad a>1/\gamma,
                 \end{equation}
-                so whichever of $1$ or $1/\gamma$  is the largest.
+                so $a$ has to be larger than whichever of $1$ or $1/\gamma$ is the greatest.
             \end{enumerate}
           }
       \end{enumerate}
@@ -345,10 +336,11 @@
             \begin{equation}
               \int\left(\frac{1}{u} +1\right)\d{u} = \log(u) + u= -v_0t +D,
             \end{equation}
-            where $D$ is a constant of integration. If $u\ll 1$ (making $t$ large) then $\log(u) \approx -v_0t +D$ so that
+            where $D$ is a constant of integration. If $u\ll 1$ (implying $t$ large) then $\log(u) \approx -v_0t +D$ so that
             \begin{equation}
-              u \approx D_a\e ^{-v_0 t}.
+              u \approx \tilde{D}\e ^{-v_0 t},
             \end{equation}
+            where $\tilde{D} = \e^D$.
           }
       \end{enumerate}
 
@@ -367,12 +359,12 @@
           \fd{v}{t} &= r v\left[\frac{u}{1+u}-a\right],
         \end{align}
       \end{subequations}
-      where $r,a\geq 0$ and $k \in \mathbb{R}$ are constants.
+      where $r,a> 0$ and $k \in \mathbb{R}$ are constants.
       \begin{enumerate}[label=(\alph*)]
         \item Find the three permissible equilibria of the system.
         \item For what parameter ranges can we have physically valid equilibria for which both $u_0$ and $v_0$ are nonzero?
-        \item Assume $v(0)=0$. Solve for $u(t)$ with an initial condition $u(0)=u_0$.
-        \item No longer assume $v(0)=0$. Instead, assume $k<0$. Perform a linear stability analysis for all physically permissible equilibria.
+        \item Assume $v(0)=0$. Solve for $u(t)$ with an initial condition $u(0)=U$.
+        \item No longer assume $v(0)=0$. Instead, assume $k>0$. Perform a linear stability analysis for all physically permissible equilibria.
       \end{enumerate}
     }
     {
@@ -385,7 +377,7 @@
                 0 &= r v\left[\frac{u}{1+u}-a\right].
               \end{align}
             \end{subequations}
-            Setting $u=0$ in the first equation gives $-rva$ in the second, so $(0,0)$ is an equilibrium.
+            Setting $u=0$ satisfies the first equation and reduces the second to $-rav=0$, so $v=0$ and $(0,0)$ is an equilibrium.
 
             Setting $v=0$ in the second gives $u(k-u)=0$ so $(k,0)$ is a second equilibrium.
             Setting $a= u/(1+u)$ in the second equation gives
@@ -402,14 +394,38 @@
             \begin{equation}
               u = \frac{a}{1-a},\quad   v = \frac{k-a (k+1)}{(a-1)^2}.
             \end{equation}
-            For us to have $u>0$ and $u$ be finite we need $0 < a<1$.
+            For us to have $u>0$ and $u$ be finite we need $0 < a < 1$.
 
             We also need $v >0$. The denominator of $v$ will be positive, so we need, rearranging the numerator of the $v$ equation,
             \begin{equation}
-              a<\frac{k}{k+1}.
+              \begin{cases}
+              	a<\frac{k}{k+1} & \text{if }k > -1, \\
+				a>\frac{k}{k+1} & \text{if }k < -1,
+			  \end{cases}
             \end{equation}
-            We remember that the question states $a>0$. If $k$ is positive, $0 < k/(k+1) < 1$. If $k$ is negative, $k/(k+1) > 0$ if $k < -1$. The value of $k/(k+1)$ will always be greater than $1$ in this case. So if $k < -1$ then $0\leq a<1$. If $k>0$, $0<a<k/(k+1)$.
-          }
+            remembering that when dividing by a negative number, the inequality sign flips. If $k=-1$ then $v<0$, which is impermissible.
+            
+            We now combine this with the $u$ condition $0<a<1$. In the first case, this tells us
+            \begin{equation}
+            	0 < a < \frac{k}{k+1};
+            \end{equation}
+            and since $k > -1$, the numerator must also be positive, i.e.\ $k> 0$.
+            
+            In the second case, since $k < -1$, it immediately follows that
+            \begin{equation}
+            	\frac{k}{k+1} > 1.
+            \end{equation}
+            Combining this with the second case restriction, we get
+            \begin{equation}
+            	a > \frac{k}{k+1} > 1 \implies a > 1
+            \end{equation}
+            which contradicts our $u$ condition. Hence this case is impermissible.
+            
+            We therefore conclude we require
+            \begin{equation}
+            	k > 0, \quad 0 < a < \frac{k}{k+1}.
+            \end{equation}
+            }
         \item{
             Using separation of variables,
             \begin{equation}
@@ -429,68 +445,74 @@
             \end{equation}
             Applying the initial condition gives
             \begin{equation}
-              u(t) = \frac{ku_0\e ^{kt}}{k+u_0(\e ^{kt}-1)}.
+              u(t) = \frac{kU\e ^{kt}}{k+U(\e ^{kt}-1)}.
             \end{equation}
           }
         \item{
             The Jacobian of the system at $(u_0,v_0)$ is
             \begin{equation}
-              \m{J} = \mat{k-2u_0 -\frac{v_0}{1+u_0} + \frac{u_0v_0}{(1+u_0)^2}}{-\frac{u_0}{1+u_0}}{\frac{rv_0}{1+u_0}-\frac{rv_0u_0}{(1+u_0)^2}}{r(\frac{u_0}{1+u_0}-a)}.
+              \m{J} = \mat{k-2u_0 -\frac{v_0}{1+u_0} + \frac{u_0v_0}{(1+u_0)^2}}{-\frac{u_0}{1+u_0}}{\frac{rv_0}{(1+u_0)^2}}{r\left(\frac{u_0}{1+u_0}-a\right)}.
             \end{equation}
-
-            Let's go through the equilibria:
+            Since $k>0$, all three equilibria from part (a) are permissible, the third only under the conditions found in part (b). Let's go through them:
             \begin{enumerate}[label=(\roman*)]
               \item $(0,0)$:
                 \begin{equation}
-                  \m{J} = \mat{k}{0}{0}{-ra}.
+                  \m{J} = \mat{k}{0}{0}{-ra},
                 \end{equation}
-                Solving $\det(\m{J}-\lambda \m{I})=0$, we find
-                \begin{equation}
-                  (k-\lambda)(-ar-\lambda) = 0.
-                \end{equation}
-                So $\lambda = -ar$ which will always be negative. The second solution is $\lambda=k$, which is negative by assumption. Therefore $(0,0)$ is stable.
+                so $\lambda = k$ and $\lambda = -ra$. As $k>0$, this equilibrium is unstable: a small prey population grows.
 
-              \item $(k,0)$: This is not physically permissible.
+              \item $(k,0)$:
+                \begin{equation}
+                  \m{J} = \mat{-k}{-\frac{k}{1+k}}{0}{r\left(\frac{k}{1+k}-a\right)}.
+                \end{equation}
+                This is upper triangular, so the eigenvalues are the diagonal entries,
+                \begin{equation}
+                  \lambda = -k, \qquad \lambda = r\left(\frac{k}{1+k}-a\right).
+                \end{equation}
+                The first is always negative, so $(k,0)$ is stable if $a>k/(k+1)$ and unstable if $a<k/(k+1)$. Comparing with part (b), the prey-only state is stable exactly when the coexistence equilibrium does not exist: if the herbivores cannot sustain themselves even with the plankton at its carrying capacity, they die out.
 
-              \item The final equilibrium,
+              \item The coexistence equilibrium,
                 \begin{equation}
-                  u = \frac{a}{1-a},\quad   v = \frac{k-a (k+1)}{(a-1)^2},
+                  u_0 = \frac{a}{1-a},\quad   v_0 = \frac{k-a (k+1)}{(a-1)^2},
                 \end{equation}
-                is a lot easier than we might think!
+                which exists for $0<a<k/(k+1)$. As in previous questions, the Jacobian is simpler than it looks if we use the equilibrium conditions
+                \begin{equation}
+                  \frac{u_0}{1+u_0} = a \quad\text{and}\quad \frac{v_0}{1+u_0} = k-u_0.
+                \end{equation}
+                The bottom-right entry of $\m{J}$ is then zero, the top-right entry is $-a$, and the bottom-left entry is
+                \begin{equation}
+                  \frac{rv_0}{(1+u_0)^2} = r(1-a)^2v_0.
+                \end{equation}
+                For the top-left entry,
+                \begin{align}
+                  k-2u_0 -\frac{v_0}{1+u_0} + \frac{u_0}{1+u_0}\frac{v_0}{1+u_0} &= k-2u_0 - (k-u_0) + a(k-u_0)\\
+                  &= -a(1+u_0) + a(k-u_0)\\
+                  &= a(k-1-2u_0),
+                \end{align}
+                using $u_0 = a(1+u_0)$. So
+                \begin{equation}
+                  \m{J} = \mat{a(k-1-2u_0)}{-a}{r(1-a)^2v_0}{0},
+                \end{equation}
+                and
+                \begin{equation}
+                  \det(\m{J}) = ar(1-a)^2v_0 > 0,\qquad \tr(\m{J}) = a(k-1-2u_0).
+                \end{equation}
+                The determinant is positive because $0<a<1$ and $v_0>0$ whenever this equilibrium exists. Stability is therefore decided by the sign of the trace: the equilibrium is stable if
+                \begin{equation}
+                  u_0 > \frac{k-1}{2} \iff \frac{2a}{1-a} > k-1 \iff a > \frac{k-1}{k+1}.
+                \end{equation}
+                Combining with the existence condition, the coexistence equilibrium is stable for
+                \begin{equation}
+                  \frac{k-1}{k+1} < a < \frac{k}{k+1},
+                \end{equation}
+                and unstable for $0<a<(k-1)/(k+1)$.
 
-                The solutions take the form
-                \begin{equation}
-                  \lambda = \frac{1}{2}\left[\tr(\m{J}) \pm \sqrt{\tr(\m{J})^2-4\det(\m{J})} \right]
-                \end{equation}
-                so stability requires $\det(\m{J})>0$ and $\tr(\m{J}) <0$.
-                The bottom-right entry of $\m{J}$ is
-                \begin{equation}
-                  r\left(\frac{u_0}{1+u_0}-a\right) = 0.
-                \end{equation}
-                The bottom-left entry is
-                \begin{equation}
-                  \frac{rv_0}{1+u_0}-\frac{rv_0u_0}{(1+u_0)^2} = \frac{rv_0}{1+u_0}(1-a),
-                \end{equation}
-                and the top-right entry is
-                \begin{equation}
-                  -\frac{u_0}{1+u_0} = -a.
-                \end{equation}
-                So the determinant of $\m{J}$ is
-                \begin{equation}
-                  a\frac{rv_0}{1+u_0}(1-a).
-                \end{equation}
-                Physically we needed $0<a<1$ (from part (b)) so this is positive for relevant parameters. The trace must be negative as
-                \begin{equation}
-                  -\frac{v_0}{1+u_0} + \frac{u_0v_0}{(1+u_0)^2}=-\frac{rv_0}{1+u_0}(1-a)<0.
-                \end{equation}
-                So the only requirements are that $k < -1$  and $0<a<1$ for $u_0$ to be physically permissible (from part (b)).
+                If $k\leq1$, the lower bound is not positive, so the coexistence equilibrium is stable whenever it exists. If $k>1$, though, making the environment richer (increasing $k$) or the herbivores more efficient (decreasing $a$) eventually destabilises it. At $a=(k-1)/(k+1)$ the trace passes through zero while the determinant stays positive, so the eigenvalues cross the imaginary axis: a Hopf bifurcation. Beyond it the populations oscillate. This counterintuitive result is known as the \emph{paradox of enrichment}.
             \end{enumerate}
-          }
-      \end{enumerate}
-
+        }
+	\end{enumerate}
     }
     %
-
     %===========================================================================
 
     %
@@ -625,7 +647,7 @@
           \begin{equation}
             \frac{\delta y^*}{(x^*+\delta)^2} \quad \text{and} \quad \frac{x^*}{x^*+\delta}.
           \end{equation}
-          But lo! \Cref{poss2} tell us
+          But lo! \Cref{poss2} tells us
           \begin{equation}
             \frac{x^*}{x^*+\delta} = \frac{\mu}{\alpha}.
           \end{equation}
@@ -684,7 +706,7 @@
       \end{equation}
       where $D,r,K>0$.
 
-      This is the Fisher--Kolmogorov equation modelling an invasive species, and you'll notice it's a partial differential equation: the population, $u$, is a function of space, $x$, and time, $t$. We'll derive it chapter 6 and learn all about it then, so don't panic. We're going to use it for nondimensionalisation practice.
+      This is the Fisher--Kolmogorov equation modelling an invasive species, and you'll notice it's a partial differential equation: the population, $u$, is a function of space, $x$, and time, $t$. We'll derive it in chapter 6 and learn all about it then, so don't panic. We're going to use it for nondimensionalisation practice.
 
       \begin{enumerate}[label=(\alph*)]
         \item Just before we begin, if $r=0$, what does this equation become and what do you remember about it from Calculus I? What if instead $D=0$?
@@ -717,7 +739,7 @@
           \end{equation}
           and to sort the $\pdd{\hat{u}}{\hat{x}}$ term we choose $T=L^2/D$. This gives
           \begin{equation}
-            \pd{\hat{u}}{\hat{t}} = \pdd{\hat{u}}{\hat{x}} + \alpha \hat{u}( 1-\beta \hat{u} ),  \quad x \in [0,1],
+            \pd{\hat{u}}{\hat{t}} = \pdd{\hat{u}}{\hat{x}} + \alpha \hat{u}( 1-\beta \hat{u} ),  \quad \hat{x} \in [0,1],
           \end{equation}
           where
           \begin{equation}
@@ -797,41 +819,31 @@
               \pd{c}{t} =-v\pd{c}{x} + D\pdd{c}{x}.
             \end{equation}
           }
-        \item{The boundary conditions at $x=0$ and $x=L$ for $c$ are
+        \item{Reflection at $x=0$ means no bacteria cross that boundary, i.e.\ the \emph{total} flux is zero there. With advection, the flux is
             \begin{equation}
-              \pd{c(0,t)}{x} = 0\quad  c(L,t) = c_0.
+              J = vc - D\pd{c}{x},
             \end{equation}
+            made up of an advective part $vc$ and a diffusive (Fick's law) part $-D\pd{c}{x}$. The boundary conditions are therefore
+            \begin{equation}
+              D\pd{c}{x}(0,t) - vc(0,t) = 0, \qquad c(L,t) = c_0.
+            \end{equation}
+            Note that $\pd{c}{x}(0,t)=0$ would only stop the \emph{diffusive} flux; bacteria would still be carried out through $x=0$ by the fluid.
           }
         \item{The equilibrium of this system is when $\pd{c}{t}=0$:
             \begin{equation}
-              -v\fd{c}{x} + D\fdd{c}{x} = 0 \implies -v c + D\fd{c}{x} = C_1.
+              -v\fd{c}{x} + D\fdd{c}{x} = 0 \implies D\fd{c}{x} - vc = C_1.
             \end{equation}
-            This is a first order ODE in the form
+            The left-hand side is $-J$, so this says the flux is the same at every point in the channel (there is no source term). The boundary condition at $x=0$ says $J=0$ there, so $C_1=0$ and
             \begin{equation}
-              \label{fov1}
-              \fd{c}{x} - \frac{v}{D}c = C_1.
+              \fd{c}{x} = \frac{v}{D}c \implies c = C_2\e^{vx/D}.
             \end{equation}
-            so we use the integrating factor technique. The integrating factor is
+            Then $c(L)=c_0$ gives $C_2 = c_0\e^{-vL/D}$, so
             \begin{equation}
-              \e^{\int(-v/D)\d x} = \e^{-vx/D},
+              c(x) = c_0\e^{-v(L-x)/D}.
             \end{equation}
-            giving us
-            \begin{align}
-              \fd{}{x}[c\e^{-vx/D}] & = C_1\e^{-vx/D}\\
-              \implies c\e^{-vx/D} &= -\frac{DC_1}{v}\e^{-vx/D} + C_2\\
-              \implies c &= -\frac{DC_1}{v} + C_2\e^{vx/D}.
-            \end{align}
-            Finally we apply our boundary conditions to find the constant of integration $C_2$. First, $\fd{c}{x}=0$ at $x=0$ implies
-            \begin{equation}
-              \frac{C_2 v}{D}  = 0 \implies C_2 = 0,
-            \end{equation}
-            and then
-            \begin{equation}
-              c = -\frac{DC_1}{v}
-            \end{equation}
-            So we have a constant solution of value $c_0$.
+            The flux is zero everywhere: the fluid carries bacteria towards $x=L$ (for $v>0$), and this is exactly balanced by diffusion back down the concentration gradient. So the bacteria accumulate towards $x=L$, with the concentration decaying exponentially towards the reflecting wall over a length scale $D/v$. In the limit $v\to0$ we recover the uniform profile $c=c_0$.
           }
-      \end{enumerate}
+    	\end{enumerate}
 
     }
     %
@@ -841,7 +853,7 @@
     %
     \question{Yet more advection--diffusion (Exam section A type)}
     {
-      Consider a one-dimensional concentration of ants, $c(x,t)$, in a channel $x=[0,L]$. Assume that the ant population's bulk motion is governed by the advection--diffusion equation,
+      Consider a one-dimensional concentration of ants, $c(x,t)$, in a channel $x\in[0,L]$. Assume that the ant population's bulk motion is governed by the advection--diffusion equation,
       \begin{equation}
         \label{addiff}
         \pd{c}{t} = D\pdd{c}{x} - v\pd{c}{x}.
@@ -851,19 +863,19 @@
           \begin{equation}
             \pd{c}{t} = -\pd{F}{x} + f.
           \end{equation}
-          The flux $F$ basically represents the local change in $c$ accounting for the fact it is diffusing (spreading out) but also moving, both of which cause $c$ to change locally.
-        \item By imposing a radiative boundary condition $F(L,t) = -\gamma$ (concentration points outward) and setting $c(0,t) = 0$, solve for the equilibrium of this system.
+          The flux $F$ is the net rate at which ants cross the point $x$ in the $+x$ direction, due to both diffusion and advection.
+        \item By imposing a constant inflow of ants at $x=L$, $F(L,t) = -\gamma$ with $\gamma>0$, and setting $c(0,t) = 0$, solve for the equilibrium of this system.
         \item What is the physical interpretation of this distribution in which the diffusion rate is significantly faster than any advective effect, i.e.\ $vL/D \ll 1$?
       \end{enumerate}
     }
     {
       Recall the motion is governed by
       \begin{equation}
-        \label{addiff}
+        \label{addiff2}
         \pd{c}{t} = D\pdd{c}{x} - v\pd{c}{x}.
       \end{equation}
       \begin{enumerate}[label=(\alph*)]
-        \item In \cref{addiff} there is no source term: we merely have diffusion, in the form of Fick's law $-D\pd{c}{x}$, and we have advection, with a negative velocity $-v$. Thus in the conservation law,
+        \item In \cref{addiff2} there is no source term: we merely have diffusion, in the form of Fick's law $-D\pd{c}{x}$, and we have advection, with a (positive) velocity $v$. Thus in the conservation law,
           \begin{equation}
             \pd{c}{t} = -\pd{F}{x}+f,
           \end{equation}
@@ -881,11 +893,11 @@
             \begin{equation}
               D\fdd{c}{x} - v\pd{c}{x}= 0 \implies  D\fd{c}{x} - vc = C_1.
             \end{equation}
-            This tells us that the flux $F$ is conserved spatially (basically because there is no source term). $C_1$ = $\gamma$ from our first boundary condition. So we need to solve
+            Comparing with part (a), $D\fd{c}{x}-vc=-F$, so this tells us that the flux $F$ is the same at every $x$ (basically because there is no source term). The boundary condition $F(L)=-\gamma$ then gives $C_1=\gamma$. So we need to solve
             \begin{equation}
               \fd{c}{x} - \frac{v}{D}c = \frac{\gamma}{D}.
             \end{equation}
-            Again we use the integrating factor method (and indeed the same integrating factor as in question 5): the integrating factor is
+            Again we use the integrating factor method: the integrating factor is
             \begin{equation}
               \e^{\int(-v/D)\d x} = \e^{-vx/D},
             \end{equation}
@@ -904,7 +916,7 @@
               c = \frac{\gamma}{v}(\e ^{vx/D}-1).
             \end{equation}
           }
-        \item{In the limit $vL/D \ll 1$, the exponential term changes very slowly. Thus the population is not much above zero. The  overwhelming speed of diffusive motion, which because of the boundary conditions means the population wants to spread out and hence leave the system at $x=L$, means most of the bacteria has escaped by spreading out over space.
+        \item{In the limit $vL/D \ll 1$, since $0\leq x \leq L$, we also have $vx/D \ll 1$. Then expanding the exponential in the Taylor series, we get $c \approx \gamma x/D$. This is a linear profile of diffusion between a source at $L$ and a sink at $0$. In other words, the advection is negligible and the ants enter at $x=L$ and diffuse down a linear gradient to the sink at $x=0$.
           }
       \end{enumerate}
     }
@@ -913,7 +925,7 @@
     %===========================================================================
 
     %
-    \question{Bacterial diffusion (Exam section A, August 2017)}
+    \question{Bacterial diffusion (Based on exam section A, August 2017)}
     {
       Consider a species of bacterium represented by its density (number per unit length) $u(x,t)$ and constrained to a long thin tube (1D domain).  The bacteria move subject to diffusion and advection with a constant velocity $v$. The diffusion follows Fick's law, and the bacteria reproduce at a rate which is proportional to $u$, with a constant of proportionality $\lambda$. The length of the tube is $L$. At one end (say $x=0$) there is some chemical which kills the bacteria instantaneously. At the other end of the tube, the bacteria are flowing in with a density gradient $\mu$.
       \begin{enumerate}[label=(\alph*)]
@@ -923,7 +935,7 @@
           \end{equation}
           and state the boundary conditions.
         \item Solve for the equilibrium of the system on the assumption that $\lambda D> v^2$.
-        \item Describe what happens to the solution in the limit $\lambda \rightarrow \infty$ with $v$ and $D$ fixed.
+        \item For fixed $v$, $D$ and $L$, there are values of $\lambda$ for which the equilibrium found in part (b) does not exist. Find the condition on $\lambda$ for which this happens. By considering the case $\mu=0$, explain what is happening physically at these values, and what this suggests about the population if $\lambda$ is increased beyond the smallest of them.
       \end{enumerate}
     }
     {
@@ -972,7 +984,23 @@
             \end{equation}
           }
         \item{
-            In this limit the solution begins to oscillate at an increasingly rapid rate as a function of position. At the same time, the amplitude of these oscillations gets smaller and smaller. So we are pushed to higher frequency, lower amplitude oscillatory behaviour.
+            The solution in part (b) fails to exist when its denominator vanishes, i.e.\ when
+            \begin{equation}
+              w\cos\left(\frac{wL}{2D}\right) + v\sin\left(\frac{wL}{2D}\right) = 0 \iff \tan\left(\frac{wL}{2D}\right) = -\frac{w}{v},
+            \end{equation}
+            where $w=\sqrt{4D\lambda - v^2}$ depends on $\lambda$. This has infinitely many solutions for $\lambda$. As $\lambda$ approaches one of them, $B\to\infty$ and the equilibrium amplitude blows up.
+
+            To see what is happening, take $\mu=0$, so that no bacteria flow in at $x=L$. Then
+            \begin{equation}
+              u(x) = B\e^{vx/2D}\sin\left(\frac{wx}{2D}\right)
+            \end{equation}
+            satisfies $u(0)=0$ and
+            \begin{equation}
+              \fd{u}{x}(L) = \frac{B\e^{vL/2D}}{2D}\left[w\cos\left(\frac{wL}{2D}\right)+v\sin\left(\frac{wL}{2D}\right)\right] = 0
+            \end{equation}
+            for \emph{any} $B$ at exactly these values of $\lambda$. So at these values, reproduction exactly balances the loss of bacteria at the killing end, $x=0$, and a population can sit there with no inflow at all. If we now add an inflow $\mu\neq0$, nothing removes the extra bacteria, so no equilibrium is possible.
+
+            If $\lambda$ is increased beyond the smallest of these values, reproduction outpaces the loss at $x=0$. One can show that the equilibrium found in part (b), where it exists, is then unstable: small perturbations grow, and the population grows without bound rather than settling to the steady profile. So the equilibrium in part (b) is only physically meaningful for $\lambda$ below the smallest of these critical values.
           }
       \end{enumerate}
 
@@ -1036,9 +1064,9 @@
           \begin{equation}
             0 = A\sin\alpha L \implies \alpha = n \pi/L.
           \end{equation}
-          The full $X$ solution is therefore
+          The full solution is therefore
           \begin{align}
-            u(x,t) = XT & = \sum_{n=1}^\infty C_n\sin\left(\frac{n\pi x}{L}\right)\e^{\lambda t}
+            u(x,t) = XT & = \sum_{n=1}^\infty C_n\sin\left(\frac{n\pi x}{L}\right)\e^{\lambda_n t}
             \\
             & = \sum_{n=1}^\infty C_n\sin\left(\frac{n\pi x}{L}\right)\e^{[-D(n\pi/L)^2 + \beta] t}.\label{eval-me}
           \end{align}
@@ -1046,13 +1074,13 @@
           \begin{equation}
             \delta\left(x-\frac{L}{2}\right) = \sum_{n=1}^\infty C_n\sin\left(\frac{n\pi x}{L}\right).
           \end{equation}
-          We multiply both sides by $\sin(m\pi x/L)$ and integrate; using the orthogonality relations, we have, for $m>1$,
+          We multiply both sides by $\sin(m\pi x/L)$ and integrate; using the orthogonality relations, we have, for $m\geq1$,
           %\begin{equation}
           %  C_0 = \frac{1}{L}\int_0^L u_0(x) \d x = \frac{1}{L}.
           %\end{equation}
           %And the $C_m$ are
           \begin{align}
-            C_m &= \frac{1}{L}\int_0^L \sin\left( \frac{m\pi x}{L}\right) \delta\left(x-\frac{L}{2}\right)  \d x \\
+            C_m &= \frac{2}{L}\int_0^L \sin\left( \frac{m\pi x}{L}\right) \delta\left(x-\frac{L}{2}\right)  \d x \\
             &= \frac{2}{L} \sin\left(\frac{m\pi}{2}\right)\\
             &= \frac{2}{L}\{1,0,-1,0,...\}.
           \end{align}
@@ -1093,41 +1121,43 @@
     {
       \begin{enumerate}[label=(\roman*)]
         \item{The transform reduces to the following integral:
-            \begin{equation}
-              \Four(k)[c]=  \frac{1}{\sqrt{2\pi}}\int_{-a}^{a}\e ^{-\i k x}\d{x} = \left[\frac{1}{\i\sqrt{2\pi}k}\e ^{\i kx}\right] = \frac{1}{\i\sqrt{2\pi}k}(\e ^{\i ka}-\e ^{-\i ka}) = \sqrt{\frac{2}{\pi}}\frac{\sin(ak)}{k}.
-            \end{equation}
-            This is the so-called \emph{sinc} function, a sinusoid with polynomial amplitude decay. This is a famous result. It basically shows a non smooth signal $c(x,0)$ has a smooth well behaved transform (we can represent digital signals with smooth functions).
+            \begin{align}
+              \Four[c(x,0)](k) &= \frac{1}{\sqrt{2\pi}}\int_{-a}^{a}\e ^{-\i k x}\,\d{x}
+              = \frac{1}{\sqrt{2\pi}}\left[\frac{\e ^{-\i kx}}{-\i k}\right]_{-a}^{a}\\
+              &= \frac{1}{\i\sqrt{2\pi}k}\left(\e ^{\i ka}-\e ^{-\i ka}\right)
+              = \sqrt{\frac{2}{\pi}}\frac{\sin(ak)}{k}.
+            \end{align}
+            This is the so-called \emph{sinc} function: a sinusoid whose amplitude decays like $1/k$. This is a famous result. Even though $c(x,0)$ has jumps, its transform is a smooth, well-behaved function. The jumps show up in the slow $1/k$ decay: sharp edges need contributions from arbitrarily high wavenumbers.
           }
 
         \item{The problem at hand is
             \begin{equation}
-              \pd{c}{t} = D\pdd{c}{x} - v\pd{c}{x},\quad c(x,0) = \delta(x),\quad c(\pm\infty,0)= 0.
+              \pd{c}{t} = D\pdd{c}{x} - v\pd{c}{x},\quad c(x,0) = \delta(x),\quad c(\pm\infty,t)= 0.
             \end{equation}
-            We apply the Fourier transform to the the main equation to give
+            We apply the Fourier transform to the main equation, using $\Four[\pdn{n}{c}{x}](k) = (\i k)^n \Four[c](k)$, to give
             \begin{equation}
-              \fd{\Four(k)[c]}{t} =(-D k^2 -v\i {k}) \Four(k)[c],
+              \fd{\Four[c](k)}{t} =(-D k^2 -\i vk) \Four[c](k),
             \end{equation}
-            a first order differential equation in $\Four(k)[c]$. Integrating, we get
+            a first order differential equation in $t$ for $\Four[c](k)$. Integrating, we get
             \begin{equation}\label{invert-me}
-              \Four(k)[c] = \Four(k)[c(x,0)]\e ^{ (-D k^2 -v\i {k})t},
+              \Four[c(x,t)](k) = \Four[c(x,0)](k)\,\e ^{ (-D k^2 -\i vk)t},
             \end{equation}
-            which is similar to the notes (7.10). The transformed initial condition is
+            as in the pure diffusion case in the notes, but with an extra $-\i vk$ in the exponent. The transformed initial condition is
             \begin{equation}
-              \Four(k)[c(x,0)] = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty \delta(x) \e^{-\i kx}\dx = \frac{1}{\sqrt{2\pi}},
+              \Four[c(x,0)](k) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty \delta(x) \e^{-\i kx}\,\d x = \frac{1}{\sqrt{2\pi}},
             \end{equation}
             so \cref{invert-me} becomes
             \begin{equation}
-              \Four(k)[c(x,t)] = \frac{1}{\sqrt{2\pi}} \e ^{ (-D k^2 -v\i {k})t},
+              \Four[c(x,t)](k) = \frac{1}{\sqrt{2\pi}} \e ^{ (-D k^2 -\i vk)t}.
             \end{equation}
-
             Applying the inverse Fourier transform gives $c(x,t)$ to be
             \begin{align}
-              c(x,t) &= \frac{1}{2\pi}\int_{-\infty}^{\infty}\e ^{\i kx}\e ^{ (-D k^2 -v\i {k})t}\,\d{k} \\
+              c(x,t) &= \frac{1}{2\pi}\int_{-\infty}^{\infty}\e ^{\i kx}\e ^{ (-D k^2 -\i vk)t}\,\d{k} \\
               & = \frac{1}{2\pi}\int_{-\infty}^{\infty}\e ^{\i k(x-vt)}\e ^{ -D k^2 t}\,\d{k}.
             \end{align}
             We can basically repeat the integration trick from the notes here, but with $x-vt$ instead of $x$. To remind you, we use the known result from the notes that
             \begin{equation}
-              \Four(k)[\e^{-\alpha x^2}] \coloneqq \frac{1}{\sqrt{2\pi}}\int^\infty_{-\infty} \e^{-\i k x} \e^{-\alpha x^2} \, \d x = \frac{1}{\sqrt{2\alpha}}\e^{-k^2/4\alpha}.
+              \Four[\e^{-\alpha x^2}](k) \coloneqq \frac{1}{\sqrt{2\pi}}\int^\infty_{-\infty} \e^{-\i k x} \e^{-\alpha x^2} \, \d x = \frac{1}{\sqrt{2\alpha}}\e^{-k^2/4\alpha}.
             \end{equation}
             With the relabelling $k\to-x$, $x\to k$, this equation says
             \begin{equation}
@@ -1135,12 +1165,11 @@
             \end{equation}
             Now just replace $x$ with $x-vt$ and $\alpha$ with $Dt$ and you have
             \begin{equation}
-              c(x,t) = \frac{\e ^{-(x-vt)^2/4Dt}}{2\sqrt{\pi D t}}.
+              c(x,t) = \frac{1}{\sqrt{2\pi}}\frac{1}{\sqrt{2Dt}}\e ^{-(x-vt)^2/4Dt} = \frac{\e ^{-(x-vt)^2/4Dt}}{2\sqrt{\pi D t}}.
             \end{equation}
-            The only difference from the pure diffusion case is that the mean of the Gaussian distribution moves at a velocity $-v$. This is what was to be expected given that we showed in the notes that advection--diffusion was equivalent to random motion with a bias towards one direction.
+            The only difference from the pure diffusion case is that the centre of the Gaussian is at $x=vt$, i.e.\ it moves with velocity $v$, while it spreads exactly as before. This is what was to be expected given that we showed in the notes that advection--diffusion was equivalent to random motion with a bias towards one direction.
           }
       \end{enumerate}
-
     }
     %
 
@@ -1182,7 +1211,7 @@
           \end{align}
           and describe briefly the changing shape of the distribution over time.  You may use the result
           \begin{equation}
-            \Four[\cos(a x)](k) = \sqrt{\frac{\pi}{2}}\left[\delta(k-a) + \delta(k+a)\right].
+            \Four[\cos(b x)](k) = \sqrt{\frac{\pi}{2}}\left[\delta(k-b) + \delta(k+b)\right].
           \end{equation}
 
       \end{enumerate}
@@ -1197,15 +1226,15 @@
             \begin{equation}
               \fdd{\Four[c_f](k)}{t} = -k^2 D \Four[c_f](k),
             \end{equation}
-            remembering that time derivatives are immune to Fourier transforms, and that $\Four[\pdn{n}{c}{x}](k) = (\i k)^n \Four[c](k)$ from the notes. This is a second order ODE in $t$ for $\Four[c_f](k)$ which has solutions in the form
+            remembering that the transform is taken in $x$, so time derivatives pass straight through it, and that $\Four[\pdn{n}{c}{x}](k) = (\i k)^n \Four[c](k)$ from the notes. This is a second order ODE in $t$ for $\Four[c_f](k)$ which has solutions in the form
             \begin{equation}
               \Four[c_f(x,t)](k) = A\cos(k \sqrt{D} t) + B\sin(k \sqrt{D} t).
             \end{equation}
             Our Fourier transformed initial conditions are
             \begin{equation}
-              \Four[c_f(x,0)](k) = \Four[\delta(x)](k) = \frac{1}{\sqrt{2\pi}}\quad\text{and}\quad \pd{\Four[c_f](x,0)(k)}{t} = \Four[0](k) = 0.
+              \Four[c_f(x,0)](k) = \Four[\delta(x)](k) = \frac{1}{\sqrt{2\pi}}\quad\text{and}\quad \left.\fd{\Four[c_f](k)}{t}\right|_{t=0} = \Four[0](k) = 0.
             \end{equation}
-            Applying these initial conditions gives
+            The first gives $A = 1/\sqrt{2\pi}$ and the second gives $B=0$, so
             \begin{equation}
               \Four[c_f(x,t)](k) = \frac{1}{\sqrt{2\pi}}\cos(k \sqrt{D} t)
             \end{equation}
@@ -1222,24 +1251,24 @@
             \end{equation}
             The supplied identity tells us
             \begin{equation}
-              \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty \e^{-\i k x} \cos(ax)\, \d x = \sqrt{\frac{\pi}{2}}[\delta(k-a) + \delta(k+a)].
+              \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty \e^{-\i k x} \cos(bx)\, \d x = \sqrt{\frac{\pi}{2}}[\delta(k-b) + \delta(k+b)].
             \end{equation}
             Relabelling $x \to -k$, $k \to x$, and using the fact that $\cos$ is even, this is equivalent to
             \begin{equation}
-              \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty \e^{\i k x} \cos(ak)\, \d k = \sqrt{\frac{\pi}{2}}[\delta(x-a) + \delta(x+a)].
+              \frac{1}{\sqrt{2\pi}}\int_{-\infty}^\infty \e^{\i k x} \cos(bk)\, \d k = \sqrt{\frac{\pi}{2}}[\delta(x-b) + \delta(x+b)].
             \end{equation}
-            Setting $a=\sqrt{D}t$ gives us
+            Setting $b=\sqrt{D}t$ and multiplying by $1/\sqrt{2\pi}$ gives us
             \begin{equation}
               c_f(x,t) =\frac{\delta(x-\sqrt{D}t) + \delta(x+\sqrt{D}t)}{2},
             \end{equation}
-            and so
-            \begin{equation}
-              c(x,t) =\frac{1}{2}\int_{-a}^{a}\left[\delta(x-\sqrt{D}t-s) + \delta(x+\sqrt{D}t -s)\right]\d{s}.
-            \end{equation}
-            So each integral is only non zero if $\vert x \pm \sqrt{D}t\vert<a$. As time increases, the domains of $x$ values satisfying this constraint move towards $\infty$ (respectively, $-\infty$). The original distribution can be thought of as two overlaying rectangles of height $1/2$ and width $2a$ which then split apart moving away from each other at a velocity $\sqrt{D}$.
+            and so, since $g(s)=1$ for $-a\leq s\leq a$ and zero otherwise,
+            \begin{align}
+              c(x,t) &=\frac{1}{2}\int_{-a}^{a}\left[\delta(x-\sqrt{D}t-s) + \delta(x+\sqrt{D}t -s)\right]\d{s}\\
+              &= \frac{1}{2}\left[g(x-\sqrt{D}t) + g(x+\sqrt{D}t)\right].
+            \end{align}
+            So the first term is nonzero only if $\vert x - \sqrt{D}t\vert<a$, and the second only if $\vert x + \sqrt{D}t\vert<a$. As time increases, these intervals of $x$ values move towards $+\infty$ and $-\infty$ respectively. The original distribution can be thought of as two overlaid rectangles of height $1/2$ and width $2a$, which then split apart, moving away from each other, each with speed $\sqrt{D}$. They overlap (giving height $1$ where they do) until $t = a/\sqrt{D}$, after which they are fully separated.
           }
       \end{enumerate}
-
     }
     %
 
@@ -1260,7 +1289,7 @@
           \begin{equation}
             c(x,t)  = \frac{1}{t^{\alpha}}v(y),\quad y = x/t^{\beta}.
           \end{equation}
-          Show that, for a suitable choice of  $\beta$, (\ref{mainpde}) reduces to the following ODE in $y$,
+          Show that, for a suitable choice of  $\beta$, \cref{mainpde} reduces to the following ODE in $y$,
           \begin{equation}
             D\fdd{v}{y} -\fd{v}{y} + \alpha v + y\beta\fd{v}{y}=0.
           \end{equation}
@@ -1283,7 +1312,6 @@
     {
       Recall the PDE is
       \begin{equation}
-        \label{mainpde}
         \pd{c}{t} = D\pdd{c}{x} - \frac{1}{t^{1/2}}\pd{c}{x}.
       \end{equation}
 
